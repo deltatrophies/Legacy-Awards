@@ -1,0 +1,29 @@
+{
+  "mode": "Built-in image_gen",
+  "assets": [
+    {
+      "key": "journal-marble",
+      "reference": "C:/Users/new/AppData/Local/Temp/codex-clipboard-c8c26209-f374-4aaf-be77-0df7fa1bd14e.jpg",
+      "prompt": "Use case: product photography. Create one landscape 3:2 editorial photograph for a premium Indian award maker's journal. Input image is the exact product reference: preserve the distinctive white rectangular marble plaque, fine gold inner frame, two little gold support feet and stepped white base, arched personalized gold face. Do not substitute a different trophy. Place this single plaque on a real pale limestone work table, matte off-white plaster wall, one loose sheet of engraving layout paper partly out of frame. Calm natural window light from left, believable shadows and modest metal reflections, subtle fine grain, 50mm editorial magazine photography. Product occupies right-middle two thirds with some honest negative space to left, fully visible base and top, camera nearly front-on. White, stone, muted warm gold palette; keep the supplied gold face recognizably similar, small inscription not emphasis. No added headline, no overlay typography, no watermark, no decorative props, no artificial CGI gloss, no arches or ornate display plinths. Natural, restrained, tactile, quietly luxurious.",
+      "generated": "C:\\Users\\new\\.codex\\generated_images\\01a26441-768c-7582-9168-7c6c9822de02\\exec-2006a2b3-fa36-4770-bf68-59a360991c6a.png"
+    },
+    {
+      "key": "journal-wood",
+      "reference": "C:/Users/new/AppData/Local/Temp/codex-clipboard-c35bb18b-9f1f-4f39-9b79-4d8efc41b3e5.jpg",
+      "prompt": "Create a single landscape 3:2 natural editorial photograph of the exact red wooden plaque in the reference. Preserve its rectangular red lacquered wood body with black geometric cutout lattice, round cricket emblem, rectangular gold plate, pair of gold support feet and stepped red base. Do not invent a different product. Place it on a dark walnut studio workbench beside the edge of a closed blank cream presentation box, plain soft taupe wall behind, subtle raking daylight. Product left of center, whole object visible with breathing room, slight three-quarter view, physically believable gold highlights and wood grain, real professional product photograph with restrained analog grain. Deep red wood, walnut brown, subdued brass, ivory. No headline, no added lettering or watermark. No fantasy architecture, oversaturated orange gold, floating elements, duplicate products or CGI sheen. This is a quiet material study for a premium awards journal.",
+      "generated": "C:\\Users\\new\\.codex\\generated_images\\01a26441-768c-7582-9168-7c6c9822de02\\exec-a64b2cb3-ecae-4416-9410-b241d68d5428.png"
+    },
+    {
+      "key": "journal-shield",
+      "reference": "C:/Users/new/AppData/Local/Temp/codex-clipboard-02ef7897-1d4b-4d6d-97fd-6b26b9a38e27.jpg",
+      "prompt": "Use the supplied green shield plaque as exact product reference for a landscape 3:2 editorial studio photograph. Keep its shield shaped translucent emerald-green body, angular gold inner shield face, small basketball emblem and green rectangular stepped base. Use this single actual product, no other trophies. Photograph on a light warm-gray tabletop, near white textured wall, long soft late-morning window shadow crossing the empty tabletop. Full object visible near the right third with breathing room, eye-level slight three-quarter camera perspective, realistic green acrylic edge refraction and soft brushed-gold reflections, not dazzling. Minimal and luxurious like a real independent design magazine photo, subtle film grain, natural imperfect studio light. No overlaid text, watermark, grand arches, luxury cliches, invented ornamental shapes or CGI render appearance. Keep the identifying geometry and colors of this actual product.",
+      "generated": "C:\\Users\\new\\.codex\\generated_images\\01a26441-768c-7582-9168-7c6c9822de02\\exec-2518d8fa-93b8-48ab-930c-626a8440ce6c.png"
+    },
+    {
+      "key": "journal-packaging",
+      "reference": "C:/Users/new/AppData/Local/Temp/codex-clipboard-c8c26209-f374-4aaf-be77-0df7fa1bd14e.jpg",
+      "prompt": "Create a landscape 3:2 editorial product photograph for Award Arts journal about packaging. Reference is our exact existing white marble and gold framed plaque with arched gold inscription and stepped white base; preserve its shape, materials and face, never substitute a random trophy. Photograph the same plaque lying snug inside an open high quality plain ivory rigid presentation box with a dark burgundy velvet fitted insert. Real tabletop, natural side window light, a small part of folded ivory tissue paper, a barely visible plain blank delivery checklist at edge. Overhead three-quarter framing, box open and filling most of image with generous edges, professional independent design magazine photo. Warm off-white, soft stone gray and muted burgundy, restrained real gold reflections, believable cardboard seams, tactile paper texture, subtle grain. No added overlay text, watermark, extra trophies, artificial glow, CGI, floating elements or decorative architecture. Respect the reference actual plaque details.",
+      "generated": "C:\\Users\\new\\.codex\\generated_images\\01a26441-768c-7582-9168-7c6c9822de02\\exec-9663a723-31d9-441d-8522-dd043161315e.png"
+    }
+  ]
+}

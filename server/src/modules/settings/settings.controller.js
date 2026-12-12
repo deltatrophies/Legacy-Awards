@@ -13,7 +13,6 @@ const defaultSettings = {
   instagramUrl: "",
   facebookUrl: "",
   customPricing: undefined,
-  salesAssignmentMode: "manual",
 };
 
 const serialize = (settings) => ({
@@ -27,7 +26,6 @@ const serialize = (settings) => ({
   instagramUrl: settings.instagramUrl || "",
   facebookUrl: settings.facebookUrl || "",
   customPricing: settings.customPricing,
-  salesAssignmentMode: settings.salesAssignmentMode || "manual",
   updatedAt: settings.updatedAt,
 });
 
@@ -35,7 +33,7 @@ async function getOrCreateSettings() {
   return Settings.findOneAndUpdate(
     { key: "site" },
     { $setOnInsert: defaultSettings },
-    { new: true, upsert: true, setDefaultsOnInsert: true },
+    { returnDocument: "after", upsert: true, setDefaultsOnInsert: true },
   );
 }
 
@@ -47,7 +45,7 @@ export async function updateSettings(req, res) {
   const settings = await Settings.findOneAndUpdate(
     { key: "site" },
     { ...req.body, key: "site" },
-    { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true },
+    { returnDocument: "after", upsert: true, runValidators: true, setDefaultsOnInsert: true },
   );
   return sendData(res, serialize(settings));
 }

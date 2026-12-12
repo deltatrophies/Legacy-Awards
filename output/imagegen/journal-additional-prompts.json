@@ -1,0 +1,23 @@
+{
+  "mode": "Built-in image_gen",
+  "assets": [
+    {
+      "key": "journal-crystal",
+      "path": "D:/AwardsArts/client/public/images/crystal 2.jpg",
+      "prompt": "One landscape 3:2 editorial photograph of the exact clear oval faceted crystal award in the reference, keeping its oval faceted edge, inscriptions and geometric transparent rectangular base, no substitute trophies. Stand it on a slate gray surface, distant off-white plaster wall, small fold of muted burgundy cloth off to one side. Frame entire object center-left, softly raking real window light, plausible transparent glass, delicate believable refractions, subtle grain and professional 70mm lens photography. Calm natural independent design magazine mood, crisp real material, no synthetic sheen, dramatic glow, fantasy architecture, added typography or watermark. Full product and base with breathing room, minimal composition.",
+      "generated": "C:\\Users\\new\\.codex\\generated_images\\01a26441-768c-7582-9168-7c6c9822de02\\exec-a0f2db50-65ec-40ef-aecb-e4c6c2d2e1d6.png"
+    },
+    {
+      "key": "journal-medal",
+      "path": "D:/AwardsArts/client/public/images/craft-medal-07.webp",
+      "prompt": "One landscape 3:2 editorial photograph featuring the exact antique bronze laurel medal from the reference, preserve its circular blank textured center, embossed leaves around border and hanging loop. Lay one medal on pale gray textured paper next to a partly coiled plain muted burgundy ribbon which threads through its loop. Real soft directional daylight, fine shadows, natural bronze patina and brushed texture, close-up flat-lay from slight angle, entire medal in frame toward center, lots of quiet paper background. Restrained understated luxury design magazine photography, no extra trophies, no duplicate medals, no new engraving or overlay text, no watermark or artificial CGI gloss.",
+      "generated": "C:\\Users\\new\\.codex\\generated_images\\01a26441-768c-7582-9168-7c6c9822de02\\exec-f54129f8-c493-4c45-afb6-5c4b3b2fd13e.png"
+    },
+    {
+      "key": "journal-school",
+      "path": "D:/AwardsArts/client/public/images/craft-ap-9502.webp",
+      "prompt": "Create one landscape 3:2 natural editorial product photograph of the exact actual asymmetrical leadership award shown in the reference. Preserve its swept black and gold body, magenta marbled narrow side panel and rectangular white marble base. Keep its recognizable actual design instead of inventing a trophy. Place whole award on a pale oak studio table, quiet warm-gray background and one neutral paper envelope near edge. Minimal design magazine photo, side window light, real plausible reflections and slightly imperfect textures, subtle film grain, centered subject with generous space on all sides. Muted setting balances vivid magenta product detail, not oversaturated. No added title or watermark, no ornate arches, no repeated products, no CGI appearance.",
+      "generated": "C:\\Users\\new\\.codex\\generated_images\\01a26441-768c-7582-9168-7c6c9822de02\\exec-d1d20829-507c-4dc6-ad6e-7c42d331aa0a.png"
+    }
+  ]
+}

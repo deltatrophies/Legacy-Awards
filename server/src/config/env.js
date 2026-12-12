@@ -6,7 +6,7 @@ const emptyToUndefined = (value) => value === "" ? undefined : value;
 const schema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   PORT: z.coerce.number().int().positive().default(5000),
-  APP_ORIGIN: z.string().default("http://localhost:5173"),
+  APP_ORIGIN: z.string().default("http://localhost:3000,http://127.0.0.1:3000"),
   MONGODB_URI: z.string().min(1),
   JWT_ACCESS_SECRET: z.string().min(32),
   JWT_REFRESH_SECRET: z.string().min(32),

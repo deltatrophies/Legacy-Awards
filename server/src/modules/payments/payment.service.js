@@ -88,7 +88,7 @@ async function upsertPaidOrder({ quote, snapshot, paymentProvider, gatewayPaymen
             ...(manualPaymentConfirmedBy ? { manualPaymentConfirmedBy, manualPaymentConfirmedAt: paidAt } : {}),
           },
         },
-        { new: true, upsert: true, runValidators: true },
+        { returnDocument: "after", upsert: true, runValidators: true },
       );
     } catch (error) {
       if (error?.code !== 11000) throw error;
@@ -294,7 +294,7 @@ async function acquirePaymentInitialization(quote) {
         failureReason: 1,
       },
     },
-    { new: true, runValidators: true },
+    { returnDocument: "after", runValidators: true },
   ).select("+initializationKey +orderSnapshot");
   if (!claimed) throw new AppError(409, "PAYMENT_INITIALIZING", "Payment checkout is already being prepared; please retry in a moment");
   return { payment: claimed, acquired: true };
@@ -337,7 +337,7 @@ export async function createPaymentOrder(reference, quoteToken, userId) {
         $addToSet: { razorpayOrderIds: gatewayOrder.id },
         $unset: { initializationKey: 1, initializationStartedAt: 1 },
       },
-      { new: true, runValidators: true },
+      { returnDocument: "after", runValidators: true },
     );
     if (!payment) throw new Error("Payment initialization ownership was lost");
     return { payment, keyId: env.RAZORPAY_KEY_ID };
@@ -410,7 +410,7 @@ async function markCaptured(payment, gatewayPayment, eventId) {
         ...(eventId ? { rawEventIds: eventId } : {}),
       },
     },
-    { new: true, runValidators: true },
+    { returnDocument: "after", runValidators: true },
   );
   if (!updated) throw new AppError(409, "PAYMENT_REFUNDED", "This payment has already been refunded");
   const order = await ensureOrder(updated);
@@ -529,7 +529,7 @@ export async function processWebhook(rawBody, signature, eventIdHeader) {
   const updated = await Payment.findOneAndUpdate(
     { _id: payment._id, rawEventIds: { $ne: eventId } },
     { $set: update, $addToSet: { rawEventIds: eventId } },
-    { new: true, runValidators: true },
+    { returnDocument: "after", runValidators: true },
   );
   if (!updated) return { duplicate: true };
 

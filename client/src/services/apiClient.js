@@ -1,10 +1,10 @@
-const API_BASE = `${import.meta.env.VITE_API_URL || ""}/api/v1`;
+const API_BASE = `${process.env.NEXT_PUBLIC_API_URL || ""}/api/v1`;
 const AUTH_SESSION_KEY = "legacyHasAuthSession";
 export const CATALOG_CHANGED_EVENT = "legacy-catalog-changed";
 export const CATALOG_CHANGED_STORAGE_KEY = "legacyCatalogChangedAt";
 export const ORDER_STATUS_CHANGED_EVENT = "legacy-order-status-changed";
 export const ORDER_STATUS_CHANGED_STORAGE_KEY = "legacyOrderStatusChangedAt";
-let accessToken = sessionStorage.getItem("legacyAccessToken") || "";
+let accessToken = typeof window === "undefined" ? "" : sessionStorage.getItem("legacyAccessToken") || "";
 let refreshPromise;
 const authRoutesWithoutRefresh = new Set(["/auth/register", "/auth/login", "/auth/refresh", "/auth/logout"]);
 
@@ -20,6 +20,7 @@ export class ApiError extends Error {
 
 function setAccessToken(token) {
   accessToken = token || "";
+  if (typeof window === "undefined") return;
   if (token) {
     sessionStorage.setItem("legacyAccessToken", token);
     localStorage.setItem(AUTH_SESSION_KEY, "true");
@@ -30,7 +31,7 @@ function setAccessToken(token) {
 }
 
 export function hasStoredAuthSession() {
-  return Boolean(accessToken || localStorage.getItem(AUTH_SESSION_KEY));
+  return typeof window !== "undefined" && Boolean(accessToken || localStorage.getItem(AUTH_SESSION_KEY));
 }
 
 async function refreshSession() {

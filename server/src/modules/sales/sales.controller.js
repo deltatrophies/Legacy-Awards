@@ -51,7 +51,7 @@ export async function markLeadViewed(req, res) {
   const record = await Model.findOneAndUpdate(
     { ...identity, assignedTo: req.auth.userId },
     { $set: { assigneeViewedAt: viewedAt } },
-    { new: true },
+    { returnDocument: "after" },
   ).select("assigneeViewedAt");
   if (!record) throw new AppError(404, "LEAD_NOT_FOUND", "Assigned lead was not found");
   return sendData(res, { viewedAt: record.assigneeViewedAt });

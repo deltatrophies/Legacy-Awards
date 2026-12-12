@@ -733,7 +733,7 @@ body::after {
 
 .legacy-page-login .award-photo img {
   object-position: 50% center;
-  filter: saturate(0.92) contrast(1.04) brightness(0.94);
+  filter: none;
 }
 
 .legacy-page-login .auth-brand {
@@ -967,7 +967,9 @@ body::after {
   }
 
   .legacy-page-login .award-photo img {
-    object-position: center 46%;
+    object-position: center;
+    object-fit: contain;
+    background: #511019;
   }
 
   .legacy-page-login .right-panel {

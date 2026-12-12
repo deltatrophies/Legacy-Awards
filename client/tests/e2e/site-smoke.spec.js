@@ -1,5 +1,30 @@
 import { expect, test } from "@playwright/test";
 
+test("direct private links hydrate and send guests to the correct login", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+  await page.route("**/admin/dashboard", async (route) => {
+    if (!route.request().isNavigationRequest()) return route.continue();
+    const response = await route.fetch();
+    const html = (await response.text()).replace("<body>", '<body cz-shortcut-listen="true">');
+    await route.fulfill({ response, body: html });
+  });
+  for (const [path, login] of [
+    ["/admin/dashboard", "/admin/login"],
+    ["/sales/dashboard", "/sales/login"],
+    ["/account/profile", "/login"],
+  ]) {
+    await page.goto(path);
+    await expect(page).toHaveURL(new RegExp(`${login}$`));
+  }
+  await page.goto("/account/orders");
+  await expect(page.getByRole("heading", { name: /quote & order history/i })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test("public catalogue flow loads without console errors", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
@@ -8,11 +33,11 @@ test("public catalogue flow loads without console errors", async ({ page }) => {
   });
 
   await page.goto("/");
-  await expect(page.getByRole("navigation")).toBeVisible();
+  await expect(page.locator(".site-nav")).toBeVisible();
 
   await page.goto("/products");
   await expect(page.getByRole("heading", { name: /Awards for every achievement/i })).toBeVisible();
-  await expect(page.locator(".catalog-card").first()).toBeVisible();
+  await expect(page.locator(".aa-catalog-card").first()).toBeVisible();
 
   await page.goto("/custom");
   await expect(page.getByRole("heading", { name: /Custom Trophy Studio/i })).toBeVisible();
@@ -22,7 +47,7 @@ test("public catalogue flow loads without console errors", async ({ page }) => {
 
 test("client-side navigation never leaves public page content hidden", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("navigation")).toBeVisible();
+  await expect(page.locator(".site-nav")).toBeVisible();
 
   const routes = [
     { link: "Our Story", page: ".legacy-page-about", content: ".legacy-page-about section" },
@@ -33,7 +58,7 @@ test("client-side navigation never leaves public page content hidden", async ({ 
   ];
 
   for (const route of routes) {
-    await page.getByRole("navigation").getByRole("link", { name: route.link, exact: true }).click();
+    await page.locator(".site-nav").getByRole("link", { name: route.link, exact: true }).click();
     await expect(page.locator(route.page)).toBeVisible();
     await expect(page.locator(route.content).first()).toBeVisible();
     await expect.poll(() => page.locator(route.content).first().evaluate((element) => ({
@@ -43,9 +68,42 @@ test("client-side navigation never leaves public page content hidden", async ({ 
   }
 });
 
+test("navbar route changes always open at the top of the next page", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".site-nav")).toBeVisible();
+
+  for (const linkName of ["Our Story", "Awards", "Journal", "Talk to Us", "Home"]) {
+    await page.evaluate(() => window.__lenis?.scrollTo(700, { immediate: true, force: true }));
+    await page.locator(".site-nav").getByRole("link", { name: linkName, exact: true }).click();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThanOrEqual(1);
+  }
+});
+
+test("navbar enquiry anchor and catalogue back navigation preserve intent", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".site-nav").getByRole("link", { name: "Send Enquiry", exact: true }).click();
+  await expect(page).toHaveURL(/\/contact#enquiry-form$/);
+  await expect(page.locator("#enquiry-form")).toBeVisible();
+  await expect.poll(() => page.locator("#enquiry-form").evaluate((element) => {
+    const top = element.getBoundingClientRect().top;
+    return top >= 0 && top < window.innerHeight;
+  })).toBe(true);
+
+  await page.goto("/products");
+  const category = page.locator(".category-tabs a").nth(1);
+  const categoryPath = await category.getAttribute("href");
+  await category.click();
+  await expect(page).toHaveURL(new RegExp(`${categoryPath}$`));
+  await expect(category).toHaveClass(/active/);
+  await page.locator(".aa-catalog-card").first().getByRole("link", { name: /^View / }).click();
+  await expect(page.getByRole("button", { name: /Add to cart/i })).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(new RegExp(`${categoryPath}$`));
+});
+
 test("account and admin entry points are reachable", async ({ page }) => {
   await page.goto("/account/orders");
-  await expect(page.getByRole("heading", { name: /Quote & order history/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Your order requests/i })).toBeVisible();
 
   await page.goto("/login");
   await expect(page.getByRole("heading", { name: /Create an Account|Welcome Back/i })).toBeVisible();
@@ -54,21 +112,21 @@ test("account and admin entry points are reachable", async ({ page }) => {
   await expect(page.getByRole("heading", { name: /Admin Login/i })).toBeVisible();
 
   await page.goto("/sales/login");
-  await expect(page.getByRole("heading", { name: /Sales Team Login/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Admin Login/i })).toBeVisible();
 });
 
 test("catalogue item can reach cart and invalid quote details are blocked", async ({ page }) => {
   await page.goto("/products");
-  const firstProduct = page.locator(".catalog-card").first();
+  const firstProduct = page.locator(".aa-catalog-card").first();
   await expect(firstProduct).toBeVisible();
   await firstProduct.getByRole("link", { name: /^View / }).click();
 
-  await expect(page.getByRole("button", { name: /Add to Quote Cart/i })).toBeVisible();
-  await page.getByRole("button", { name: /Add to Quote Cart/i }).click();
+  await expect(page.getByRole("button", { name: /Add to cart/i })).toBeVisible();
+  await page.getByRole("button", { name: /Add to cart/i }).click();
   await expect(page).toHaveURL(/\/cart$/);
-  await expect(page.getByRole("button", { name: /Send Quote Request/i })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Send Order Request/i })).toBeVisible();
 
-  await page.getByRole("button", { name: /Send Quote Request/i }).click();
+  await page.getByRole("button", { name: /Send Order Request/i }).click();
   await expect(page.getByText("Please enter your full name.")).toBeVisible();
   await expect(page.getByText("Please enter your phone number.")).toBeVisible();
   await expect(page.getByText("Please enter your email address.")).toBeVisible();
@@ -105,23 +163,15 @@ test("main screens do not overflow and the mobile navigation stays usable", asyn
   await expect(mobileMenu.getByRole("link", { name: "Talk to Us" })).toBeVisible();
 });
 
-test("sales workspace remains usable at mobile and desktop widths", async ({ page }) => {
+test("retired sales login redirects to admin at mobile and desktop widths", async ({ page }) => {
   await page.goto("/sales/login");
-  await page.getByLabel("Email").fill("sales3@awardarts.dev");
-  await page.getByLabel("Password").fill("SalesThree@123");
-  await page.getByRole("button", { name: "Open Sales Workspace" }).click();
-  await expect(page).toHaveURL(/\/sales\/dashboard$/);
-  await expect(page.getByRole("button", { name: "Unassigned queue" })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: /Claim (lead|order)/i })).toHaveCount(0);
-
   for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
     await page.setViewportSize(viewport);
-    for (const section of ["dashboard", "leads", "orders"]) {
-      await page.goto(`/sales/${section}`);
-      await expect(page.getByRole("heading", { level: 1, name: section === "orders" ? "Paid Orders" : section[0].toUpperCase() + section.slice(1), exact: true })).toBeVisible();
-      await expect(page.getByRole("button", { name: "Unassigned queue" })).toHaveCount(0);
-      await expect(page.getByRole("button", { name: /Claim (lead|order)/i })).toHaveCount(0);
-      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
-    }
+    await page.goto("/sales/login");
+    await expect(page.getByRole("heading", { name: /Admin Login/i })).toBeVisible();
+    await expect(page.getByLabel("Email")).toBeVisible();
+    await expect(page.getByLabel("Password")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Log in to admin" })).toBeVisible();
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
   }
 });

@@ -1,0 +1,542 @@
+[
+  {
+    "number": 1,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-41a32fb6-4ff3-4c82-951c-323aad413b7f.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\CA MODEL\\CA-8303.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PF MODEL\\PF-178.jpg",
+        "score": 0.231823389042438
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\CA MODEL\\CA-8301.jpg",
+        "score": 0.23327635710235886
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-a063efa7-7920-405a-a069-ae6be635cdb6.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\CA MODEL\\CA-8301.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\CA MODEL\\CA-8303.jpg",
+        "score": 0.23327635710235886
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PF MODEL\\PF-155.jpg",
+        "score": 0.26743012847655157
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-1ecba46a-ad8d-402f-bfe4-176dc3fc51b0.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\LA,ACA,RA,F, MODEL\\RA-405.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\LA,ACA,RA,F, MODEL\\RA-406.jpg",
+        "score": 0.22267748504435625
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\LA,ACA,RA,F, MODEL\\RA-401.jpg",
+        "score": 0.23425784251245432
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-43148b27-0530-48f8-bfcc-03f3a5116274.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\LA,ACA,RA,F, MODEL\\RA-403.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\LA,ACA,RA,F, MODEL\\RA-407.jpg",
+        "score": 0.21139430786628627
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\LA,ACA,RA,F, MODEL\\RA-404.jpg",
+        "score": 0.21297739393572337
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-b58dd6dc-4ed3-42dc-8059-108465ce52f2.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\LA,ACA,RA,F, MODEL\\RA-404.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\LA,ACA,RA,F, MODEL\\RA-403.jpg",
+        "score": 0.21297739393572337
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\LA,ACA,RA,F, MODEL\\RA-401.jpg",
+        "score": 0.21720227213742144
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-3407fdc2-43e0-4c94-b54a-85033d80b322.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\MC MODEL\\MC-150.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\MC MODEL\\MC-146.jpg",
+        "score": 0.20816882040979973
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\MC MODEL\\MC-149.jpg",
+        "score": 0.21802463678807713
+      }
+    ]
+  },
+  {
+    "number": 7,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-0833fa2c-c279-4dab-aca1-f4c0483b4985.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\MP MODEL\\MP-05.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\MP MODEL\\MP-06.jpg",
+        "score": 0.11921939157791045
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\MP MODEL\\MP-08.jpg",
+        "score": 0.16913811999157924
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-15e5d9ee-ad27-4a50-9bae-a592290a739a.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\MP MODEL\\MP-07.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\MP MODEL\\MP-08.jpg",
+        "score": 0.14850255820436803
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\MP MODEL\\MP-06.jpg",
+        "score": 0.1682904507821806
+      }
+    ]
+  },
+  {
+    "number": 9,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-d4ee1e5f-6560-48ce-914e-ecb83fa98bb7.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PC - MODEL\\PC-309.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PC - MODEL\\PC-32.jpg",
+        "score": 0.24152259340766086
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PC - MODEL\\PC-305.jpg",
+        "score": 0.24479759635863196
+      }
+    ]
+  },
+  {
+    "number": 10,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-21ca0af3-b5b9-401a-8ac8-ee139b9bb1ef.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PC - MODEL\\PC-417.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PC - MODEL\\PC-322.jpg",
+        "score": 0.23143220031611755
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\MC MODEL\\MC-131.jpg",
+        "score": 0.2363652458911079
+      }
+    ]
+  },
+  {
+    "number": 11,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-68816eb6-698c-4ca9-a2b2-06e5acd29f8a.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PC - MODEL\\PC-407.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PF MODEL\\PF-1613.jpg",
+        "score": 0.2550149008218229
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PC - MODEL\\PC-311.jpg",
+        "score": 0.2586530599903118
+      }
+    ]
+  },
+  {
+    "number": 12,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-bf5ea80a-910c-4efc-8636-fa0b392344f4.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\LA,ACA,RA,F, MODEL\\RA-404.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\LA,ACA,RA,F, MODEL\\RA-403.jpg",
+        "score": 0.21297739393572337
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\LA,ACA,RA,F, MODEL\\RA-401.jpg",
+        "score": 0.21720227213742144
+      }
+    ]
+  },
+  {
+    "number": 13,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-87064a32-8fe8-48a8-9df6-439388e2ad30.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PC - MODEL\\PC-21.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PC - MODEL\\PC-20.jpg",
+        "score": 0.1517112206817785
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PC - MODEL\\PC-225.jpg",
+        "score": 0.2037397343343195
+      }
+    ]
+  },
+  {
+    "number": 14,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-cd37d2ce-dd08-44a9-8b8b-5a320bbe7c5a.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PC - MODEL\\PC-34.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PF MODEL\\PF-1117.jpg",
+        "score": 0.19302357157077674
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PF MODEL\\PF-178.jpg",
+        "score": 0.22225176868888044
+      }
+    ]
+  },
+  {
+    "number": 15,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-f2fab842-c67a-4dcc-9e48-d24e658a0235.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PC - MODEL\\PC-243.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\MC MODEL\\MC-142.jpg",
+        "score": 0.23604468924600908
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\MC MODEL\\MC-131.jpg",
+        "score": 0.23753079334560054
+      }
+    ]
+  },
+  {
+    "number": 16,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-d042171b-bab1-4cac-8ae2-23204c7620c9.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PC - MODEL\\PC-423.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PC - MODEL\\PC-424.jpg",
+        "score": 0.09359104991095854
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\WOODEN MODEL\\W-6831.jpg",
+        "score": 0.18758465274029484
+      }
+    ]
+  },
+  {
+    "number": 17,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-a9af187a-6db7-4973-b34f-1005ce916ef3.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PF MODEL\\PF-1613.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PC - MODEL\\PC-311.jpg",
+        "score": 0.2193759656925782
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PF MODEL\\PF-129.jpg",
+        "score": 0.22083118731713686
+      }
+    ]
+  },
+  {
+    "number": 18,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-1b9f3f9a-9e66-4f98-bbd9-9d0f1aac7757.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PF MODEL\\PF-1119.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PF MODEL\\PF-1122.jpg",
+        "score": 0.1296742362058214
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PF MODEL\\PF-1120.jpg",
+        "score": 0.19000910980677027
+      }
+    ]
+  },
+  {
+    "number": 19,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-d8ca1c77-64df-4155-918e-79d4b649147c.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PF MODEL\\PF-1126.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PF MODEL\\PF-178.jpg",
+        "score": 0.20360617178447926
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PF MODEL\\PF-155.jpg",
+        "score": 0.20509850036866478
+      }
+    ]
+  },
+  {
+    "number": 20,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-5fc113a8-1485-4693-954a-16ad7707a33a.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PF MODEL\\PF-1129.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\BASE AND ACS\\KNOB 04.jpg",
+        "score": 0.22603876450151533
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PF MODEL\\PF-1128.jpg",
+        "score": 0.2291001761801808
+      }
+    ]
+  },
+  {
+    "number": 21,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-dcb1c9e0-b9b6-4c2a-bcc7-6cc24e7cb0b2.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PF MODEL\\PF-1130.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PC - MODEL\\PC-35.jpg",
+        "score": 0.23468476066543
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\BASE AND ACS\\FOOTBALL 06.jpg",
+        "score": 0.23521412095541022
+      }
+    ]
+  },
+  {
+    "number": 22,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-29a32871-82a5-4b49-9773-9db9bf9e0cb6.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PF MODEL\\PF-1612.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\PC - MODEL\\PC-221.jpg",
+        "score": 0.23619175070920817
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\LA,ACA,RA,F, MODEL\\RA-401.jpg",
+        "score": 0.2409593451249262
+      }
+    ]
+  },
+  {
+    "number": 23,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-771c808b-dc94-4b54-8047-c005f80914b6.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\WOODEN MODEL\\PW-3014.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\WOODEN MODEL\\PW-6819.jpg",
+        "score": 0.25324975556444534
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\WOODEN MODEL\\PW-4001.jpg",
+        "score": 0.26180893045999654
+      }
+    ]
+  },
+  {
+    "number": 24,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-1e20be49-a9bd-428a-83cd-fad6f6f62b37.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\WOODEN MODEL\\PW-1510.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\WOODEN MODEL\\PW-1509.jpg",
+        "score": 0.23502841638444744
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\WOODEN MODEL\\PW-4001.jpg",
+        "score": 0.24117301107212963
+      }
+    ]
+  },
+  {
+    "number": 25,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-9edd29a0-57dc-4c0f-b222-879ca4b0d912.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\WOODEN MODEL\\W-4724.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\WOODEN MODEL\\W-4717.jpg",
+        "score": 0.26897136572050895
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\WOODEN MODEL\\PW-4001.jpg",
+        "score": 0.28753758527888545
+      }
+    ]
+  },
+  {
+    "number": 26,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-1ffe44f8-0806-44e8-86c1-749ac5ebe005.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\WOODEN MODEL\\W-4723.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\BASE AND ACS\\DOUBLE  BASE 02.jpg",
+        "score": 0.3309905112503103
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\WOODEN MODEL\\W-4722.jpg",
+        "score": 0.33771044222058894
+      }
+    ]
+  },
+  {
+    "number": 27,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-45eb61f6-a491-4e9b-a0ec-e9c27b04cbe0.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\WOODEN MODEL\\W-6833.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\WOODEN MODEL\\W-4717.jpg",
+        "score": 0.2730547141649044
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\CA MODEL\\CA-8102.jpg",
+        "score": 0.2903212398180748
+      }
+    ]
+  },
+  {
+    "number": 28,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-0b0745dd-9a50-4baa-bd1b-382d12348078.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\WOODEN MODEL\\W-6858.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\WOODEN MODEL\\W-6859.jpg",
+        "score": 0.27662020917012
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\WOODEN MODEL\\W-6860.jpg",
+        "score": 0.2820254337724608
+      }
+    ]
+  },
+  {
+    "number": 29,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-3d3e3ef6-cbdd-41d0-855a-ce7511bbf9c7.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\WOODEN MODEL\\W-6863.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\WOODEN MODEL\\W-6864.jpg",
+        "score": 0.1498644517812175
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\WOODEN MODEL\\W-2524.jpg",
+        "score": 0.24729020341715222
+      }
+    ]
+  },
+  {
+    "number": 30,
+    "path": "C:/Users/new/AppData/Local/Temp/codex-clipboard-5ea9a166-d25b-43a9-895f-becbf9d323d3.jpg",
+    "matches": [
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\WOODEN MODEL\\W-6878.jpg",
+        "score": 0
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\WOODEN MODEL\\W-6890.jpg",
+        "score": 0.15372544547332156
+      },
+      {
+        "source": "D:\\ALL JPG\\ALL JPG\\WOODEN MODEL\\W-6824.jpg",
+        "score": 0.16247949171809856
+      }
+    ]
+  }
+]

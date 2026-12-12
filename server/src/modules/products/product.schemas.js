@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { patchSchema } from "../../common/utils/patchSchema.js";
 
 const productFields = {
   slug: z.string().trim().min(2).max(180).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
@@ -19,4 +20,4 @@ const productFields = {
 };
 
 export const createProductSchema = z.object(productFields).strict();
-export const updateProductSchema = z.object(productFields).partial().strict();
+export const updateProductSchema = patchSchema(createProductSchema);

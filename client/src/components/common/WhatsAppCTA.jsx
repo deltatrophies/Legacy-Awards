@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "@/compat/navigation";
 import { BUSINESS_NAME, createWhatsAppUrl } from "../../config/business.js";
 import "../../styles/components/whatsapp-cta.css";
 

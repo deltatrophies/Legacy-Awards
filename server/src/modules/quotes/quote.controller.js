@@ -34,7 +34,9 @@ const serialize = (quote, accessToken, { internal = false } = {}) => ({
   discount: quote.discount,
   total: quote.total,
   currency: quote.currency,
-  status: quote.status,
+  handled: quote.handled === true,
+  handledAt: quote.handledAt,
+  status: quote.handled ? "handled" : "new",
   expiresAt: quote.expiresAt,
   customerDecision: quote.customerDecision === "pending" && quote.status === "accepted" ? "accepted" : quote.customerDecision || (quote.status === "accepted" ? "accepted" : "pending"),
   customerDecisionAt: quote.customerDecisionAt,
@@ -210,7 +212,7 @@ export async function claimQuote(req, res) {
       $unset: { assigneeViewedAt: 1 },
       $push: { activity: { $each: [entry], $slice: -200 } },
     },
-    { new: true, runValidators: true },
+    { returnDocument: "after", runValidators: true },
   ).select("+internalNotes +activity").populate("assignedTo", "firstName lastName email role");
   if (!quote) throw new AppError(409, "LEAD_ALREADY_ASSIGNED", "Another sales executive has already claimed this lead");
   return sendData(res, serialize(quote, undefined, { internal: true }));
@@ -281,7 +283,7 @@ export async function createCoupon(req, res) {
 }
 
 export async function updateCoupon(req, res) {
-  const coupon = await Coupon.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
+  const coupon = await Coupon.findByIdAndUpdate(req.params.id, req.body, { returnDocument: "after", runValidators: true });
   if (!coupon) throw new AppError(404, "COUPON_NOT_FOUND", "Coupon was not found");
   return sendData(res, serializeCoupon(coupon));
 }

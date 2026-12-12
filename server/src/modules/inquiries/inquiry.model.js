@@ -1,6 +1,9 @@
 import mongoose from "mongoose";
 
 const inquirySchema = new mongoose.Schema({
+  handled: { type: Boolean, default: false, index: true },
+  handledAt: Date,
+  handledBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
   reference: { type: String, required: true, unique: true, index: true },
   userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", index: true },
   accessTokenHash: { type: String, required: true, select: false },

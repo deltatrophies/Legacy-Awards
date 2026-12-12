@@ -1,52 +1,62 @@
-import { useLayoutEffect } from "react";
-import { useLocation } from "react-router-dom";
+"use client";
+
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
+import { takePreservedScroll } from "../../utils/scrollIntent.js";
 
 export default function ScrollToTop() {
-  const { hash, pathname } = useLocation();
+  const pathname = usePathname();
+  const lastIntent = useRef({ pathname: null, top: null });
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
     }
+  }, []);
 
-    if (hash) {
-      const scrollToHashTarget = () => {
-        const target = document.getElementById(hash.slice(1));
+  useLayoutEffect(() => {
+    let frame = 0;
+    let cancelled = false;
+    const setScrollPosition = (top) => {
+      window.__lenis?.scrollTo(top, { immediate: true, force: true });
+      window.scrollTo({ top, left: 0, behavior: "auto" });
+      document.documentElement.scrollTop = top;
+      document.body.scrollTop = top;
+    };
+
+    const preservedTop = lastIntent.current.pathname === pathname ? lastIntent.current.top : takePreservedScroll(pathname);
+    lastIntent.current = { pathname, top: preservedTop };
+    const hash = window.location.hash;
+    if (preservedTop !== null) {
+      setScrollPosition(preservedTop);
+      frame = window.requestAnimationFrame(() => setScrollPosition(preservedTop));
+    } else if (hash) {
+      let attempts = 0;
+      const scrollToAnchor = () => {
+        if (cancelled) return;
+        const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+        if (!target && attempts < 60) {
+          attempts += 1;
+          frame = window.requestAnimationFrame(scrollToAnchor);
+          return;
+        }
         if (!target) return;
-        const navHeight = document.querySelector(".site-nav")?.offsetHeight || 0;
-        const targetTop = target.getBoundingClientRect().top + window.scrollY - navHeight - 18;
-        window.scrollTo({ top: Math.max(targetTop, 0), left: 0, behavior: "smooth" });
+        const navOffset = document.querySelector(".site-nav")?.getBoundingClientRect().height || 0;
+        const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - navOffset - 20);
+        setScrollPosition(top);
       };
-
-      scrollToHashTarget();
-      const frameId = window.requestAnimationFrame(scrollToHashTarget);
-      const timeoutIds = [80, 220, 500].map((delay) =>
-        window.setTimeout(scrollToHashTarget, delay),
-      );
-
-      return () => {
-        window.cancelAnimationFrame(frameId);
-        timeoutIds.forEach((timeoutId) => window.clearTimeout(timeoutId));
-      };
+      frame = window.requestAnimationFrame(scrollToAnchor);
+    } else {
+      // Reset before paint, then once more after the lazy route has committed.
+      // The second pass prevents late layout work from restoring the old offset.
+      setScrollPosition(0);
+      frame = window.requestAnimationFrame(() => setScrollPosition(0));
     }
 
-    const resetScroll = () => {
-      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
-    };
-
-    resetScroll();
-    const frameId = window.requestAnimationFrame(resetScroll);
-    const timeoutIds = [50, 150, 300, 600].map((delay) =>
-      window.setTimeout(resetScroll, delay),
-    );
-
     return () => {
-      window.cancelAnimationFrame(frameId);
-      timeoutIds.forEach((timeoutId) => window.clearTimeout(timeoutId));
+      cancelled = true;
+      window.cancelAnimationFrame(frame);
     };
-  }, [hash, pathname]);
-
+  }, [pathname]);
   return null;
 }

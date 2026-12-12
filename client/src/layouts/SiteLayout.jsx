@@ -6,6 +6,7 @@ export default function SiteLayout({ children }) {
   return (
     <>
       <Navbar />
+      <div className="site-nav-spacer" aria-hidden="true" />
       {children}
       <WhatsAppCTA />
       <Footer />

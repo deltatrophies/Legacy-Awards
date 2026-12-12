@@ -49,7 +49,7 @@ describe("automatic sales assignment", () => {
       2,
       { key: "quotes", sequence: 1 },
       { $inc: { sequence: 1 }, $set: { lastAssignee: salespeople[1]._id } },
-      { new: true },
+      { returnDocument: "after" },
     );
   });
 

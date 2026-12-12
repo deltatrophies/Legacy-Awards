@@ -1,0 +1,13 @@
+{
+  "source": "C:/Users/new/AppData/Local/Temp/codex-clipboard-4e6e377a-ae53-434b-90f4-72d34be6c5dc.png",
+  "method": "Original pixels, white-background removal and edge unmatting; no regeneration or redrawing",
+  "bounds": {
+    "left": 323,
+    "top": 287,
+    "width": 2699,
+    "height": 1228
+  },
+  "unchangedInteriorPixels": 384946,
+  "maximumDifferenceWhenRecompositedOnWhite": 1,
+  "alpha": true
+}

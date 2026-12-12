@@ -4,16 +4,16 @@
   "description": "Premium trophies, medals, plaques and custom awards across India.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7f4ee",
-  "theme_color": "#741c1c",
+  "background_color": "#f7f5f2",
+  "theme_color": "#641f32",
   "icons": [
     {
-      "src": "/images/icon-192.png",
+      "src": "/brand/award-arts-icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/images/icon-512.png",
+      "src": "/brand/award-arts-icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }

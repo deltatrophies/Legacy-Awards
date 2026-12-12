@@ -1,35 +1,34 @@
 import { useEffect, useState } from "react";
+import { BrandLockup } from "../layout/BrandMark.jsx";
 
-const MINIMUM_LOAD_TIME = 1250;
+const MAXIMUM_WAIT = 1600;
+const FADE_DURATION = 240;
 
 export default function FirstLoadLoader() {
   const [visible, setVisible] = useState(true);
   const [leaving, setLeaving] = useState(false);
 
   useEffect(() => {
-    const startedAt = window.performance?.now?.() || Date.now();
-    let finishTimer;
+    let waitTimer;
     let exitTimer;
 
     const finish = () => {
-      const now = window.performance?.now?.() || Date.now();
-      const remaining = Math.max(0, MINIMUM_LOAD_TIME - (now - startedAt));
-
-      finishTimer = window.setTimeout(() => {
-        setLeaving(true);
-        exitTimer = window.setTimeout(() => setVisible(false), 520);
-      }, remaining);
+      window.clearTimeout(waitTimer);
+      window.removeEventListener("load", finish);
+      setLeaving(true);
+      exitTimer = window.setTimeout(() => setVisible(false), FADE_DURATION);
     };
 
     if (document.readyState === "complete") {
       finish();
     } else {
       window.addEventListener("load", finish, { once: true });
+      waitTimer = window.setTimeout(finish, MAXIMUM_WAIT);
     }
 
     return () => {
       window.removeEventListener("load", finish);
-      window.clearTimeout(finishTimer);
+      window.clearTimeout(waitTimer);
       window.clearTimeout(exitTimer);
     };
   }, []);
@@ -38,12 +37,9 @@ export default function FirstLoadLoader() {
 
   return (
     <div className={`first-load-loader${leaving ? " is-leaving" : ""}`} role="status" aria-live="polite" aria-label="Loading Award Arts">
-      <div className="first-load-loader__panel">
-        <div className="first-load-loader__mark" aria-hidden="true">
-          <img className="first-load-loader__logo" src="/images/brand-logo.png" alt="" />
-        </div>
-        <p className="first-load-loader__eyebrow">Award Arts</p>
-        <div className="first-load-loader__bar" aria-hidden="true">
+      <div className="first-load-loader__panel" aria-hidden="true">
+        <BrandLockup />
+        <div className="first-load-loader__bar">
           <span />
         </div>
       </div>

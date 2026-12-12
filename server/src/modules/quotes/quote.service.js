@@ -163,14 +163,14 @@ async function reserveNextSalesperson(salespeople) {
   let cursor = await SalesAssignmentCursor.findOneAndUpdate(
     { key: "quotes" },
     { $setOnInsert: { key: "quotes", sequence: 0 } },
-    { new: true, upsert: true, setDefaultsOnInsert: true },
+    { returnDocument: "after", upsert: true, setDefaultsOnInsert: true },
   );
   for (let attempt = 0; attempt < 8; attempt += 1) {
     const assignee = nextRoundRobinSalesperson(salespeople, cursor);
     const reserved = await SalesAssignmentCursor.findOneAndUpdate(
       { key: "quotes", sequence: Number(cursor.sequence || 0) },
       { $inc: { sequence: 1 }, $set: { lastAssignee: assignee._id } },
-      { new: true },
+      { returnDocument: "after" },
     );
     if (reserved) return assignee;
     cursor = await SalesAssignmentCursor.findOne({ key: "quotes" });
@@ -244,7 +244,7 @@ export async function createQuote(input, userId) {
   for (let attempt = 0; attempt < 4; attempt += 1) {
     try {
       const quote = await Quote.create({ ...quoteInput, reference: createReference("LAQ") });
-      await applyAutomaticAssignment(quote);
+      // Requests go directly to the admin inbox; no sales assignment.
       return { quote, accessToken, created: true };
     } catch (error) {
       if (error?.code !== 11000) throw error;

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { patchSchema } from "../../common/utils/patchSchema.js";
 
 const designSchema = z.object({
   tip: z.enum(["classic", "star", "flame"]),
@@ -85,4 +86,4 @@ export const couponSchema = z.object({
   expiresAt: z.union([z.coerce.date(), z.literal(""), z.null()]).optional().transform((value) => value === "" ? undefined : value),
 }).strict();
 
-export const updateCouponSchema = couponSchema.partial().refine((value) => Object.keys(value).length > 0, { message: "At least one field is required" });
+export const updateCouponSchema = patchSchema(couponSchema).refine((value) => Object.keys(value).length > 0, { message: "At least one field is required" });

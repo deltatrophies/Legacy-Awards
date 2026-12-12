@@ -1,24 +1,50 @@
 # Award Arts
 
-Production-oriented React storefront and Node.js API. The API owns authentication, catalog data, quote pricing, inquiries, file uploads, payments, and orders.
+Production-oriented React storefront and Node.js API. The API owns authentication, catalog data, quote pricing, enquiries, file uploads, and order requests.
 
 ## Stack
 
-- React 19 + Vite
+- React 19 + Next.js 16 (App Router)
 - Node.js + Express 5
 - MongoDB Atlas + Mongoose
 - Cloudinary for artwork and inquiry attachments
 - Razorpay order creation, checkout verification, and signed webhooks
-- Zod validation, JWT rotation, Helmet, CORS, rate limiting, request IDs, and structured logs
+- Zod 4 validation, JWT rotation, Helmet, CORS, rate limiting, request IDs, and structured logs
 
 ## Local setup
 
-1. Copy `server/.env.example` to `server/.env` and fill in secrets. Never commit `.env`.
-2. Install packages with `npm install`.
-3. Optionally create the default coupon with `npm run seed`.
+1. Install Node.js 20.19 or newer (Node.js 24 is used for local verification).
+2. From the repository root, copy `server/.env.example` to `server/.env` if it does not already exist, and configure MongoDB and JWT secrets. Never commit `.env`.
+3. Install packages with `npm install` (or `npm ci` for a clean install from the lockfile).
 4. Run both applications with `npm run dev`.
 
-The storefront runs on `http://localhost:5173`; `client/vite.config.js` proxies `/api` to the API on `http://localhost:5000`.
+The storefront runs on `http://127.0.0.1:3000`; Next.js proxies `/api` to the API on `http://127.0.0.1:5000`. Keep the terminal open; press `Ctrl+C` to stop both services. Existing configured environment files can be reused without copying the examples over them.
+
+For this Windows checkout:
+
+```powershell
+cd D:\AwardsArts
+npm install
+npm run dev
+```
+
+Leave `NEXT_PUBLIC_API_URL` empty to use the same-origin API proxy. Set `AWARD_ARTS_API_ORIGIN` in the client environment only when using a different backend. The development proxy defaults to the local API; production defaults to the Render API.
+
+To run each application independently, open two terminals:
+
+```powershell
+# Terminal 1: backend
+cd D:\AwardsArts\server
+npm run dev
+```
+
+```powershell
+# Terminal 2: frontend
+cd D:\AwardsArts\client
+npm run dev
+```
+
+The backend listens on port 5000 and the frontend opens at `http://127.0.0.1:3000`. Each terminal controls only its own application. Start both to use the catalogue and account features.
 
 ## Commands
 
@@ -27,11 +53,16 @@ npm run dev          # frontend and API
 npm run dev:client   # frontend only
 npm run dev:server   # API only
 npm run build        # production frontend bundle
-npm start            # production API and built frontend
+npm start            # API only (also used by Render)
+npm run preview      # built Next.js frontend; run the API separately
 npm run seed         # idempotent default coupon seed
 npm test             # automated tests
-npm run smoke        # live database, catalog, quote, and Cloudinary checks
+npm run typecheck    # compiler check using the JavaScript project config
+npm run test:e2e     # browser checks; starts API and built frontend
+npm run smoke        # read-only database, catalog and inbox checks
 ```
+
+Before the first browser test run, install its browser with `npm exec --workspace client -- playwright install chromium`. Browser tests use ports 5000 and 4173 and require the configured MongoDB connection. `npm run smoke` is read-only; it does not create business records or uploads.
 
 Create the first admin without saving its password in a file:
 
@@ -66,29 +97,21 @@ All business endpoints are under `/api/v1`.
 
 - Auth: register, login, refresh, logout, and current user
 - Public catalog plus admin catalog management
-- Public quote submission plus staff queue and status management
-- Inquiry submission with attachments plus staff management
+- Public order-request submission with server-calculated estimates
+- Enquiry submission with attachments and customer history
 - Cloudinary artwork uploads
 - Razorpay order creation, verification, and webhooks
 - Staff order queue and fulfillment updates
 
 Access tokens are short-lived. Refresh tokens are rotated, stored hashed in MongoDB, and sent only as `HttpOnly` cookies. Quote totals and custom-design prices are recomputed by the API; client-supplied prices are never trusted.
 
-## Razorpay activation
+## Simple request workflow
 
-Set `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, and `RAZORPAY_WEBHOOK_SECRET`. Configure the webhook URL as:
+Customers send an enquiry or submit the cart as an order request. Admin sees both in the inbox at /admin/dashboard, opens the corresponding customer and requirement details, and marks the request Handled after taking action. The request can be reopened as New. Contact and payment are arranged directly outside the website.
 
-```text
-https://your-domain.example/api/v1/payments/webhook
-```
+Cart requests continue to use the existing Quote collection and /quotes submission API for compatibility. Historical paid orders are included once, without duplicating their original request. Existing data is preserved; a missing handled flag means New. Sales, manager, assignment, quote acceptance, payment selection and new online checkout routes are disabled. Only customer and admin accounts can sign in. Product, category, coupon and site-setting management remain available.
 
-For the current Render API, the webhook URL is:
-
-```text
-https://award-arts-api.onrender.com/api/v1/payments/webhook
-```
-
-Subscribe to `payment.authorized`, `payment.captured`, `payment.failed`, and `payment.refunded`, and enable automatic capture in Razorpay. Payments remain unavailable until the key pair is present. Checkout becomes available only after the customer accepts the final quote and an admin selects online payment. Use Test Mode keys and a Test Mode webhook while validating; replace all three values together for Live Mode.
+The old signed Razorpay webhook remains solely to reconcile historical pending transactions; the website cannot start a new payment. Gateway credentials are not required for new enquiries or order requests.
 
 ## Production
 

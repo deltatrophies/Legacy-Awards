@@ -1,0 +1,88 @@
+.aa-home .aa-campaign-carousel{position:relative;isolation:isolate;overflow:hidden;background:var(--campaign-bg);color:#fff6eb;transition:background 1.5s ease,color 1.2s ease}
+.campaign-scenes,.campaign-scene{position:absolute;inset:0;pointer-events:none}
+.campaign-scenes{z-index:-1}
+.campaign-scene{background:var(--scene-bg);opacity:0;z-index:0}
+/* Keep the outgoing photograph opaque under the incoming one throughout the dissolve. */
+.campaign-scene.is-previous{opacity:1;z-index:1}
+.campaign-scene.is-active{opacity:1;z-index:2}
+.aa-campaign-carousel[data-transitioned="true"] .campaign-scene.is-active{animation:campaign-dissolve 1.5s cubic-bezier(.22,.61,.36,1) both}
+.campaign-scene .aa-campaign-art{overflow:hidden}
+.campaign-scene:is(.is-active,.is-previous) picture{transform-origin:72% 68%;animation:campaign-camera-drift 8s linear both}
+.aa-campaign-carousel[data-playing="false"] .campaign-scene picture{animation-play-state:paused}
+.aa-home .aa-campaign-carousel .aa-campaign-art{position:absolute;inset:auto 0 0 auto;width:78%;height:min(calc(100% - 112px),52vw);padding:0;z-index:auto}
+.aa-campaign-carousel .aa-campaign-art picture{display:block;width:100%;height:100%}
+.aa-home .aa-campaign-carousel .aa-campaign-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:right bottom}
+.aa-home .aa-campaign-carousel .campaign-original-art{width:70%;top:112px;height:auto}
+.aa-home .aa-campaign-carousel .campaign-original-art img{object-fit:cover;object-position:65% bottom}
+/* Feather the actual photograph, rather than painting a coloured rectangle
+   over it. Both masks reach zero alpha at the image boundary, including while
+   the picture zooms, so there is no visible panel edge or gradient stop. */
+.aa-home .aa-campaign-carousel .aa-campaign-art{
+  --photo-edge:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.025) 4%,rgba(0,0,0,.12) 10%,rgba(0,0,0,.35) 17%,rgba(0,0,0,.68) 24%,rgba(0,0,0,.91) 31%,#000 39%);
+  --photo-top:linear-gradient(180deg,transparent 0,rgba(0,0,0,.08) 8px,rgba(0,0,0,.5) 20px,rgba(0,0,0,.92) 34px,#000 44px);
+  -webkit-mask-image:var(--photo-edge),var(--photo-top);
+  mask-image:var(--photo-edge),var(--photo-top);
+  -webkit-mask-composite:source-in;
+  mask-composite:intersect;
+  mask-mode:alpha;
+}
+.aa-home .aa-campaign-carousel .aa-campaign-art::after{display:none;background:none}
+.aa-home .aa-campaign-carousel .aa-campaign-inner{position:relative;z-index:2;padding-bottom:94px;pointer-events:none}
+.aa-campaign-carousel .aa-campaign-copy{max-width:51%;pointer-events:auto}
+.aa-campaign-carousel .aa-campaign-label,.aa-campaign-carousel .aa-campaign-lead{transition:color .9s ease}
+.aa-campaign-carousel .aa-campaign-label{color:#e1ccbb}
+.aa-campaign-carousel .aa-campaign-copy h1{font-size:clamp(54px,5.55vw,94px);line-height:1;min-height:2em;margin:24px 0 22px}
+.aa-campaign-carousel .aa-campaign-copy h1 em{color:#e9caa9;transition:color .9s ease}
+.aa-campaign-carousel .aa-campaign-lead{min-height:4.95em;max-width:38ch;color:#e9dacf}
+.campaign-editorial-copy h1{animation:campaign-copy-enter .9s ease .35s both}
+.campaign-editorial-copy .aa-campaign-lead{animation:campaign-copy-enter .9s ease .55s both}
+.aa-campaign-carousel .aa-campaign-actions a{transition:background .9s ease,color .9s ease}
+.aa-campaign-carousel .aa-campaign-actions a:first-child{border-radius:4px}
+.aa-campaign-carousel[data-theme="light"]{color:#382e2d}
+.aa-campaign-carousel[data-theme="light"] .aa-campaign-copy h1 em{color:#722b3c}
+.aa-campaign-carousel[data-theme="light"] .aa-campaign-label{color:#775d55}
+.aa-campaign-carousel[data-theme="light"] .aa-campaign-label span{color:#987868}
+.aa-campaign-carousel[data-theme="light"] .aa-campaign-lead{color:#695852}
+.aa-campaign-carousel[data-theme="light"] .aa-campaign-actions a:first-child{background:#641f32;color:#fff}
+.aa-campaign-carousel[data-theme="light"] .aa-campaign-actions a:last-child{color:#641f32}
+.campaign-footer{position:absolute;left:0;right:0;bottom:27px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:24px;color:inherit}
+.aa-campaign-carousel .campaign-footer{padding-right:clamp(112px,14vw,210px)}
+.campaign-caption{display:flex;align-items:center;gap:24px;font:500 10px/1.5 Manrope,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.campaign-caption>span:first-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.campaign-caption i{font-style:normal;opacity:.45;margin-left:5px}
+.campaign-caption>span:last-child{padding-left:24px;border-left:1px solid currentColor;animation:campaign-copy-enter .8s ease .45s both}
+.campaign-controls{display:flex;align-items:center;gap:7px}
+.aa-campaign-carousel .campaign-controls button{display:grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid #ffffff50;border-radius:50%;background:#ffffff08;color:inherit;cursor:pointer;transition:background .2s,border-color .2s}
+.aa-campaign-carousel .campaign-controls button:hover{background:#ffffff20;border-color:#ffffff90}
+.aa-campaign-carousel[data-theme="light"] .campaign-controls button{border-color:#68424e40;background:#ffffff32}
+.aa-campaign-carousel[data-theme="light"] .campaign-controls button:hover{background:#ffffff80;border-color:#68424e80}
+.aa-campaign-carousel :is(a,button):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.campaign-screenreader{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@keyframes campaign-copy-enter{from{opacity:0}to{opacity:1}}
+@keyframes campaign-dissolve{from{opacity:0}to{opacity:1}}
+@keyframes campaign-camera-drift{from{transform:scale(1)}to{transform:scale(1.025)}}
+@media(min-width:641px) and (max-width:1000px){.aa-campaign-carousel .aa-campaign-copy h1{font-size:clamp(44px,6vw,60px)}.aa-campaign-carousel .aa-campaign-copy{max-width:53%}.aa-campaign-carousel .aa-campaign-lead{font-size:14px}.aa-campaign-carousel .aa-campaign-actions{gap:12px}.aa-campaign-carousel .aa-campaign-actions a{font-size:11px}}
+@media(max-width:640px){
+  .aa-home .aa-campaign-carousel{display:block;min-height:720px}
+  .aa-home .aa-campaign-carousel .aa-campaign-art,.aa-home .aa-campaign-carousel .campaign-original-art{inset:auto 0 330px;width:100%;height:min(calc(100% - 434px),96.97vw);min-height:0}
+  .aa-home .aa-campaign-carousel .aa-campaign-art img,.aa-home .aa-campaign-carousel .campaign-original-art img{object-fit:contain;object-position:center bottom}
+  .aa-home .aa-campaign-carousel .aa-campaign-art{
+    --photo-edge:linear-gradient(#000,#000);
+    --photo-top:linear-gradient(180deg,transparent 0,rgba(0,0,0,.15) 8px,rgba(0,0,0,.7) 20px,#000 32px,#000 calc(100% - 48px),rgba(0,0,0,.7) calc(100% - 28px),rgba(0,0,0,.15) calc(100% - 10px),transparent 100%);
+  }
+  .aa-home .aa-campaign-carousel .aa-campaign-inner{position:absolute;bottom:77px;left:0;right:0;height:auto;min-height:0;padding-top:0;padding-bottom:0}
+  .aa-home .aa-campaign-carousel .aa-campaign-copy{max-width:100%;width:100%;padding:0}
+  .aa-campaign-carousel .aa-campaign-label{font-size:9px;gap:10px}
+  .aa-campaign-carousel .aa-campaign-copy h1{font-size:clamp(37px,10.5vw,51px);line-height:1;min-height:2em;margin:14px 0}
+  .aa-campaign-carousel .aa-campaign-lead{font-size:13px;line-height:1.65;min-height:4.95em;max-width:40ch}
+  .aa-campaign-carousel .aa-campaign-actions{flex-wrap:nowrap;gap:13px;margin-top:17px}
+  .aa-campaign-carousel .aa-campaign-actions a{font-size:10px;gap:6px;white-space:nowrap;min-height:40px}
+  .aa-campaign-carousel .aa-campaign-actions a:first-child{padding:10px 12px}
+  .campaign-footer{bottom:22px;gap:10px}
+  .aa-campaign-carousel .campaign-footer{padding-right:80px}
+  .campaign-caption{gap:10px;font-size:8px;letter-spacing:.08em}
+  .campaign-caption>span:last-child{padding-left:10px;max-width:100px}
+  .aa-campaign-carousel .campaign-controls button{width:30px;height:30px}
+  .campaign-controls{gap:4px}
+}
+@media(prefers-reduced-motion:reduce){.aa-home .aa-campaign-carousel,.campaign-scene,.aa-campaign-carousel *{transition:none!important;animation:none!important}}

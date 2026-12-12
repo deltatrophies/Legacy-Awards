@@ -10,14 +10,14 @@ const whatsappSchema = z.string()
   .refine((value) => !value || (value.length >= 10 && value.length <= 15), "WhatsApp number must include 10 to 15 digits");
 
 const customPricingSchema = z.object({
-  tip: z.record(z.coerce.number().int().nonnegative()).optional(),
-  body: z.record(z.coerce.number().int().nonnegative()).optional(),
-  base: z.record(z.coerce.number().int().nonnegative()).optional(),
-  size: z.record(z.coerce.number().positive()).optional(),
-  finish: z.record(z.coerce.number().int().nonnegative()).optional(),
-  branding: z.record(z.coerce.number().int().nonnegative()).optional(),
-  packaging: z.record(z.coerce.number().int().nonnegative()).optional(),
-  delivery: z.record(z.coerce.number().int().nonnegative()).optional(),
+  tip: z.record(z.string(), z.coerce.number().int().nonnegative()).optional(),
+  body: z.record(z.string(), z.coerce.number().int().nonnegative()).optional(),
+  base: z.record(z.string(), z.coerce.number().int().nonnegative()).optional(),
+  size: z.record(z.string(), z.coerce.number().positive()).optional(),
+  finish: z.record(z.string(), z.coerce.number().int().nonnegative()).optional(),
+  branding: z.record(z.string(), z.coerce.number().int().nonnegative()).optional(),
+  packaging: z.record(z.string(), z.coerce.number().int().nonnegative()).optional(),
+  delivery: z.record(z.string(), z.coerce.number().int().nonnegative()).optional(),
   bulkDiscounts: z.array(z.object({
     minQuantity: z.coerce.number().int().positive(),
     rate: z.coerce.number().min(0).max(95),
@@ -35,5 +35,4 @@ export const updateSettingsSchema = z.object({
   instagramUrl: z.string().trim().max(1000).optional().default(""),
   facebookUrl: z.string().trim().max(1000).optional().default(""),
   customPricing: customPricingSchema.optional(),
-  salesAssignmentMode: z.enum(["manual", "round_robin"]).optional().default("manual"),
 }).strict();

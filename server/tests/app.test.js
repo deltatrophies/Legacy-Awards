@@ -29,31 +29,15 @@ describe("HTTP application", () => {
     expect(response.body.error.code).toBe("AUTH_REQUIRED");
   });
 
-  it("validates sales contact channels before accessing a quote", async () => {
-    const response = await request(app)
-      .post("/api/v1/quotes/public/LAQ-TEST/contact-sales")
-      .send({ channel: "email" });
-    expect(response.status).toBe(422);
-    expect(response.body.error.code).toBe("VALIDATION_ERROR");
-  });
-
-  it("protects logged-in quote decisions from guests", async () => {
-    const response = await request(app)
-      .post("/api/v1/quotes/mine/507f1f77bcf86cd799439011/contact-sales")
-      .send({ channel: "call" });
-    expect(response.status).toBe(401);
-    expect(response.body.error.code).toBe("AUTH_REQUIRED");
-  });
-
-  it("protects manual payment confirmation from guests", async () => {
-    const response = await request(app).post("/api/v1/payments/manual/507f1f77bcf86cd799439011/confirm");
-    expect(response.status).toBe(401);
-    expect(response.body.error.code).toBe("AUTH_REQUIRED");
-  });
-
-  it("validates payment reconciliation references", async () => {
-    const response = await request(app).post("/api/v1/payments/reconcile").send({ quoteReference: "" });
-    expect(response.status).toBe(422);
-    expect(response.body.error.code).toBe("VALIDATION_ERROR");
+  it.each([
+    "/quotes/public/LAQ-TEST/contact-sales",
+    "/quotes/public/LAQ-TEST/accept",
+    "/quotes/mine/507f1f77bcf86cd799439011/contact-sales",
+    "/payments/manual/507f1f77bcf86cd799439011/confirm",
+    "/payments/orders", "/payments/verify", "/payments/reconcile",
+  ])("removes the old workflow endpoint %s", async (path) => {
+    const response = await request(app).post("/api/v1" + path).send({});
+    expect(response.status).toBe(404);
+    expect(response.body.error.code).toBe("ROUTE_NOT_FOUND");
   });
 });

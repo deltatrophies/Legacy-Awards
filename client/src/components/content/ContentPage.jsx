@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/compat/navigation";
 import { useExternalAssets } from "../../hooks/useExternalAssets.js";
 import { usePageStyle } from "../../hooks/usePageStyle.js";
 import Seo from "../common/Seo.jsx";
@@ -26,7 +26,7 @@ export default function ContentPage({
   usePageStyle(pageKey, css);
 
   useEffect(() => {
-    if (!externalReady || !script?.trim()) return undefined;
+    if (!externalReady || !script?.trim() || script.includes("import.meta") || script.includes("webpack")) return undefined;
 
     try {
       window.__DELTA_CURRENT_PAGE__ = pageKey;

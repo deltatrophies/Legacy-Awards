@@ -23,6 +23,44 @@ nav.top-nav {
   line-height: 1.2 !important;
 }
 
+/* Next.js redesign: keep every existing navigation action in the supplied light editorial system. */
+html body .site-nav {
+  min-height: 80px !important;
+  border-bottom: 1px solid #eae6e2 !important;
+  background: rgba(255,255,255,.97) !important;
+  box-shadow: none !important;
+  color: #24211f !important;
+  backdrop-filter: blur(14px);
+}
+html body .site-nav .logo-text { color: #24211f !important; }
+html body .site-nav .logo-text em { color: #641f32 !important; }
+html body .site-nav .nav-links a { color: #77716d !important; }
+html body .site-nav .nav-links a:hover,
+html body .site-nav .nav-links a.active { color: #24211f !important; }
+html body .site-nav .nav-links a::after { background: #641f32 !important; }
+
+/* Keep the current section visible after the pointer leaves the link. */
+html body nav.site-nav .nav-links a[aria-current="page"] {
+  color: #641f32 !important;
+  text-shadow: none !important;
+}
+html body nav.site-nav .nav-links a[aria-current="page"]::after {
+  transform: scaleX(1);
+  box-shadow: none;
+}
+html body nav.site-nav .mobile-menu a[aria-current="page"] {
+  color: #641f32 !important;
+  background: #f7edf1 !important;
+  border-color: #ddc3cc !important;
+}
+html body nav.site-nav .mobile-menu a[aria-current="page"]::after {
+  color: #641f32;
+}
+html body .site-nav .nav-btn { border-color: #641f32 !important; background: transparent !important; color: #641f32 !important; }
+html body .site-nav .nav-btn:hover { background: #641f32 !important; color: white !important; }
+html body .site-nav .nav-icon-link { border-color: #eae6e2 !important; background: white !important; color: #24211f !important; }
+html body .site-nav .menu-toggle span { background: #24211f !important; }
+
 nav.site-nav .logo {
   position: relative;
   flex: 0 0 auto;
@@ -965,3 +1003,35 @@ body.custom-studio-notice-active {
   }
 
 }
+
+html body nav.site-nav .logo .logo-text {
+  background: none !important;
+  color: #24211f !important;
+  -webkit-text-fill-color: #24211f !important;
+}
+html body nav.site-nav .logo .logo-text em {
+  color: #641f32 !important;
+  -webkit-text-fill-color: #641f32 !important;
+}
+
+/* Awards collection flyout, opened by hover, keyboard focus or its toggle. */
+nav.site-nav .nav-awards{position:static;align-self:stretch;display:flex;align-items:center}
+.nav-awards-trigger{display:flex;align-items:center;gap:5px}
+.nav-awards-trigger>button{display:grid;place-items:center;width:20px;height:32px;padding:0;background:none;border:0;color:#77716d;cursor:pointer}
+.nav-awards-trigger>button[aria-expanded="true"] svg{transform:rotate(180deg)}
+.nav-awards-trigger>button:focus-visible{outline:2px solid #85475a;outline-offset:3px;border-radius:4px}
+.awards-dropdown{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:min(820px,calc(100vw - 64px));padding-top:10px;text-transform:none;letter-spacing:normal}
+.awards-dropdown[hidden]{display:none}
+.awards-dropdown::before{content:"";position:absolute;top:-24px;left:0;right:0;height:35px}
+.awards-dropdown-surface{position:relative;padding:30px;background:#fff;border:1px solid #eae3e5;border-radius:14px;box-shadow:0 22px 55px #36202a1a}
+.awards-dropdown-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:22px;border-bottom:1px solid #eee8ea}
+.awards-dropdown-heading>div>span{font:600 9px/1.5 Manrope,Arial,sans-serif;letter-spacing:.18em;color:#8b6470}
+.awards-dropdown-heading h2{font:400 28px/1.25 Georgia,serif;color:#342d2f;margin:8px 0 0}
+html body nav.site-nav .awards-dropdown-heading>a{font-size:10px!important;letter-spacing:.02em!important;text-transform:none!important;color:#641f32!important;gap:7px;white-space:nowrap}
+.awards-dropdown-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;padding-top:12px}
+html body nav.site-nav .awards-dropdown-grid>a{display:flex!important;justify-content:space-between;gap:8px;padding:15px 3px!important;font:500 13px/1.5 Manrope,Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;border-bottom:1px solid #f0ebed;color:#665a5f!important}
+html body nav.site-nav .awards-dropdown-grid>a::after,html body nav.site-nav .awards-dropdown-heading>a::after{display:none}
+html body nav.site-nav .awards-dropdown-grid>a:hover,html body nav.site-nav .awards-dropdown-grid>a[aria-current="page"]{color:#641f32!important;background:#faf5f7}
+.awards-dropdown-grid>a>span{color:#ac909a}
+.awards-dropdown a:focus-visible{outline:2px solid #85475a;outline-offset:2px}
+.awards-dropdown-grid>p{font-size:12px;color:#796b70;grid-column:1/-1}

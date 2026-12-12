@@ -1,0 +1,13 @@
+{
+  "mode": "Built-in image_gen edit",
+  "generated": "C:\\Users\\new\\.codex\\generated_images\\01a26441-768c-7582-9168-7c6c9822de02\\exec-a2ea3e9e-327e-4a8e-bdeb-d89cc8c11b54.png",
+  "prompt": "Precise product color/material correction of IMAGE 1, using IMAGE 2 as authoritative actual product reference. IMAGE 1 is the edit target: KEEP the existing 1536x1024 landscape composition, warm neutral wall and table, window shadows, framing, position of the shield and camera angle exactly. Change ONLY the trophy's green body, green borders and green base to match IMAGE 2's actual light turquoise/sea-green opaque satin lacquered material. The current dark emerald transparent-glass look in IMAGE 1 is WRONG. Replace it with the noticeably lighter, more blue/turquoise, softly reflective solid opaque green finish of IMAGE 2. Match Image 2 color identity under neutral daylight rather than tinting dark emerald. The green should feel like painted opaque polished material, not transparent glass: remove glass-like see-through edges, dark green translucent facets and the green light spill under the base. The base must be solid light turquoise/teal-green matching reference. Keep all gold borders, bright gold/yellow inscription plate, blue WINNER stripe, emblem, black and red text, product silhouette, exact proportions and placement unchanged. Retain believable gentle shadows and soft product highlights consistent with the scene. Do not redesign the award, do not add objects or text, do not alter the background. Closely follow Image 2's actual trophy color and opaque finish.",
+  "references": [
+    "C:/Users/new/AppData/Local/Temp/codex-clipboard-5839cdc3-b44f-4efd-a259-845ec60298b0.png",
+    "C:/Users/new/AppData/Local/Temp/codex-clipboard-d32ab492-46bf-40cc-86a9-4b8c6e997b38.jpg"
+  ],
+  "outputs": [
+    "D:/AwardsArts/client/public/images/journal-shield-v2-800.webp",
+    "D:/AwardsArts/client/public/images/journal-shield-v2-1536.webp"
+  ]
+}

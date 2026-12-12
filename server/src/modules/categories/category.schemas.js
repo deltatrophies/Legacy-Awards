@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { patchSchema } from "../../common/utils/patchSchema.js";
 
 const categoryFields = {
   slug: z.string().trim().min(2).max(80).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
@@ -10,4 +11,4 @@ const categoryFields = {
 };
 
 export const createCategorySchema = z.object(categoryFields).strict();
-export const updateCategorySchema = z.object(categoryFields).partial().strict();
+export const updateCategorySchema = patchSchema(createCategorySchema);

@@ -1,9 +1,11 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { NavLink, useLocation, useNavigate } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "@/compat/navigation";
 import { navigationLinks } from "../../data/navigation.js";
 import { BUSINESS_NAME } from "../../config/business.js";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { readStorage } from "../../utils/storage.js";
+import { BrandLockup } from "./BrandMark.jsx";
+import AwardsMenu from "./AwardsMenu.jsx";
 import "../../styles/layout/navbar.css";
 
 function AccountIcon() {
@@ -25,6 +27,7 @@ function MenuIcon({ type }) {
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
+  const [isDocked, setIsDocked] = useState(false);
   const [customStudioNoticeOpen, setCustomStudioNoticeOpen] = useState(false);
   const menuId = useId();
   const accountMenuId = useId();
@@ -35,6 +38,29 @@ export default function Navbar() {
   const { user, logout } = useAuth();
   const [cartQuantity, setCartQuantity] = useState(0);
   const enquiryHref = "/contact#enquiry-form";
+
+  useEffect(() => {
+    let docked = window.scrollY > 32;
+    let frame = 0;
+    setIsDocked(docked);
+    const update = () => {
+      frame = 0;
+      // Separate thresholds prevent flickering near the top of the page.
+      const next = window.scrollY > 48 ? true : window.scrollY < 12 ? false : docked;
+      if (next !== docked) {
+        docked = next;
+        setIsDocked(next);
+      }
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
   useEffect(() => {
     const updateCartQuantity = () => {
@@ -130,14 +156,14 @@ export default function Navbar() {
 
   return (
     <>
-    <nav className="site-nav" data-menu-open={menuOpen ? "true" : "false"}>
+    <nav className="site-nav" data-docked={isDocked ? "true" : "false"} data-menu-open={menuOpen ? "true" : "false"}>
       <NavLink to="/" className="logo" aria-label={`${BUSINESS_NAME} home`}>
-        <img src="/images/brand-logo.png" alt="logo" />
-        <span className="logo-text">Award <em>Arts</em></span>
+        <BrandLockup tagline={false} />
       </NavLink>
 
       <ul className="nav-links">
         {navigationLinks.map((item) => (
+          item.path === "/products" ? <AwardsMenu key={item.path} /> :
           <li key={item.path}>
             <NavLink to={item.path} end={item.path === "/"} onClick={(event) => handleNavigationClick(event, item.path)}>
               {item.label}

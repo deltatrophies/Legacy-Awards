@@ -1,0 +1,22 @@
+/* Source artwork, with transparency. Never apply tinting, framing or a backdrop. */
+.aa-brand{display:inline-flex;align-items:center;gap:0;line-height:0;vertical-align:middle}
+.aa-brand img.aa-brand__logo{display:block;width:200px;height:auto;max-width:100%;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;filter:none;object-fit:contain}
+html body nav.site-nav .logo .aa-brand{width:148px;font-size:0}
+html body nav.site-nav .logo .aa-brand img.aa-brand__logo{width:148px!important;height:auto!important;max-height:68px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:none!important;object-fit:contain}
+.aa-footer-brand .aa-brand img.aa-brand__logo{width:240px}
+.first-load-loader .aa-brand img.aa-brand__logo{width:240px;height:auto;max-width:100%}
+.legacy-page-login .auth-brand{position:static!important;display:inline-flex;align-self:center;justify-self:center;align-items:center;margin:0 auto 25px;padding:0;background:transparent!important;line-height:0;transform:none}
+.legacy-page-login .auth-brand .aa-brand__logo{width:190px}
+.admin-login-form-wrap .admin-login-brand{position:static;display:inline-flex;align-self:flex-start;margin:0 0 26px;padding:0;background:transparent;line-height:0}
+.admin-login-form-wrap .admin-login-brand .aa-brand__logo{width:190px;height:auto;object-fit:contain}
+.admin-sidebar{background:#f8f7f6!important;color:#392d32!important;border-right:1px solid #e9e2e5}
+.admin-sidebar .admin-brand{display:flex;flex-direction:column;gap:15px;align-items:flex-start;padding:0;background:transparent}
+.admin-sidebar .admin-brand .aa-brand__logo{width:210px}
+.admin-sidebar .admin-brand>span:last-child{font:600 9px/1.4 Manrope,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#887780}
+.admin-sidebar .admin-nav a{color:#70616a;font-weight:600}
+.admin-sidebar .admin-nav a:hover{background:#eee5e9;color:#641f32}
+.admin-sidebar .admin-nav a.active{background:#641f32;color:#fff}
+.admin-sidebar .admin-user-box{border-color:#e3dce0}
+.admin-sidebar .admin-user-box small{color:#8b7e85}
+.admin-sidebar .admin-user-box button{color:#641f32;border-color:#d6c5cc;background:transparent}
+@media(max-width:640px){html body nav.site-nav .logo .aa-brand{width:132px}html body nav.site-nav .logo .aa-brand img.aa-brand__logo{width:132px!important;max-height:61px!important}.aa-footer-brand .aa-brand img.aa-brand__logo{width:215px}.legacy-page-login .auth-brand .aa-brand__logo{width:165px}}

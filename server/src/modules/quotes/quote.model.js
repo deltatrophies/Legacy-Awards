@@ -32,6 +32,9 @@ const activitySchema = new mongoose.Schema({
 }, { _id: true });
 
 const quoteSchema = new mongoose.Schema({
+  handled: { type: Boolean, default: false, index: true },
+  handledAt: Date,
+  handledBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
   reference: { type: String, required: true, unique: true, index: true },
   idempotencyKey: { type: String, unique: true, sparse: true, select: false },
   accessTokenHash: { type: String, required: true, select: false },

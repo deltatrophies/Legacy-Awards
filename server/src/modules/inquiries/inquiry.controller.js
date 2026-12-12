@@ -10,7 +10,7 @@ import { Inquiry } from "./inquiry.model.js";
 const createAccessToken = () => randomBytes(32).toString("base64url");
 const hashAccessToken = (accessToken) => createHash("sha256").update(accessToken).digest("hex");
 
-const publicInquiryProjection = "reference name email phone organization type quantity event message status createdAt updatedAt";
+const publicInquiryProjection = "reference name email phone organization type quantity event message status handled handledAt createdAt updatedAt";
 const inquiryQuery = (id) => /^[a-f0-9]{24}$/i.test(id) ? { _id: id } : { reference: id };
 const visibilityFor = (auth) => auth.role === "admin" ? {} : { assignedTo: auth.userId };
 const populateOwners = (query) => query
@@ -70,7 +70,7 @@ export async function update(req, res) {
   const inquiry = await populateOwners(Inquiry.findOneAndUpdate(
     { ...inquiryQuery(req.params.id), ...visibilityFor(req.auth) },
     { $set: { status: req.body.status } },
-    { new: true, runValidators: true },
+    { returnDocument: "after", runValidators: true },
   ));
   if (!inquiry) throw new AppError(404, "INQUIRY_NOT_FOUND", "Inquiry was not found");
   return sendData(res, inquiry);

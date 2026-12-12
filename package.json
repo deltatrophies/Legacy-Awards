@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "workspaces": [
     "client",
     "server"
@@ -20,6 +23,8 @@
     "demo:workflow:reset": "npm run demo:workflow:reset --workspace server",
     "smoke": "npm run smoke --workspace server",
     "test": "npm run test --workspace server",
+    "typecheck": "npm run typecheck --workspace client",
+    "test:e2e": "npm run test:e2e --workspace client",
     "test:watch": "npm run test:watch --workspace server"
   },
   "devDependencies": {

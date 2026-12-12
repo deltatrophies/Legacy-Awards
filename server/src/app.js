@@ -55,6 +55,7 @@ app.use(cors({
 }));
 app.use(compression());
 
+// Historical pending payments may still send signed callbacks. New checkout routes are disabled.
 // Razorpay requires the exact bytes; this route must precede JSON parsing.
 app.post("/api/v1/payments/webhook", express.raw({ type: "application/json", limit: "256kb" }), asyncHandler(webhook));
 

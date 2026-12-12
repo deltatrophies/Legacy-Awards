@@ -10,6 +10,9 @@ const activitySchema = new mongoose.Schema({
 }, { _id: true });
 
 const orderSchema = new mongoose.Schema({
+  handled: { type: Boolean, default: false, index: true },
+  handledAt: Date,
+  handledBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
   reference: { type: String, required: true, unique: true, index: true },
   quote: { type: mongoose.Schema.Types.ObjectId, ref: "Quote", required: true, unique: true },
   user: { type: mongoose.Schema.Types.ObjectId, ref: "User", index: true },

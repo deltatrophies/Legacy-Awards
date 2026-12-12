@@ -120,7 +120,7 @@ export async function update(req, res) {
   const product = await Product.findOneAndUpdate(
     { slug: req.params.slug },
     withCloudinaryPublicIds(req.body),
-    { new: true, runValidators: true },
+    { returnDocument: "after", runValidators: true },
   );
   if (!product) throw new AppError(404, "PRODUCT_NOT_FOUND", "Product was not found");
   await deleteCloudinaryImages(removedImages(previousProduct.images, product.images));
@@ -128,13 +128,13 @@ export async function update(req, res) {
 }
 
 export async function remove(req, res) {
-  const product = await Product.findOneAndUpdate({ slug: req.params.slug }, { isActive: false }, { new: true });
+  const product = await Product.findOneAndUpdate({ slug: req.params.slug }, { isActive: false }, { returnDocument: "after" });
   if (!product) throw new AppError(404, "PRODUCT_NOT_FOUND", "Product was not found");
   return res.status(204).send();
 }
 
 export async function restore(req, res) {
-  const product = await Product.findOneAndUpdate({ slug: req.params.slug }, { isActive: true }, { new: true, runValidators: true });
+  const product = await Product.findOneAndUpdate({ slug: req.params.slug }, { isActive: true }, { returnDocument: "after", runValidators: true });
   if (!product) throw new AppError(404, "PRODUCT_NOT_FOUND", "Product was not found");
   return sendData(res, serialize(product));
 }

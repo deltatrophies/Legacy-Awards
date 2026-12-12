@@ -1570,3 +1570,11 @@
     font-size: 11px;
   }
 }
+/* Keep pending requests distinct from a successfully loaded empty catalogue. */
+.catalog-skeleton{min-width:0;padding-bottom:22px;border:1px solid #ece8e5;background:#fff}
+.catalog-skeleton-image{aspect-ratio:1/1;background:#f1efed;margin-bottom:20px}
+.catalog-skeleton-line{height:12px;margin:12px 20px;background:#efedeb;width:65%;border-radius:3px}
+.catalog-skeleton-short{width:36%;height:9px}
+.catalog-load-error{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 24px;margin-bottom:24px;border:1px solid #ead6dc;background:#fff8fa;color:#641f32;font-size:13px;line-height:1.7}
+.catalog-load-error p{margin:0}.catalog-load-error button{flex:none;background:#641f32;color:#fff;border:0;padding:11px 18px;font:inherit;cursor:pointer}.catalog-load-error button:focus-visible{outline:2px solid #641f32;outline-offset:4px}
+@media(max-width:640px){.catalog-load-error{align-items:flex-start;flex-direction:column}}

@@ -26,6 +26,7 @@ function signTokens(user) {
 }
 
 async function issueSession(user, userAgent) {
+  if (!["admin", "customer"].includes(user.role)) throw new AppError(403, "ROLE_DISABLED", "Only customer and admin accounts are supported");
   const tokens = signTokens(user);
   user.sessions = (user.sessions || []).filter((session) => session.expiresAt > new Date()).slice(-4);
   user.sessions.push({
@@ -79,7 +80,7 @@ export async function updateProfile(userId, input) {
   const user = await User.findByIdAndUpdate(
     userId,
     { firstName: input.firstName, lastName: input.lastName },
-    { new: true, runValidators: true },
+    { returnDocument: "after", runValidators: true },
   );
   if (!user || !user.isActive) throw new AppError(404, "USER_NOT_FOUND", "User was not found");
   return user;
@@ -89,7 +90,7 @@ export async function updateAvatar(userId, uploaded) {
   const user = await User.findByIdAndUpdate(
     userId,
     { avatarUrl: uploaded.url, avatarPublicId: uploaded.publicId },
-    { new: true, runValidators: true },
+    { returnDocument: "after", runValidators: true },
   );
   if (!user || !user.isActive) throw new AppError(404, "USER_NOT_FOUND", "User was not found");
   return user;

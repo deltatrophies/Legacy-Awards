@@ -1,5 +1,6 @@
 node_modules/
 dist/
+client/.next/
 client/playwright-report/
 client/test-results/
 *.log

@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --paper: #FFFFFF;
+    --warm: #F7F5F2;
+    --maroon: #641F32;
+    --maroon-deep: #4E1827;
+    --ink: #24211F;
+    --ink-soft: #77716D;
+    --line: #EAE6E2;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Lenis smooth-scroll recommended styles */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+}
+
+::selection {
+    background: var(--maroon);
+    color: #fff;
+}
+
+:focus-visible {
+    outline: 2px solid var(--maroon);
+    outline-offset: 3px;
+}
+
+@layer components {
+    .container-aa {
+        @apply mx-auto w-full max-w-[1360px] px-6 sm:px-10 lg:px-16;
+    }
+    .eyebrow {
+        @apply text-[11px] font-medium uppercase tracking-[0.28em] text-ink-soft;
+    }
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-3 bg-maroon px-9 py-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-white transition-colors duration-300 hover:bg-maroon-deep;
+    }
+    .btn-outline {
+        @apply inline-flex items-center justify-center gap-3 border border-ink/25 px-9 py-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-white;
+    }
+    .btn-light {
+        @apply inline-flex items-center justify-center gap-3 bg-warm px-9 py-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-maroon transition-colors duration-300 hover:bg-white;
+    }
+    .btn-outline-light {
+        @apply inline-flex items-center justify-center gap-3 border border-white/40 px-9 py-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-white transition-colors duration-300 hover:bg-white hover:text-maroon;
+    }
+    .link-arrow {
+        @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-maroon transition-colors duration-300 hover:text-maroon-deep;
+    }
+    .nav-link {
+        @apply relative py-1 text-[12px] font-medium uppercase tracking-[0.18em] text-ink-soft transition-colors duration-300 hover:text-ink;
+    }
+    .field-label {
+        @apply text-[10px] font-semibold uppercase tracking-[0.24em] text-ink-soft;
+    }
+    .field-input {
+        @apply w-full border-b border-line bg-transparent py-3 text-[15px] text-ink placeholder:text-ink-faint outline-none transition-colors duration-300 focus:border-maroon;
+    }
+}
+
+@keyframes marquee {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+.marquee-track {
+    animation: marquee 60s linear infinite;
+    will-change: transform;
+}
+
+.marquee-track:hover {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .marquee-track {
+        animation: none;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

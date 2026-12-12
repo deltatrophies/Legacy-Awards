@@ -12,6 +12,8 @@ const serializeCustomerOrder = (order) => {
   return {
     id: String(value._id || ""),
     reference: value.reference,
+    handled: value.handled === true,
+    handledAt: value.handledAt,
     customer: value.customer,
     items: value.items,
     subtotal: value.subtotal,
@@ -100,7 +102,7 @@ export async function claim(req, res) {
       $set: { assignedTo: req.auth.userId, assignedBy: req.auth.userId, assignedAt: new Date() },
       $push: { activity: { $each: [entry], $slice: -200 } },
     },
-    { new: true, runValidators: true },
+    { returnDocument: "after", runValidators: true },
   ).select("+activity").populate("assignedTo", "firstName lastName email role");
   if (!order) throw new AppError(409, "ORDER_ALREADY_ASSIGNED", "Another sales executive has already claimed this order");
   await Quote.updateOne(

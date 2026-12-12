@@ -23,4 +23,11 @@ npm test
 npm run smoke
 ```
 
-The API defaults to `http://localhost:5000` and all business routes are under `/api/v1`.
+To start only the backend in this checkout:
+
+```powershell
+cd D:\AwardsArts\server
+npm run dev
+```
+
+The API defaults to `http://127.0.0.1:5000` and all business routes are under `/api/v1`. Check `http://127.0.0.1:5000/api/health` for database connectivity. Run the client separately in a second terminal; stopping it does not stop this backend.
