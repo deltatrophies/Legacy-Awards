@@ -14,7 +14,7 @@ Implemented for the canonical website **https://www.awardarts.in**. Deploy both 
 - `/sitemap.xml` is served by Next, includes all 654 current public URLs and product/article images, and refreshes every five minutes. Private/account/cart/admin URLs are excluded. `lastmod` appears only when a real product update date exists.
 - `/robots.txt` allows public pages/assets, excludes API endpoints and points to the sitemap. Private routes have both noindex metadata and an X-Robots-Tag header. They remain crawlable so search engines can see noindex.
 - The apex `awardarts.in` permanently redirects to the canonical www hostname. Existing legacy-domain redirects remain.
-- The business city is Jalandhar, Punjab, India, as confirmed by the owner. The incorrect Delhi/Okhla template address was removed from public copy/default settings; exact street, PIN, phone and business hours are not invented for structured data.
+- The owner-confirmed address is Street No. 4, Grand Trunk Rd, Janta Colony, Suranussi, Jalandhar, Punjab 144008. Contact, footer, admin defaults, API defaults and Organization/Place structured data share this location and the supplied Google Maps link. Old saved city-only/Delhi defaults are upgraded when read; deliberate future admin address changes remain supported. Phone and business hours are not invented for structured data.
 
 ## Catalogue freshness
 
@@ -44,7 +44,7 @@ The optional `BING_SITE_VERIFICATION` setting supports a real Bing ownership tok
 
 ## Google Business Profile — pending actual business details
 
-The setup screen was opened. A public listing was **not created or verified**. It needs the exact shop address/PIN, public phone, opening hours, and confirmation whether Award Arts is a separately signed business or the same operation as Delta Trophies. Search for an existing profile before creating one to avoid a duplicate. Complete Google's offered verification method using the real premises/contact information.
+The setup screen was opened. A public listing was **not created or verified**. The owner has now supplied the exact address/PIN and the existing Delta Trophies Maps location: https://maps.app.goo.gl/ATQng1wMTxU9D1wc9. Any profile setup still needs the public phone, opening hours, and confirmation whether Award Arts is a separately signed business or the same operation as Delta Trophies. Search for an existing profile before creating one to avoid a duplicate. Complete Google's offered verification method using the real premises/contact information.
 
 Use the real business name, the appropriate trophy/award business category, the canonical website, accurate contact details and original shop/product photographs. Ask actual customers for honest reviews; do not fabricate reviews or mass-create directory links. Add social/profile links to Organization metadata only after ownership and the URLs are confirmed.
 
@@ -60,6 +60,6 @@ npm run seo:verify
 
 The local SEO audit starts temporary servers on ports 4174/4175, uses a read-only public catalogue fixture and closes them afterwards. It verifies initial HTML/head metadata, canonical URLs, JSON-LD, HTTP statuses, private noindex, all product pages, the sitemap, browser pagination/category changes and no-JavaScript visibility. It does not submit real enquiries or modify production data.
 
-Evidence: `output/seo/before-audit.json`, `after-audit.json`, `product-seo-audit.json`, and `product-desktop.png`. Thirty-four browser regression tests cover loading, scroll preservation, category navigation, product names/details, carts, hosted-logo preview downloads, configured WhatsApp links and admin product-enquiry identity. Ranking and indexing remain Google's decisions; no placement or indexing deadline is promised.
+Evidence: `output/seo/before-audit.json`, `after-audit.json`, `product-seo-audit.json`, and `product-desktop.png`. Browser regression tests cover loading, scroll preservation, category navigation, product names/details, carts, hosted-logo preview downloads, configured WhatsApp links and admin product-enquiry identity. Ranking and indexing remain Google's decisions; no placement or indexing deadline is promised.
 
 References: [Google JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), [pagination](https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading), [product structured data](https://developers.google.com/search/docs/appearance/structured-data/product-snippet), [spam policies](https://developers.google.com/search/docs/essentials/spam-policies).

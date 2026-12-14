@@ -1,5 +1,6 @@
 import { sendData } from "../../common/utils/response.js";
 import { Settings } from "./settings.model.js";
+import { BUSINESS_ADDRESS, BUSINESS_MAP_URL, resolveBusinessLocation } from "../../../../shared/business/location.js";
 
 const defaultSettings = {
   key: "site",
@@ -7,9 +8,9 @@ const defaultSettings = {
   email: "orders@awardarts.in",
   phone: "",
   whatsapp: "",
-  address: "Jalandhar, Punjab, India",
+  address: BUSINESS_ADDRESS,
   timings: "Mon-Sat, 10:00 AM - 7:00 PM",
-  mapUrl: "",
+  mapUrl: BUSINESS_MAP_URL,
   instagramUrl: "",
   facebookUrl: "",
   customPricing: undefined,
@@ -20,9 +21,8 @@ const serialize = (settings) => ({
   email: settings.email,
   phone: settings.phone || "",
   whatsapp: settings.whatsapp || "",
-  address: settings.address === "B-14, Okhla Phase II, New Delhi - 110020" ? "Jalandhar, Punjab, India" : settings.address,
+  ...resolveBusinessLocation(settings),
   timings: settings.timings || "",
-  mapUrl: settings.mapUrl || "",
   instagramUrl: settings.instagramUrl || "",
   facebookUrl: settings.facebookUrl || "",
   customPricing: settings.customPricing,

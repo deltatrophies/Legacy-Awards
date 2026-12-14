@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { BUSINESS_ADDRESS, BUSINESS_MAP_URL } from "../../../shared/business/location.js";
 
 const snapshot = JSON.parse(readFileSync(resolve("src/data/catalogSnapshot.json"), "utf8"));
 const products = snapshot.products.filter(item => ["acrylic-awards-ap-9502", "pc-models-pc-309", "ca-models-ca-8301"].includes(item.id));
@@ -23,6 +24,14 @@ test("the WhatsApp shortcut uses the number configured in public business settin
   await page.route(/\/api\/v1\/settings$/, route => route.fulfill({ json: { success: true, data: { whatsapp: "919876543210" } } }));
   await page.goto("/products");
   await expect(page.getByRole("link", { name: "Get a quote on WhatsApp", exact: true })).toHaveAttribute("href", /^https:\/\/wa\.me\/919876543210\?text=/);
+});
+
+test("contact and footer show the full confirmed address even with old saved settings", async ({ page }) => {
+  await page.route(/\/api\/v1\/settings$/, route => route.fulfill({ json: { success: true, data: { address: "Jalandhar, Punjab, India", mapUrl: "" } } }));
+  await page.goto("/contact");
+  await expect(page.locator(".contact-page")).toContainText(BUSINESS_ADDRESS);
+  await expect(page.locator(`.contact-page a[href="${BUSINESS_MAP_URL}"]`)).toBeVisible();
+  await expect(page.locator(`footer a[href="${BUSINESS_MAP_URL}"]`)).toHaveText(BUSINESS_ADDRESS);
 });
 
 test("direct private links hydrate and send guests to the correct login", async ({ page }) => {

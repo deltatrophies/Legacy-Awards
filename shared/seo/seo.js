@@ -1,3 +1,5 @@
+import { BUSINESS_MAP_URL, BUSINESS_POSTAL_ADDRESS } from "../business/location.js";
+
 export const SITE_URL = "https://www.awardarts.in";
 export const BRAND = "Award Arts";
 export const DEFAULT_IMAGE = "/images/og-default.jpg";
@@ -48,7 +50,7 @@ export const withProductSearchTerms = product => product ? { ...product, searchT
 
 export function organizationGraph() {
   return { "@context": "https://schema.org", "@graph": [
-    { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: BRAND, url: SITE_URL, address: { "@type": "PostalAddress", addressLocality: "Jalandhar", addressRegion: "Punjab", addressCountry: "IN" }, logo: { "@type": "ImageObject", url: absoluteUrl("/brand/award-arts-logo-640.png") } },
+    { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: BRAND, url: SITE_URL, address: BUSINESS_POSTAL_ADDRESS, location: { "@type": "Place", address: BUSINESS_POSTAL_ADDRESS, hasMap: BUSINESS_MAP_URL }, logo: { "@type": "ImageObject", url: absoluteUrl("/brand/award-arts-logo-640.png") } },
     { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: BRAND, url: SITE_URL, inLanguage: "en-IN", publisher: { "@id": `${SITE_URL}/#organization` } },
   ] };
 }
@@ -84,7 +86,7 @@ export function collectionSeo({ category, categoryName, page = 1, products = [] 
 export const staticSeo = {
   "/": { title: "Trophies & Custom Awards in Jalandhar | Award Arts", description: "Explore personalised trophies, medals, plaques and corporate awards from Award Arts in Jalandhar. Discuss engraving, event requirements and bulk orders." },
   "/about": { title: "Our Story & Award Craftsmanship | Award Arts", description: "Meet Award Arts and discover our approach to personalised trophies, plaques, medals and recognition products for schools, businesses and events." },
-  "/contact": { title: "Enquire About Trophies & Custom Awards | Award Arts", description: "Contact Award Arts for trophy enquiries, corporate awards, medals, mementos, engraving and bulk requirements. Share your product, quantity and event details." },
+  "/contact": { title: "Contact Award Arts | Trophies in Suranussi, Jalandhar", description: "Visit Award Arts on Grand Trunk Road, Suranussi, Jalandhar 144008. Enquire about personalised trophies, medals, corporate awards and bulk orders." },
   "/custom": { title: "Custom Trophy Design & Personalisation | Award Arts", description: "Plan a custom trophy with Award Arts. Explore design choices, finishes, award text and logo placement, then send your requirements for a production quote." },
   "/blogs": { title: "Trophy Buying Guides & Award Ideas | Award Arts Journal", description: "Practical guides to choosing trophies, medals, plaques and corporate awards. Explore engraving, materials, event planning and thoughtful recognition ideas." },
   "/privacy": { title: "Privacy Policy | Award Arts", description: "Read the Award Arts privacy policy covering customer enquiries, account information, data use and your privacy choices." },

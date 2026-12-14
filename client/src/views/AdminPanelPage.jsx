@@ -1,3 +1,4 @@
+import { BUSINESS_ADDRESS, BUSINESS_MAP_URL } from "../config/business.js";
 import { BrandLockup } from "../components/layout/BrandMark.jsx";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, Navigate, NavLink, useLocation, useParams } from "@/compat/navigation";
@@ -50,9 +51,9 @@ const settingsTemplate = {
   email: "orders@awardarts.in",
   phone: "",
   whatsapp: "91XXXXXXXXXX",
-  address: "Jalandhar, Punjab, India",
+  address: BUSINESS_ADDRESS,
   timings: "Mon-Sat, 10:00 AM - 7:00 PM",
-  mapUrl: "",
+  mapUrl: BUSINESS_MAP_URL,
   instagramUrl: "",
   facebookUrl: "",
 };

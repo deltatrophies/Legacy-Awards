@@ -9,10 +9,10 @@
 .campaign-scene .aa-campaign-art{overflow:hidden}
 .campaign-scene:is(.is-active,.is-previous) picture{transform-origin:72% 68%;animation:campaign-camera-drift 8s linear both}
 .aa-campaign-carousel[data-playing="false"] .campaign-scene picture{animation-play-state:paused}
-.aa-home .aa-campaign-carousel .aa-campaign-art{position:absolute;inset:auto 0 0 auto;width:78%;height:min(calc(100% - 112px),52vw);padding:0;z-index:auto}
+.aa-home .aa-campaign-carousel .aa-campaign-art{position:absolute;inset:auto 0 0 auto;width:min(78%,calc(max(150svh,840px) - 168px));height:auto;aspect-ratio:3/2;padding:0;z-index:auto}
 .aa-campaign-carousel .aa-campaign-art picture{display:block;width:100%;height:100%}
 .aa-home .aa-campaign-carousel .aa-campaign-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:right bottom}
-.aa-home .aa-campaign-carousel .campaign-original-art{width:70%;top:112px;height:auto}
+.aa-home .aa-campaign-carousel .campaign-original-art{width:70%;top:112px;height:auto;aspect-ratio:auto}
 .aa-home .aa-campaign-carousel .campaign-original-art img{object-fit:cover;object-position:65% bottom}
 /* Feather the actual photograph, rather than painting a coloured rectangle
    over it. Both masks reach zero alpha at the image boundary, including while
@@ -26,7 +26,9 @@
   mask-composite:intersect;
   mask-mode:alpha;
 }
-.aa-home .aa-campaign-carousel .aa-campaign-art::after{display:none;background:none}
+/* Keep the feather on the photograph's real edge: a contain-fit letterbox
+   would move that edge inside the mask and reveal a vertical panel seam. */
+.aa-home .aa-campaign-carousel .aa-campaign-art::after{content:"";display:block;position:absolute;inset:0 auto 0 0;width:32%;background:none;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);-webkit-mask-image:linear-gradient(90deg,#000,transparent);mask-image:linear-gradient(90deg,#000,transparent);pointer-events:none}
 .aa-home .aa-campaign-carousel .aa-campaign-inner{position:relative;z-index:2;padding-bottom:94px;pointer-events:none}
 .aa-campaign-carousel .aa-campaign-copy{max-width:51%;pointer-events:auto}
 .aa-campaign-carousel .aa-campaign-label,.aa-campaign-carousel .aa-campaign-lead{transition:color .9s ease}
@@ -64,10 +66,11 @@
 @media(min-width:641px) and (max-width:1000px){.aa-campaign-carousel .aa-campaign-copy h1{font-size:clamp(44px,6vw,60px)}.aa-campaign-carousel .aa-campaign-copy{max-width:53%}.aa-campaign-carousel .aa-campaign-lead{font-size:14px}.aa-campaign-carousel .aa-campaign-actions{gap:12px}.aa-campaign-carousel .aa-campaign-actions a{font-size:11px}}
 @media(max-width:640px){
   .aa-home .aa-campaign-carousel{display:block;min-height:720px}
-  .aa-home .aa-campaign-carousel .aa-campaign-art,.aa-home .aa-campaign-carousel .campaign-original-art{inset:auto 0 330px;width:100%;height:min(calc(100% - 434px),96.97vw);min-height:0}
+  .aa-home .aa-campaign-carousel .aa-campaign-art,.aa-home .aa-campaign-carousel .campaign-original-art{inset:auto 0 330px;width:min(100%,calc((max(100svh,720px) - 434px) * 768 / 745));height:auto;min-height:0;aspect-ratio:768/745;margin-inline:auto}
+  .aa-home .aa-campaign-carousel .aa-campaign-art::after{display:none}
   .aa-home .aa-campaign-carousel .aa-campaign-art img,.aa-home .aa-campaign-carousel .campaign-original-art img{object-fit:contain;object-position:center bottom}
   .aa-home .aa-campaign-carousel .aa-campaign-art{
-    --photo-edge:linear-gradient(#000,#000);
+    --photo-edge:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent);
     --photo-top:linear-gradient(180deg,transparent 0,rgba(0,0,0,.15) 8px,rgba(0,0,0,.7) 20px,#000 32px,#000 calc(100% - 48px),rgba(0,0,0,.7) calc(100% - 28px),rgba(0,0,0,.15) calc(100% - 10px),transparent 100%);
   }
   .aa-home .aa-campaign-carousel .aa-campaign-inner{position:absolute;bottom:77px;left:0;right:0;height:auto;min-height:0;padding-top:0;padding-bottom:0}

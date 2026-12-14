@@ -3,6 +3,8 @@ import { Link, useSearchParams } from "@/compat/navigation";
 import { createPortal } from "react-dom";
 import {
   BUSINESS_ADDRESS,
+  BUSINESS_MAP_URL,
+  resolveBusinessLocation,
   BUSINESS_EMAIL,
   BUSINESS_NAME,
   BUSINESS_WHATSAPP,
@@ -73,14 +75,14 @@ export default function ContactPage() {
     whatsapp: BUSINESS_WHATSAPP,
     address: BUSINESS_ADDRESS,
     timings: "",
-    mapUrl: "",
+    mapUrl: BUSINESS_MAP_URL,
   });
 
   useEffect(() => {
     let active = true;
     settingsApi.get()
       .then((settings) => {
-        if (active && settings) setBusiness((current) => ({ ...current, ...settings, address: settings.address === "B-14, Okhla Phase II, New Delhi - 110020" ? BUSINESS_ADDRESS : settings.address || BUSINESS_ADDRESS }));
+        if (active && settings) setBusiness((current) => ({ ...current, ...settings, ...resolveBusinessLocation(settings) }));
       })
       .catch(() => {});
     return () => { active = false; };

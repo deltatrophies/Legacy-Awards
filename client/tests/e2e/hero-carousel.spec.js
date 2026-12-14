@@ -4,6 +4,26 @@ test.beforeEach(async ({ page }) => {
   await page.route(/\/api\/v1\/(?:categories|products)(?:\?.*)?$/, (route) => route.fulfill({ json: { success: true, data: [] } }));
 });
 
+test("all hero photographs blend at their real edges on short and wide screens", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1440, height: 780 });
+  await page.goto("/");
+  const hero = page.locator(".aa-campaign-carousel");
+  for (const viewport of [{ width: 1440, height: 780 }, { width: 1920, height: 780 }, { width: 1280, height: 600 }, { width: 390, height: 736 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(viewport);
+    for (let slide = 1; slide <= 10; slide++) {
+      await expect(hero).toHaveAttribute("data-slide", String(slide));
+      const image = hero.locator(".is-active img");
+      await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+      if (slide !== 1 || viewport.width <= 640) {
+        const ratioError = await image.evaluate(img => { const box = img.getBoundingClientRect(); return Math.abs(box.width / box.height - img.naturalWidth / img.naturalHeight); });
+        expect(ratioError, `Photo ${slide} must not have an internal letterbox edge at ${viewport.width}x${viewport.height}`).toBeLessThan(.005);
+      }
+      await page.getByRole("button", { name: "Next hero image", exact: true }).click();
+    }
+  }
+});
+
 test("all ten scenes retain their images, matching copy and working manual controls", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 1440, height: 900 });

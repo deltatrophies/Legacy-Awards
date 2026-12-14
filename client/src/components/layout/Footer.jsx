@@ -1,4 +1,5 @@
 "use client";
+import { BUSINESS_ADDRESS, BUSINESS_MAP_URL } from "../../config/business.js";
 
 import Link from "next/link";
 import BrandMark, { StarMark } from "./BrandMark.jsx";
@@ -14,7 +15,7 @@ export default function Footer() {
       <div className="aa-footer-brand"><BrandMark /><p>Premium trophies, medals, plaques and mementos thoughtfully crafted to honour achievement across India.</p><span><StarMark className="h-3 w-3" /> Premium Trophy Makers · Since 2001</span></div>
       <nav><h3 className="eyebrow">Explore</h3><ul>{explore.map(([label, path]) => <li key={path}><Link href={path}>{label}</Link></li>)}</ul></nav>
       <nav><h3 className="eyebrow">Order Confidence</h3><ul>{policyLinks.map((item) => <li key={item.path}><Link href={item.path}>{item.label}</Link></li>)}<li><Link href="/account/enquiries">Track Enquiry</Link></li></ul></nav>
-      <div><h3 className="eyebrow">Contact</h3><ul><li><a href="mailto:orders@awardarts.in">orders@awardarts.in</a></li><li><a href="tel:+919971937207">+91 99719 37207</a></li><li>Jalandhar, Punjab, India</li></ul><Link className="link-arrow" href="/contact#enquiry-form">Make an enquiry</Link></div>
+      <div><h3 className="eyebrow">Contact</h3><ul><li><a href="mailto:orders@awardarts.in">orders@awardarts.in</a></li><li><a href="tel:+919971937207">+91 99719 37207</a></li><li><a href={BUSINESS_MAP_URL} target="_blank" rel="noreferrer">{BUSINESS_ADDRESS}</a></li></ul><Link className="link-arrow" href="/contact#enquiry-form">Make an enquiry</Link></div>
     </div>
     <div className="aa-footer-bottom"><div className="container-aa"><p>© {new Date().getFullYear()} Award Arts. All rights reserved.</p><p><StarMark className="h-3 w-3" /> Crafted to honour what matters</p></div></div>
   </footer>;
