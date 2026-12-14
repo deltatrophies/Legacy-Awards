@@ -1,4 +1,29 @@
 import { expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
+const snapshot = JSON.parse(readFileSync(resolve("src/data/catalogSnapshot.json"), "utf8"));
+const products = snapshot.products.filter(item => ["acrylic-awards-ap-9502", "pc-models-pc-309", "ca-models-ca-8301"].includes(item.id));
+const categories = snapshot.categories.filter(group => products.some(item => item.category === group.slug));
+
+test.beforeEach(async ({ page }) => {
+  await page.route("**/api/v1/**", route => {
+    const url = new URL(route.request().url());
+    if (route.request().method() !== "GET") return route.fulfill({ status: 400, json: { success: false, error: { message: "Unexpected write in read-only smoke test" } } });
+    let data = {};
+    if (url.pathname.endsWith("/categories")) data = categories;
+    else if (url.pathname.endsWith("/products")) data = products;
+    else if (url.pathname.includes("/products/")) data = products.find(item => url.pathname.endsWith('/' + item.id));
+    return route.fulfill({ json: { success: true, data } });
+  });
+  await page.route("https://res.cloudinary.com/**", route => route.fulfill({ path: resolve("public/images/craft-ap-9502.webp"), contentType: "image/webp" }));
+});
+
+test("the WhatsApp shortcut uses the number configured in public business settings", async ({ page }) => {
+  await page.route(/\/api\/v1\/settings$/, route => route.fulfill({ json: { success: true, data: { whatsapp: "919876543210" } } }));
+  await page.goto("/products");
+  await expect(page.getByRole("link", { name: "Get a quote on WhatsApp", exact: true })).toHaveAttribute("href", /^https:\/\/wa\.me\/919876543210\?text=/);
+});
 
 test("direct private links hydrate and send guests to the correct login", async ({ page }) => {
   const errors = [];
@@ -14,14 +39,14 @@ test("direct private links hydrate and send guests to the correct login", async 
   });
   for (const [path, login] of [
     ["/admin/dashboard", "/admin/login"],
-    ["/sales/dashboard", "/sales/login"],
+    ["/sales/dashboard", "/admin/login"],
     ["/account/profile", "/login"],
   ]) {
     await page.goto(path);
     await expect(page).toHaveURL(new RegExp(`${login}$`));
   }
   await page.goto("/account/orders");
-  await expect(page.getByRole("heading", { name: /quote & order history/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Your order requests/i })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -53,7 +78,7 @@ test("client-side navigation never leaves public page content hidden", async ({ 
     { link: "Our Story", page: ".legacy-page-about", content: ".legacy-page-about section" },
     { link: "Awards", page: ".commerce-page", content: ".commerce-page > section" },
     { link: "Custom Studio", page: ".customizer-page", content: ".customizer-head" },
-    { link: "Journal", page: ".blogs-page", content: ".blogs-page section" },
+    { link: "Journal", page: ".journal-page", content: ".journal-page section" },
     { link: "Talk to Us", page: ".contact-page", content: ".contact-page section" },
   ];
 

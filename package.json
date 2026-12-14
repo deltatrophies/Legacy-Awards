@@ -25,7 +25,10 @@
     "test": "npm run test --workspace server",
     "typecheck": "npm run typecheck --workspace client",
     "test:e2e": "npm run test:e2e --workspace client",
-    "test:watch": "npm run test:watch --workspace server"
+    "test:watch": "npm run test:watch --workspace server",
+    "test:unit": "node --test client/tests/unit/featuredCatalog.test.mjs client/tests/unit/productNames.test.mjs client/tests/unit/seo.test.mjs client/tests/unit/storage.test.mjs",
+    "seo:verify": "node client/scripts/verify-seo.mjs",
+    "seo:refresh": "node client/scripts/refresh-seo-catalog.mjs"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

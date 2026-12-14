@@ -50,7 +50,7 @@ const settingsTemplate = {
   email: "orders@awardarts.in",
   phone: "",
   whatsapp: "91XXXXXXXXXX",
-  address: "B-14, Okhla Phase II, New Delhi - 110020",
+  address: "Jalandhar, Punjab, India",
   timings: "Mon-Sat, 10:00 AM - 7:00 PM",
   mapUrl: "",
   instagramUrl: "",

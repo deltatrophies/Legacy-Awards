@@ -9,22 +9,33 @@ import MotionSystem from "@/components/common/MotionSystem";
 import ScrollToTop from "@/components/common/ScrollToTop";
 import PageSkeleton from "@/components/common/PageSkeleton";
 import SiteLayout from "@/layouts/SiteLayout";
+import HomePage from "@/views/HomePage";
+import AboutPage from "@/views/AboutPage";
+import ProductsPage from "@/views/ProductsPage";
+import ProductDetailPage from "@/views/ProductDetailPage";
+import CustomPage from "@/views/CustomPage";
+import BlogsPage from "@/views/BlogsPage";
+import JournalArticlePage from "@/views/JournalArticlePage";
+import ContactPage from "@/views/ContactPage";
+import PrivacyPage from "@/views/PrivacyPage";
+import ReturnsPage from "@/views/ReturnsPage";
+import ShippingPage from "@/views/ShippingPage";
 
 const pages = {
-  home: lazy(() => import("@/views/HomePage")),
-  about: lazy(() => import("@/views/AboutPage")),
-  products: lazy(() => import("@/views/ProductsPage")),
-  product: lazy(() => import("@/views/ProductDetailPage")),
+  home: HomePage,
+  about: AboutPage,
+  products: ProductsPage,
+  product: ProductDetailPage,
   compare: lazy(() => import("@/views/ComparePage")),
-  custom: lazy(() => import("@/views/CustomPage")),
-  blogs: lazy(() => import("@/views/BlogsPage")),
-  journalArticle: lazy(() => import("@/views/JournalArticlePage")),
-  contact: lazy(() => import("@/views/ContactPage")),
+  custom: CustomPage,
+  blogs: BlogsPage,
+  journalArticle: JournalArticlePage,
+  contact: ContactPage,
   cart: lazy(() => import("@/views/CartPage")),
   quoteSuccess: lazy(() => import("@/views/QuoteSuccessPage")),
-  privacy: lazy(() => import("@/views/PrivacyPage")),
-  returns: lazy(() => import("@/views/ReturnsPage")),
-  shipping: lazy(() => import("@/views/ShippingPage")),
+  privacy: PrivacyPage,
+  returns: ReturnsPage,
+  shipping: ShippingPage,
   login: lazy(() => import("@/views/LoginPage")),
   profile: lazy(() => import("@/views/ProfilePage")),
   orders: lazy(() => import("@/views/OrdersPage")),
@@ -41,7 +52,7 @@ const pages = {
 const browserStatePages = new Set([
   pages.admin, pages.adminLogin, pages.profile,
   pages.orders, pages.enquiries, pages.wishlist, pages.cart, pages.quoteSuccess,
-  pages.compare, pages.custom,
+  pages.compare,
 ]);
 
 const subscribeToHydration = () => () => {};
@@ -79,25 +90,26 @@ function resolvePage(pathname) {
   return [pages.notFound, true];
 }
 
-function RouteContent() {
+function RouteContent({ initialData }) {
   const pathname = usePathname() || "/";
   if (pathname === "/sales" || pathname.startsWith("/sales/")) return <><Navigate to="/admin/login" replace /><PageSkeleton /></>;
   if (pathname === "/admin" || pathname === "/sales") {
     return <><Navigate to={`${pathname}/dashboard`} replace /><PageSkeleton /></>;
   }
   const [Component, publicLayout] = resolvePage(pathname);
-  const screen = <Suspense fallback={<PageSkeleton />}><Component /></Suspense>;
+  const publicPage = [pages.home, pages.about, pages.products, pages.product, pages.custom, pages.blogs, pages.journalArticle, pages.contact, pages.privacy, pages.returns, pages.shipping].includes(Component);
+  const screen = publicPage ? <Component initialData={initialData} /> : <Suspense fallback={<PageSkeleton />}><Component initialData={initialData} /></Suspense>;
   const content = browserStatePages.has(Component) ? <BrowserStateBoundary>{screen}</BrowserStateBoundary> : screen;
   return publicLayout ? <SiteLayout>{content}</SiteLayout> : content;
 }
 
-export default function ClientApplication() {
+export default function ClientApplication({ initialData }) {
   return (
     <AuthProvider>
       <FirstLoadLoader />
       <MotionSystem />
       <ScrollToTop />
-      <RouteContent />
+      <RouteContent initialData={initialData} />
     </AuthProvider>
   );
 }

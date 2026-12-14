@@ -46,9 +46,14 @@ export default function CartPage() {
     catalogApi.list().then((products) => {
       if (!active) return;
       const validIds = new Set((products || []).map((product) => product.id));
+      const catalogue = new Map((products || []).map((product) => [product.id, product]));
       setItems((current) => {
-        const next = current.filter((item) => item.design || validIds.has(item.id));
-        if (next.length !== current.length) writeStorage("cart", next);
+        const next = current.filter((item) => item.design || validIds.has(item.id)).map((item) => {
+          const latest = catalogue.get(item.id);
+          if (item.design || !latest || (item.name === latest.name && item.modelCode === latest.modelCode)) return item;
+          return { ...item, name: latest.name, modelCode: latest.modelCode };
+        });
+        if (next.length !== current.length || next.some((item, index) => item !== current[index])) writeStorage("cart", next);
         return next;
       });
     }).catch(() => {});

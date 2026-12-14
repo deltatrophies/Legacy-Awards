@@ -1,10 +1,17 @@
+import { withProductSearchTerms } from "../../../shared/seo/seo.js";
+import { withProductName } from "../utils/productNames.js";
+import { writeStorage } from "../utils/storage.js";
+
 const API_BASE = `${process.env.NEXT_PUBLIC_API_URL || ""}/api/v1`;
 const AUTH_SESSION_KEY = "legacyHasAuthSession";
 export const CATALOG_CHANGED_EVENT = "legacy-catalog-changed";
 export const CATALOG_CHANGED_STORAGE_KEY = "legacyCatalogChangedAt";
 export const ORDER_STATUS_CHANGED_EVENT = "legacy-order-status-changed";
 export const ORDER_STATUS_CHANGED_STORAGE_KEY = "legacyOrderStatusChangedAt";
-let accessToken = typeof window === "undefined" ? "" : sessionStorage.getItem("legacyAccessToken") || "";
+let accessToken = "";
+if (typeof window !== "undefined") {
+  try { accessToken = sessionStorage.getItem("legacyAccessToken") || ""; } catch { /* Browser storage may be disabled. */ }
+}
 let refreshPromise;
 const authRoutesWithoutRefresh = new Set(["/auth/register", "/auth/login", "/auth/refresh", "/auth/logout"]);
 
@@ -21,17 +28,20 @@ export class ApiError extends Error {
 function setAccessToken(token) {
   accessToken = token || "";
   if (typeof window === "undefined") return;
-  if (token) {
-    sessionStorage.setItem("legacyAccessToken", token);
-    localStorage.setItem(AUTH_SESSION_KEY, "true");
-  } else {
-    sessionStorage.removeItem("legacyAccessToken");
-    localStorage.removeItem(AUTH_SESSION_KEY);
-  }
+  try {
+    if (token) sessionStorage.setItem("legacyAccessToken", token);
+    else sessionStorage.removeItem("legacyAccessToken");
+  } catch { /* The access token remains in memory for this tab. */ }
+  try {
+    if (token) localStorage.setItem(AUTH_SESSION_KEY, "true");
+    else localStorage.removeItem(AUTH_SESSION_KEY);
+  } catch { /* A storage restriction must not turn a successful login into an error. */ }
 }
 
 export function hasStoredAuthSession() {
-  return typeof window !== "undefined" && Boolean(accessToken || localStorage.getItem(AUTH_SESSION_KEY));
+  if (typeof window === "undefined") return false;
+  if (accessToken) return true;
+  try { return Boolean(localStorage.getItem(AUTH_SESSION_KEY)); } catch { return false; }
 }
 
 async function refreshSession() {
@@ -82,13 +92,13 @@ export async function apiRequest(path, options = {}, allowRefresh = true, includ
 
 function notifyCatalogChanged() {
   const changedAt = String(Date.now());
-  localStorage.setItem(CATALOG_CHANGED_STORAGE_KEY, changedAt);
+  writeStorage(CATALOG_CHANGED_STORAGE_KEY, changedAt);
   window.dispatchEvent(new CustomEvent(CATALOG_CHANGED_EVENT, { detail: { changedAt } }));
 }
 
 function notifyOrderStatusChanged() {
   const changedAt = String(Date.now());
-  localStorage.setItem(ORDER_STATUS_CHANGED_STORAGE_KEY, changedAt);
+  writeStorage(ORDER_STATUS_CHANGED_STORAGE_KEY, changedAt);
   window.dispatchEvent(new CustomEvent(ORDER_STATUS_CHANGED_EVENT, { detail: { changedAt } }));
 }
 
@@ -120,8 +130,8 @@ export const authApi = {
 };
 
 export const catalogApi = {
-  list: () => apiRequest("/products?limit=1000"),
-  get: (slug) => apiRequest(`/products/${encodeURIComponent(slug)}`),
+  list: async () => (await apiRequest("/products?limit=1000")).map(item => withProductSearchTerms(withProductName(item))),
+  get: async (slug) => withProductSearchTerms(withProductName(await apiRequest(`/products/${encodeURIComponent(slug)}`))),
   adminList: ({ page = 1, limit = 50, category = "all", search = "" } = {}) => {
     const params = new URLSearchParams({
       page: String(page),

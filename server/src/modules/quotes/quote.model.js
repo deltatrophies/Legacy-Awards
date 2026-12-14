@@ -4,6 +4,7 @@ const quoteItemSchema = new mongoose.Schema({
   kind: { type: String, enum: ["catalog", "custom"], required: true },
   product: { type: mongoose.Schema.Types.ObjectId, ref: "Product" },
   sku: String,
+  modelCode: String,
   name: { type: String, required: true },
   image: String,
   quantity: { type: Number, required: true, min: 1 },

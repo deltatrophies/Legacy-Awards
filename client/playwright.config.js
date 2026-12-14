@@ -17,8 +17,8 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 60000,
   }, {
-    command: "npm run build && npm run start -- --port 4173",
-    env: { AWARD_ARTS_API_ORIGIN: "http://127.0.0.1:5000", NEXT_PUBLIC_API_URL: "" },
+    command: process.env.E2E_SKIP_BUILD ? "npm run start -- --port 4173" : "npm run build && npm run start -- --port 4173",
+    env: { AWARD_ARTS_SSR_DATA_MODE: "client", AWARD_ARTS_API_ORIGIN: "http://127.0.0.1:5000", NEXT_PUBLIC_API_URL: "" },
     url: "http://127.0.0.1:4173",
     reuseExistingServer: !process.env.CI,
     timeout: 120000,

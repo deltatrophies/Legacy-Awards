@@ -1,0 +1,76 @@
+import { expect, test } from "@playwright/test";
+import { resolve } from "node:path";
+
+const award = { id: "acrylic-awards-ap-9502", name: "AP-9502", category: "acrylic-awards", sku: "LA-73C6620CF08C", image: "/images/AP-9502.jpg", images: [{ url: "/images/AP-9502.jpg" }], description: "Personalised recognition award", minOrder: 1, price: 0 };
+const snapshot = { productId: "507f1f77bcf86cd799439012", slug: award.id, name: "Leadership Acrylic Award", modelCode: "AP-9502", sku: award.sku, image: award.image, category: award.category };
+const enquiry = { _id: "507f1f77bcf86cd799439013", kind: "inquiry", reference: "LAI-PRODUCT-TEST", createdAt: "2026-12-14T09:00:00Z", handled: false, customer: { name: "Asha Singh", email: "asha@example.test", phone: "9876543210", organization: "Example School" }, type: "pricing", quantity: 12, message: "Please call me about personalisation.", product: snapshot, items: [] };
+
+test.beforeEach(async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.route(/\/api\/v1\/products\?limit=1000$/, route => route.fulfill({ json: { success: true, data: [award] } }));
+  await page.route(/\/api\/v1\/products\/acrylic-awards-ap-9502$/, route => route.fulfill({ json: { success: true, data: award } }));
+  await page.route(/\/api\/v1\/categories(?:\?.*)?$/, route => route.fulfill({ json: { success: true, data: [{ slug: award.category, name: "Acrylic Models" }] } }));
+  await page.route(/\/api\/v1\/settings$/, route => route.fulfill({ json: { success: true, data: {} } }));
+  await page.route("**/images/AP-9502.jpg", route => route.fulfill({ path: resolve("public/images/craft-ap-9502.webp"), contentType: "image/webp" }));
+});
+
+test("product enquiry keeps its exact product when the customer edits the message", async ({ page }) => {
+  let submitted = "";
+  await page.route(/\/api\/v1\/inquiries$/, async route => {
+    submitted = route.request().postDataBuffer().toString("utf8");
+    await route.fulfill({ status: 201, json: { success: true, data: { reference: enquiry.reference, accessToken: "test-enquiry-access-token-123456789", status: "new", createdAt: enquiry.createdAt } } });
+  });
+  await page.goto(`/products/${award.id}`);
+  await page.getByLabel("Choose quantity", { exact: true }).fill("12");
+  await page.getByRole("link", { name: "Ask about this award", exact: true }).click();
+  const selected = page.getByLabel("Product for this enquiry", { exact: true });
+  await expect(selected).toContainText(snapshot.name);
+  await expect(selected).toContainText(snapshot.modelCode);
+  await page.locator('input[name="name"]').fill(enquiry.customer.name);
+  await page.locator('input[name="email"]').fill(enquiry.customer.email);
+  await page.locator('input[name="phone"]').fill(enquiry.customer.phone);
+  await page.locator('input[name="organization"]').fill(enquiry.customer.organization);
+  await page.locator('textarea[name="message"]').fill(enquiry.message);
+  await page.getByRole("button", { name: "Submit enquiry", exact: true }).click();
+  await expect(page.getByText("Enquiry sent", { exact: true })).toBeVisible();
+  expect(submitted).toMatch(new RegExp(`name="productId"\\r\\n\\r\\n${award.id}`));
+  expect(submitted).toContain(enquiry.message);
+  expect(submitted).toMatch(/name="quantity"\r\n\r\n12/);
+});
+
+test("changing the selected product updates default enquiry details but preserves customer edits", async ({ page }) => {
+  await page.route(/\/api\/v1\/products\/second-award$/, route => route.fulfill({ json: { success: true, data: { ...award, id: "second-award", name: "Victory Cup" } } }));
+  await page.goto(`/contact?product=Leadership%20Acrylic%20Award&productId=${award.id}&quantity=12`);
+  const message = page.locator('textarea[name="message"]');
+  await expect(message).toHaveValue(/Leadership Acrylic Award/);
+  await page.locator('input[name="name"]').fill("Asha Singh");
+  await page.evaluate(() => window.history.pushState(null, "", "/contact?product=Victory%20Cup&productId=second-award&quantity=30"));
+  await expect(message).toHaveValue(/Victory Cup/);
+  await expect(page.locator('input[name="quantity"]')).toHaveValue("30");
+  await expect(page.locator('input[name="name"]')).toHaveValue("Asha Singh");
+  await message.fill("Please engrave our school logo.");
+  await page.locator('input[name="quantity"]').fill("42");
+  await page.evaluate(id => window.history.pushState(null, "", `/contact?product=Leadership%20Acrylic%20Award&productId=${id}&quantity=7`), award.id);
+  await expect(page.getByLabel("Product for this enquiry", { exact: true })).toContainText(snapshot.name);
+  await expect(message).toHaveValue("Please engrave our school logo.");
+  await expect(page.locator('input[name="quantity"]')).toHaveValue("42");
+});
+
+test("admin sees the product name, model, photo and link alongside the customer", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("legacyHasAuthSession", "true"));
+  await page.route(/\/api\/v1\/auth\/refresh$/, route => route.fulfill({ json: { success: true, data: { accessToken: "test-access-token", user: { id: "507f1f77bcf86cd799439011", role: "admin", firstName: "Test", lastName: "Admin" } } } }));
+  await page.route(/\/api\/v1\/admin\/inbox(?:\?.*)?$/, route => route.fulfill({ json: { success: true, data: { records: [enquiry], total: 1, page: 1, limit: 20 } } }));
+  await page.goto("/admin/dashboard");
+  await expect(page.locator(".inbox-product-summary")).toContainText(snapshot.name);
+  await expect(page.locator(".inbox-product-summary")).toContainText(snapshot.modelCode);
+  await page.getByRole("button", { name: "View details", exact: true }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("Product enquired about");
+  await expect(dialog).toContainText(snapshot.name);
+  await expect(dialog).toContainText("Model: AP-9502");
+  await expect(dialog).toContainText(enquiry.customer.name);
+  await expect(dialog).toContainText(enquiry.customer.phone);
+  await expect(dialog).toContainText("12");
+  await expect(dialog.getByRole("img", { name: snapshot.name, exact: true })).toHaveAttribute("src", award.image);
+  await expect(dialog.getByRole("link", { name: "Open product", exact: false })).toHaveAttribute("href", `/products/${award.id}`);
+});

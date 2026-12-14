@@ -6,11 +6,13 @@ import { sendData } from "../../common/utils/response.js";
 import { uploadBuffer } from "../uploads/upload.service.js";
 import { User } from "../auth/user.model.js";
 import { Inquiry } from "./inquiry.model.js";
+import { Product } from "../products/product.model.js";
+import { withProductName } from "../../../../shared/catalog/productNames.js";
 
 const createAccessToken = () => randomBytes(32).toString("base64url");
 const hashAccessToken = (accessToken) => createHash("sha256").update(accessToken).digest("hex");
 
-const publicInquiryProjection = "reference name email phone organization type quantity event message status handled handledAt createdAt updatedAt";
+const publicInquiryProjection = "reference name email phone organization type quantity event message product status handled handledAt createdAt updatedAt";
 const inquiryQuery = (id) => /^[a-f0-9]{24}$/i.test(id) ? { _id: id } : { reference: id };
 const visibilityFor = (auth) => auth.role === "admin" ? {} : { assignedTo: auth.userId };
 const populateOwners = (query) => query
@@ -18,10 +20,19 @@ const populateOwners = (query) => query
   .populate("assignedBy", "firstName lastName email role");
 
 export async function create(req, res) {
+  const { productId, ...fields } = req.body;
+  let product;
+  if (productId) {
+    const selected = await Product.findOne({ slug: productId, isActive: true }).select("slug name sku category images").lean();
+    if (!selected) throw new AppError(422, "INQUIRY_PRODUCT_UNAVAILABLE", "This award is no longer available. Please choose another product or send a general enquiry.");
+    const named = withProductName({ id: selected.slug, name: selected.name, category: selected.category, image: selected.images?.[0]?.url || "", sku: selected.sku });
+    product = { productId: selected._id, slug: selected.slug, name: named.name, modelCode: named.modelCode, sku: selected.sku, category: selected.category, image: named.image };
+  }
   const attachment = req.file ? await uploadBuffer(req.file, "award-arts/inquiry-attachments") : undefined;
   const accessToken = createAccessToken();
   const inquiry = await Inquiry.create({
-    ...req.body,
+    ...fields,
+    ...(product ? { product } : {}),
     reference: createReference("LAI"),
     accessTokenHash: hashAccessToken(accessToken),
     ...(req.auth?.userId ? { userId: req.auth.userId } : {}),

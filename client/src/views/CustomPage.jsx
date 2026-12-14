@@ -26,10 +26,10 @@ export default function CustomPage() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const editId = params.get("design");
-  const stored = storedArray("savedDesigns").find((item) => item.id === editId) || storedArray("cart").find((item) => item.designId === editId)?.design;
-  const [design, setDesign] = useState(() => normalizeDesign(stored));
+  const [design, setDesign] = useState(() => normalizeDesign(null));
   const [step, setStep] = useState(0);
-  const [saved, setSaved] = useState(() => storedArray("savedDesigns"));
+  const [saved, setSaved] = useState([]);
+  useEffect(() => { setSaved(storedArray("savedDesigns")); }, []);
   const [pricingConfig, setPricingConfig] = useState(defaultCustomPricing);
   const [notice, setNotice] = useState("");
   useEffect(() => {
@@ -79,7 +79,7 @@ export default function CustomPage() {
   const persistDesign = (forceNew = false) => { const id = forceNew || !editId ? `DES-${Date.now()}` : editId; const entry = { ...design, id, name: design.text.split("\n")[0] || "Custom Trophy", savedAt: new Date().toISOString() }; const next = [...saved.filter((item) => item.id !== id), entry]; setSaved(next); writeStorage("savedDesigns", next); setNotice("Design saved on this device."); return entry; };
   const addToCart = () => { const item = persistDesign(); const cart = storedArray("cart"); const cartItem = { id: `custom-${item.id}`, designId: item.id, name: "Custom Fusion Trophy", tag: "Custom design", description: `${selected.tip.name}, ${selected.body.name}, ${selected.base.name}`, price: pricing.perPiece, qty: design.quantity, image: selected.tip.image, design: item }; writeStorage("cart", [...cart.filter((old) => old.designId !== item.id), cartItem]); navigate("/cart"); };
   const downloadPreview = async () => {
-    const load = (src) => new Promise((resolve, reject) => { const image = new Image(); image.onload = () => resolve(image); image.onerror = reject; image.src = src; });
+    const load = (src) => new Promise((resolve, reject) => { const image = new Image(); image.onload = () => resolve(image); image.onerror = reject; image.crossOrigin = "anonymous"; image.src = src; });
     const canvas = document.createElement("canvas"); canvas.width = 900; canvas.height = 1000; const ctx = canvas.getContext("2d");
     ctx.fillStyle = "#f7f4ee"; ctx.fillRect(0, 0, 900, 1000); ctx.fillStyle = "#28251f"; ctx.textAlign = "center"; ctx.font = "44px Georgia"; ctx.fillText("Award Arts Custom Preview", 450, 70);
     try {
@@ -89,7 +89,9 @@ export default function CustomPage() {
     } catch { ctx.fillStyle = "#ded8cc"; ctx.fillRect(280, 130, 340, 650); }
     ctx.fillStyle = design.textColor; ctx.font = "bold 24px Arial"; design.text.split("\n").forEach((line, index) => ctx.fillText(line, 450, 740 + index * 30));
     ctx.fillStyle = "#28251f"; ctx.font = "20px Arial"; ctx.fillText(`${selected.tip.name} / ${selected.body.name} / ${selected.base.name}`, 450, 890); ctx.fillText(`${selected.finish.name} / ${selected.size.name} / Qty ${design.quantity}`, 450, 930);
-    const link = document.createElement("a"); link.download = "award-arts-preview.png"; link.href = canvas.toDataURL("image/png"); link.click();
+    try {
+      const link = document.createElement("a"); link.download = "award-arts-preview.png"; link.href = canvas.toDataURL("image/png"); link.click();
+    } catch { setNotice("The preview could not be downloaded. Please try again or send the saved design with your enquiry."); }
   };
   const cards = (key, items) => <div className="visual-options">{items.map((item) => <button key={item.id} type="button" className={design[key] === item.id ? "active" : ""} onClick={() => set(key,item.id)}><img src={item.image} alt="" /><strong>{item.name}</strong><span>Rs. {pricingConfig[key]?.[item.id] ?? item.price}</span></button>)}</div>;
 

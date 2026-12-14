@@ -6,7 +6,7 @@ const settingsSchema = new mongoose.Schema({
   email: { type: String, trim: true, lowercase: true, maxlength: 254, default: "orders@awardarts.in" },
   phone: { type: String, trim: true, maxlength: 30, default: "" },
   whatsapp: { type: String, trim: true, maxlength: 15, default: "" },
-  address: { type: String, trim: true, maxlength: 500, default: "B-14, Okhla Phase II, New Delhi - 110020" },
+  address: { type: String, trim: true, maxlength: 500, default: "Jalandhar, Punjab, India" },
   timings: { type: String, trim: true, maxlength: 160, default: "Mon-Sat, 10:00 AM - 7:00 PM" },
   mapUrl: { type: String, trim: true, maxlength: 1000, default: "" },
   instagramUrl: { type: String, trim: true, maxlength: 1000, default: "" },

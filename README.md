@@ -8,7 +8,7 @@ Production-oriented React storefront and Node.js API. The API owns authenticatio
 - Node.js + Express 5
 - MongoDB Atlas + Mongoose
 - Cloudinary for artwork and inquiry attachments
-- Razorpay order creation, checkout verification, and signed webhooks
+- Signed Razorpay callbacks for historical payments only; new checkout is disabled
 - Zod 4 validation, JWT rotation, Helmet, CORS, rate limiting, request IDs, and structured logs
 
 ## Local setup
@@ -56,10 +56,13 @@ npm run build        # production frontend bundle
 npm start            # API only (also used by Render)
 npm run preview      # built Next.js frontend; run the API separately
 npm run seed         # idempotent default coupon seed
-npm test             # automated tests
+npm test             # backend automated tests
+npm run test:unit    # catalogue, SEO, and browser-storage unit checks
 npm run typecheck    # compiler check using the JavaScript project config
 npm run test:e2e     # browser checks; starts API and built frontend
 npm run smoke        # read-only database, catalog and inbox checks
+npm run seo:verify   # public-page/SEO checks against temporary local servers
+npm run seo:refresh  # refresh the public fallback catalogue snapshot
 ```
 
 Before the first browser test run, install its browser with `npm exec --workspace client -- playwright install chromium`. Browser tests use ports 5000 and 4173 and require the configured MongoDB connection. `npm run smoke` is read-only; it does not create business records or uploads.
@@ -88,7 +91,9 @@ server/
   src/modules/   auth, products, quotes, inquiries, uploads, payments, orders
   tests/         backend tests
   package.json   backend-only dependencies and commands
-package.json     workspace orchestration only
+shared/          verified product names and SEO builders used across the app
+docs/            SEO setup and release verification notes
+package.json     workspace orchestration and verification commands
 ```
 
 ## API overview
@@ -100,8 +105,8 @@ All business endpoints are under `/api/v1`.
 - Public order-request submission with server-calculated estimates
 - Enquiry submission with attachments and customer history
 - Cloudinary artwork uploads
-- Razorpay order creation, verification, and webhooks
-- Staff order queue and fulfillment updates
+- Signed webhooks only for historical pending payments
+- Read-only customer history and an admin inbox with New/Handled actions
 
 Access tokens are short-lived. Refresh tokens are rotated, stored hashed in MongoDB, and sent only as `HttpOnly` cookies. Quote totals and custom-design prices are recomputed by the API; client-supplied prices are never trusted.
 
@@ -118,3 +123,5 @@ The old signed Razorpay webhook remains solely to reconcile historical pending t
 Set `NODE_ENV=production`, `COOKIE_SECURE=true`, a precise HTTPS `APP_ORIGIN`, and production secrets in the server environment. Deploy the frontend on Vercel and run the Node API on Render with the commands defined in `render.yaml`.
 
 Rotate any credential shared through chat or another non-secret channel before launch.
+
+The client and server both import files from `shared/`. Include this folder when deploying either application; keep source files outside the `client` root available to the Vercel build. Use the Next.js framework preset, the client build command, and Next.js’s default output directory (not `dist`). See [SEO setup](docs/SEO.md) for sitemap and existing Search Console ownership configuration.

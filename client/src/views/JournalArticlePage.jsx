@@ -1,3 +1,4 @@
+import { articleSeo } from "../../../shared/seo/seo.js";
 import { usePathname } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, ArrowRight } from "lucide-react";
 import { Link } from "@/compat/navigation";
@@ -13,7 +14,7 @@ export default function JournalArticlePage() {
   if (!article) return <NotFoundPage />;
   const related = journalArticles.filter((entry) => entry.slug !== article.slug).sort((a, b) => Number(b.category === article.category) - Number(a.category === article.category)).slice(0, 3);
   return <main className="journal-page journal-article-page">
-    <Seo title={`${article.title} — Award Arts Journal`} description={article.description} path={articlePath(article)} image={article.image} type="article" schemas={[breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Journal", path: "/blogs" }, { name: article.title, path: articlePath(article) }]), { "@context": "https://schema.org", "@type": "Article", headline: article.title, description: article.description, image: `https://www.awardarts.in${article.image}`, author: { "@type": "Organization", name: "Award Arts", url: "https://www.awardarts.in" }, publisher: { "@type": "Organization", name: "Award Arts" }, mainEntityOfPage: `https://www.awardarts.in${articlePath(article)}` }]} />
+    <Seo {...articleSeo(article)} />
     <div className="journal-container">
       <nav className="journal-breadcrumb" aria-label="Breadcrumb"><Link to="/blogs"><ArrowLeft size={16} strokeWidth={1.4} aria-hidden="true" />The journal</Link><span>/</span><span>{article.category}</span></nav>
       <header className="journal-article-header"><p className="journal-eyebrow">{article.category}</p><h1>{article.title}</h1><p className="journal-article-description">{article.description}</p><div className="journal-byline"><span>By Award Arts</span><span aria-hidden="true">·</span><span>{readingTime(article)}</span></div></header>

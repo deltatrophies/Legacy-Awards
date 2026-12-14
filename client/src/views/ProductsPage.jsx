@@ -1,7 +1,8 @@
+import { collectionSeo, categorySeo } from "../../../shared/seo/seo.js";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Link, useNavigate, useParams, useSearchParams } from "@/compat/navigation";
-import Seo, { breadcrumbSchema } from "../components/common/Seo.jsx";
+import Seo from "../components/common/Seo.jsx";
 import ProductCard from "../components/products/ProductCard.jsx";
 import CategoryRail from "../components/products/CategoryRail.jsx";
 import RecentlyViewed from "../components/products/RecentlyViewed.jsx";
@@ -19,7 +20,7 @@ function formatCategory(value) {
   return String(value).replaceAll("-", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
 
-export default function ProductsPage() {
+export default function ProductsPage({ initialData }) {
   const { categorySlug } = useParams();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -28,11 +29,11 @@ export default function ProductsPage() {
   const [wishlist, setWishlist] = useState([]);
   const [compare, setCompare] = useState([]);
   const [searchFocused, setSearchFocused] = useState(false);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [catalog, setCatalog] = useState([]);
-  const [catalogCategories, setCatalogCategories] = useState([]);
-  const [categoriesLoaded, setCategoriesLoaded] = useState(false);
-  const [catalogLoading, setCatalogLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(() => Math.max(1, Number(searchParams.get("page")) || 1));
+  const [catalog, setCatalog] = useState(initialData?.products || []);
+  const [catalogCategories, setCatalogCategories] = useState(initialData?.categories || []);
+  const [categoriesLoaded, setCategoriesLoaded] = useState(Boolean(initialData));
+  const [catalogLoading, setCatalogLoading] = useState(!initialData);
   const [catalogError, setCatalogError] = useState("");
   const catalogRequest = useRef(0);
 
@@ -75,7 +76,7 @@ export default function ProductsPage() {
   useEffect(() => {
     setWishlist(readStorage("wishlist", []));
     setCompare(readStorage(COMPARE_STORAGE_KEY, []).slice(0, 3));
-    loadCatalog();
+    if (!initialData || initialData.fallback) loadCatalog();
     return () => { catalogRequest.current += 1; };
   }, [loadCatalog]);
 
@@ -93,18 +94,27 @@ export default function ProductsPage() {
 
   const filtered = useMemo(() => {
     const result = catalog.filter((product) => {
-      const text = `${product.name} ${product.tag} ${product.description} ${product.useCase}`.toLowerCase();
+      const text = `${product.name} ${product.modelCode || ""} ${product.tag} ${product.description} ${product.useCase} ${(product.searchTerms || []).join(" ")}`.toLowerCase();
       const categoryMatch = category === "all" || product.category === category || text.includes(category);
       return categoryMatch && text.includes(query.toLowerCase());
     });
     return orderFeaturedProducts(result);
   }, [catalog, query, category]);
 
-  const suggestions = query.length > 1 ? catalog.filter((item) => `${item.name} ${item.tag} ${item.useCase}`.toLowerCase().includes(query.toLowerCase())).slice(0, 5) : [];
+  const suggestions = query.length > 1 ? catalog.filter((item) => `${item.name} ${item.modelCode || ""} ${item.tag} ${item.useCase}`.toLowerCase().includes(query.toLowerCase())).slice(0, 5) : [];
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const visibleProducts = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
-  useEffect(() => { setCurrentPage(1); }, [query, category]);
-  useEffect(() => { if (currentPage > pageCount) setCurrentPage(pageCount); }, [currentPage, pageCount]);
+  const previousFilters = useRef({ query, category });
+  useEffect(() => {
+    const changed = previousFilters.current.query !== query || previousFilters.current.category !== category;
+    previousFilters.current = { query, category };
+    if (changed) {
+      setCurrentPage(1);
+      if (searchParams.has("page")) navigate(category === "all" ? "/products" : `/products/category/${category}`, { replace: true, preserveScroll: true, catalogFilter: true });
+    }
+    else setCurrentPage(Math.max(1, Number(searchParams.get("page")) || 1));
+  }, [query, category, searchParams]);
+  useEffect(() => { if (!catalogLoading && currentPage > pageCount) setCurrentPage(pageCount); }, [currentPage, pageCount, catalogLoading]);
   const toggleWishlist = (id) => setWishlist((current) => { const next = current.includes(id) ? current.filter((item) => item !== id) : [...current, id]; writeStorage("wishlist", next); return next; });
   const updateCompare = (updater) => setCompare((current) => {
     const next = updater(current).slice(0, 3);
@@ -138,25 +148,10 @@ export default function ProductsPage() {
   const activeCategory = catalogCategories.find((item) => (item.slug || item.id) === category);
   const activeCategoryName = category === "all" ? "All Products" : activeCategory?.name || formatCategory(category);
   const seoPath = category === "all" ? "/products" : `/products/category/${category}`;
-  const seoTitle = category === "all"
-    ? "Trophies, Medals, Plaques & Custom Awards - Award Arts"
-    : `${activeCategoryName} - Custom Awards | Award Arts`;
-  const seoDescription = category === "all"
-    ? "Browse premium trophies, medals, plaques, crystal awards and customizable recognition products. Request bulk pricing and engraving from Award Arts."
-    : activeCategory?.description || `Browse customizable ${activeCategoryName.toLowerCase()} from Award Arts for corporate, school, sports and recognition events.`;
-  const seoSchemas = useMemo(() => [{
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: activeCategoryName,
-    description: seoDescription,
-    url: `https://www.awardarts.in${seoPath}`,
-  }, breadcrumbSchema(category === "all"
-    ? [{ name: "Home", path: "/" }, { name: "Products", path: "/products" }]
-    : [{ name: "Home", path: "/" }, { name: "Products", path: "/products" }, { name: activeCategoryName, path: seoPath }])], [activeCategoryName, category, seoDescription, seoPath]);
 
   return (
     <main className="commerce-page award-catalog-page">
-      <Seo title={seoTitle} description={seoDescription} path={seoPath} schemas={seoSchemas} />
+      <Seo {...collectionSeo({ category, categoryName: activeCategoryName, page: currentPage, products: visibleProducts })} />
       <header className="catalog-hero">
         <div className="catalog-hero-copy">
           <span>Made for meaningful moments</span>
@@ -179,7 +174,7 @@ export default function ProductsPage() {
           <div>
             <span>Find the right award</span>
             <h2>{activeCategoryName}</h2>
-            <p>{category === "all" ? "Browse the complete award catalogue." : activeCategory?.description || "Filtered catalogue results."}</p>
+            <p>{category === "all" ? "Browse the complete award catalogue." : categorySeo[category]?.purpose || activeCategory?.description || "Explore this award collection."}</p>
           </div>
           {hasActiveFilters ? <button type="button" onClick={clearFilters}>Clear filters</button> : null}
         </div>
@@ -206,9 +201,9 @@ export default function ProductsPage() {
         </section>
       ) : catalogError && !catalog.length ? null : filtered.length ? <section className="catalog-grid">{visibleProducts.map((product) => <ProductCard key={product.id} product={product} categoryName={catalogCategories.find((entry) => (entry.slug || entry.id) === product.category)?.name} wishlisted={wishlist.includes(product.id)} onWishlist={toggleWishlist} />)}</section> : <div className="catalog-empty"><h2>{catalog.length ? "No matching awards" : "Catalogue is currently empty"}</h2><p>{catalog.length ? "Try a broader search or clear the current filters." : "New products added from the admin panel will appear here automatically."}</p>{catalog.length ? <button onClick={clearFilters}>Clear filters</button> : null}</div>}
       {pageCount > 1 ? <nav className="catalog-pagination" aria-label="Product pages">
-        <button className="catalog-pagination-prev" type="button" disabled={currentPage === 1} onClick={() => changePage(Math.max(1, currentPage - 1))}><ChevronLeft size={16} strokeWidth={1.5} aria-hidden="true" />Previous</button>
+        {currentPage === 1 ? <button className="catalog-pagination-prev" disabled><ChevronLeft size={16} aria-hidden="true" />Previous</button> : <Link className="catalog-pagination-prev" to={currentPage === 2 ? seoPath : `${seoPath}?page=${currentPage - 1}`} catalogFilter onClick={() => changePage(currentPage - 1)}><ChevronLeft size={16} aria-hidden="true" />Previous</Link>}
         <span className="catalog-page-count" aria-live="polite" aria-label={`Page ${currentPage} of ${pageCount}`}><strong>{currentPage}</strong><span>of {pageCount}</span></span>
-        <button className="catalog-pagination-next" type="button" disabled={currentPage === pageCount} onClick={() => changePage(Math.min(pageCount, currentPage + 1))}>Next<ChevronRight size={16} strokeWidth={1.5} aria-hidden="true" /></button>
+        {currentPage === pageCount ? <button className="catalog-pagination-next" disabled>Next<ChevronRight size={16} aria-hidden="true" /></button> : <Link className="catalog-pagination-next" to={`${seoPath}?page=${currentPage + 1}`} catalogFilter onClick={() => changePage(currentPage + 1)}>Next<ChevronRight size={16} aria-hidden="true" /></Link>}
       </nav> : null}
       <RecentlyViewed products={catalog} compact />
       {compareProducts.length > 0 && <aside className="compare-tray">

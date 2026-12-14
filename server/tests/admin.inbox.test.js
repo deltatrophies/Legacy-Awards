@@ -43,6 +43,9 @@ describe("simple admin inbox", () => {
     const filter = pipeline.at(-2).$match;
     expect(filter.kind).toEqual({ $in: ["quote", "order"] }); expect(filter.handled).toBe(false);
     expect(filter.$or[0].reference.$regex).toBe("Asha\\.");
+    for (const field of ["product.name", "product.modelCode", "items.name", "items.modelCode", "items.sku"]) {
+      expect(filter.$or).toContainEqual({ [field]: { $regex: "Asha\\.", $options: "i" } });
+    }
     expect(pipeline.at(-1).$facet.records).toContainEqual({ $skip: 20 });
     const projections = [pipeline[2], pipeline[3].$unionWith.pipeline[0], pipeline[4].$unionWith.pipeline[0]];
     for (const projection of projections) {
@@ -102,5 +105,16 @@ describe("simple admin inbox", () => {
     expect(result.quote.assignedTo).toBeUndefined(); expect(team).not.toHaveBeenCalled();
     expect(create.mock.calls[0][0]).toMatchObject({ customer, total: 750, items: [{ name: "Award", quantity: 3 }] });
     expect(result.quote.paymentStatus).toBe("unpaid"); expect(result.quote.convertedOrder).toBeUndefined();
+  });
+
+  it("keeps the verified common name and model in an order request snapshot", async () => {
+    const customer = { name: "Asha", phone: "9999999999", email: "asha@example.test" };
+    const product = { _id: recordId, slug: "acrylic-awards-ap-9502", name: "AP-9502", category: "acrylic-awards", sku: "LA-INTERNAL", price: 0, minOrder: 1, images: [{ url: "https://example.test/ap-9502.jpg" }] };
+    vi.spyOn(Product, "find").mockReturnValue({ lean: async () => [product] });
+    vi.spyOn(Quote, "create").mockImplementation(async input => new Quote(input));
+    const result = await createQuote({ customer, items: [{ kind: "catalog", productId: product.slug, quantity: 12 }] });
+    expect(result.quote.items[0]).toMatchObject({ name: "Leadership Acrylic Award", modelCode: "AP-9502", sku: product.sku, image: product.images[0].url, quantity: 12, unitPrice: 0, lineTotal: 0 });
+    expect(result.quote.items[0].product.toString()).toBe(recordId);
+    expect(result.quote.validateSync()).toBeUndefined();
   });
 });

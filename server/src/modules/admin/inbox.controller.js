@@ -23,7 +23,7 @@ export function inboxProjection(kind) {
       name: "$name", email: "$email", phone: "$phone", organization: "$organization",
     } : "$customer",
     items: { $ifNull: ["$items", []] }, total: 1, currency: 1,
-    message: 1, type: 1, quantity: 1, event: 1, attachment: 1, customerNotes: 1,
+    message: 1, type: 1, quantity: 1, event: 1, attachment: 1, customerNotes: 1, product: 1,
   } };
 }
 
@@ -44,7 +44,7 @@ export async function listInbox(req, res) {
   if (status !== "all") filter.handled = status === "handled";
   if (search) {
     const regex = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    filter.$or = ["reference", "customer.name", "customer.email", "customer.phone", "customer.organization"]
+    filter.$or = ["reference", "customer.name", "customer.email", "customer.phone", "customer.organization", "product.name", "product.modelCode", "product.slug", "product.sku", "items.name", "items.modelCode", "items.sku"]
       .map((field) => ({ [field]: { $regex: regex, $options: "i" } }));
   }
   pipeline.push({ $match: filter }, { $facet: {

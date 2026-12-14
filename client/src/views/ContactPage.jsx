@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useSearchParams } from "@/compat/navigation";
+import { Link, useSearchParams } from "@/compat/navigation";
 import { createPortal } from "react-dom";
 import {
   BUSINESS_ADDRESS,
@@ -8,7 +8,7 @@ import {
   BUSINESS_WHATSAPP,
   createWhatsAppUrl,
 } from "../config/business.js";
-import { ApiError, settingsApi, submitInquiry } from "../services/apiClient.js";
+import { ApiError, catalogApi, settingsApi, submitInquiry } from "../services/apiClient.js";
 import { readStorage, writeStorage } from "../utils/storage.js";
 import "../styles/pages/contact.css";
 import Seo, { breadcrumbSchema } from "../components/common/Seo.jsx";
@@ -41,11 +41,27 @@ export default function ContactPage() {
   const [form, setForm] = useState(initialForm);
   const [searchParams] = useSearchParams();
   const requestedProduct = searchParams.get("product") || "";
+  const requestedProductId = searchParams.get("productId") || "";
   const requestedQuantity = searchParams.get("quantity") || "";
+  const previousProductPrefill = useRef({ message: "", quantity: "" });
+  const [enquiryProduct, setEnquiryProduct] = useState(null);
   useEffect(() => {
-    if (!requestedProduct) return;
-    setForm((current) => ({ ...current, type: "pricing", quantity: current.quantity || requestedQuantity, message: current.message || `I am interested in ${requestedProduct}. Please share the available options and pricing.` }));
-  }, [requestedProduct, requestedQuantity]);
+    let active = true;
+    setEnquiryProduct(null);
+    if (requestedProductId) catalogApi.get(requestedProductId).then((product) => { if (active) setEnquiryProduct(product); }).catch(() => {});
+    return () => { active = false; };
+  }, [requestedProductId]);
+  useEffect(() => {
+    const previous = previousProductPrefill.current;
+    const message = requestedProduct ? `I am interested in ${requestedProduct}. Please share the available options and pricing.` : "";
+    setForm((current) => ({
+      ...current,
+      ...(requestedProduct ? { type: "pricing" } : {}),
+      quantity: !current.quantity || current.quantity === previous.quantity ? requestedQuantity : current.quantity,
+      message: !current.message || current.message === previous.message ? message : current.message,
+    }));
+    previousProductPrefill.current = { message, quantity: requestedQuantity };
+  }, [requestedProduct, requestedProductId, requestedQuantity]);
   const [errors, setErrors] = useState({});
   const [attachment, setAttachment] = useState(null);
   const [status, setStatus] = useState({ type: "", message: "" });
@@ -64,7 +80,7 @@ export default function ContactPage() {
     let active = true;
     settingsApi.get()
       .then((settings) => {
-        if (active && settings) setBusiness((current) => ({ ...current, ...settings }));
+        if (active && settings) setBusiness((current) => ({ ...current, ...settings, address: settings.address === "B-14, Okhla Phase II, New Delhi - 110020" ? BUSINESS_ADDRESS : settings.address || BUSINESS_ADDRESS }));
       })
       .catch(() => {});
     return () => { active = false; };
@@ -173,6 +189,7 @@ export default function ContactPage() {
       payload.append(key, value);
     });
     if (attachment) payload.append("attachment", attachment);
+    if (requestedProductId) payload.append("productId", requestedProductId);
 
     try {
       setIsSubmitting(true);
@@ -301,6 +318,10 @@ export default function ContactPage() {
           </div>
 
           <form className="contact-form" onSubmit={handleSubmit} noValidate>
+            {requestedProductId && <div className="contact-selected-product" aria-label="Product for this enquiry">
+              {enquiryProduct?.image && <img src={enquiryProduct.image} alt="" />}
+              <div><small>Enquiring about</small><strong>{enquiryProduct?.name || requestedProduct || "Selected award"}</strong>{enquiryProduct?.modelCode && <span>Model: {enquiryProduct.modelCode}</span>}<Link to={`/products/${encodeURIComponent(requestedProductId)}`}>View product ↗</Link></div>
+            </div>}
             <input
               aria-label="Leave this field empty"
               autoComplete="off"

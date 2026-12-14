@@ -9,6 +9,7 @@ import { Quote } from "./quote.model.js";
 import { User } from "../auth/user.model.js";
 import { SalesAssignmentCursor } from "../sales/salesAssignment.model.js";
 import { logger } from "../../config/logger.js";
+import { withProductName } from "../../../../shared/catalog/productNames.js";
 
 export const defaultCustomPricing = {
   tip: { classic: 300, star: 360, flame: 520 },
@@ -117,11 +118,13 @@ async function resolveItems(items) {
     if (item.quantity < product.minOrder) {
       throw new AppError(422, "MINIMUM_ORDER", `${product.name} requires at least ${product.minOrder} units`);
     }
+    const named = withProductName({ id: product.slug, name: product.name, category: product.category, image: product.images?.[0]?.url || "", sku: product.sku });
     return {
       kind: "catalog",
       product: product._id,
       sku: product.sku,
-      name: product.name,
+      name: named.name,
+      ...(named.modelCode ? { modelCode: named.modelCode } : {}),
       image: product.images?.[0]?.url || "",
       quantity: item.quantity,
       unitPrice: product.price,

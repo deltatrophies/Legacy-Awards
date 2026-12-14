@@ -1,0 +1,46 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "title": "Award Arts — Premium Trophies, Awards &amp; Mementos",
+    "canonical": "<link rel=\"canonical\" href=\"https://www.awardarts.in\"/>",
+    "hasProductHeading": false,
+    "bytes": 30343
+  },
+  {
+    "path": "/products",
+    "status": 200,
+    "title": "Trophies, Medals, Plaques &amp; Custom Awards | Award Arts",
+    "canonical": "<link rel=\"canonical\" href=\"https://www.awardarts.in/products\"/>",
+    "hasProductHeading": false,
+    "bytes": 21147
+  },
+  {
+    "path": "/products/acrylic-awards-ap-9502",
+    "status": 200,
+    "title": "Custom Award | Award Arts",
+    "canonical": "<link rel=\"canonical\" href=\"https://www.awardarts.in/products/acrylic-awards-ap-9502\"/>",
+    "hasProductHeading": false,
+    "bytes": 17585
+  },
+  {
+    "path": "/robots.txt",
+    "status": 200,
+    "hasProductHeading": false,
+    "bytes": 87
+  },
+  {
+    "path": "/sitemap.xml",
+    "status": 200,
+    "hasProductHeading": false,
+    "bytes": 298239
+  },
+  {
+    "path": "/does-not-exist-seo-audit",
+    "status": 200,
+    "title": "Award Arts — Premium Trophies, Awards &amp; Mementos",
+    "canonical": "<link rel=\"canonical\" href=\"https://www.awardarts.in\"/>",
+    "hasProductHeading": false,
+    "bytes": 17162
+  }
+]

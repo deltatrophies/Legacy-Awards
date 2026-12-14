@@ -9,6 +9,7 @@ export const createInquirySchema = z.object({
   quantity: z.preprocess((value) => value === "" || value == null ? undefined : value, z.coerce.number().int().positive().max(100000).optional()),
   event: z.string().trim().max(160).optional().default(""),
   message: z.string().trim().max(5000).optional().default(""),
+  productId: z.string().trim().max(200).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).optional(),
   website: z.string().max(0).optional(),
 }).strict().superRefine((data, context) => {
   if (["bulk", "custom"].includes(data.type) && !data.quantity) {

@@ -677,3 +677,10 @@
     width: 100%;
   }
 }
+.contact-selected-product{display:flex;align-items:center;gap:16px;padding:16px;margin:0 0 24px;border:1px solid #e8dfe2;border-radius:12px;background:#fff}
+.contact-selected-product>img{width:66px;height:80px;flex:none;object-fit:contain}
+.contact-selected-product>div{display:grid;gap:5px;min-width:0}
+.contact-selected-product small{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#8f6e79}
+.contact-selected-product strong{font-size:16px;line-height:1.4;color:#3b3034;overflow-wrap:anywhere}
+.contact-selected-product span{font-size:11px;color:#86777d}
+.contact-selected-product a{font-size:11px;color:#641f32;text-decoration:underline;text-underline-offset:3px;width:fit-content}

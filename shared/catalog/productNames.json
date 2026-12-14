@@ -1,0 +1,3127 @@
+{
+  "ca-models-ca-8204": {
+    "name": "Performance Corporate Award",
+    "modelCode": "CA-8204",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7903": {
+    "name": "Best Employee Corporate Trophy",
+    "modelCode": "CA-7903",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7690": {
+    "name": "Best Performance Trophy",
+    "modelCode": "CA-7690",
+    "category": "ca-models"
+  },
+  "ca-models-ca-8002": {
+    "name": "Excellence Corporate Award Plaque",
+    "modelCode": "CA-8002",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7906": {
+    "name": "Silver Corporate Award",
+    "modelCode": "CA-7906",
+    "category": "ca-models"
+  },
+  "ca-models-ca-8006": {
+    "name": "Best Employee Star Award",
+    "modelCode": "CA-8006",
+    "category": "ca-models"
+  },
+  "ca-models-ca-8004": {
+    "name": "Best Employee Star Plaque",
+    "modelCode": "CA-8004",
+    "category": "ca-models"
+  },
+  "ca-models-ca-8102": {
+    "name": "Corporate Achievement Award",
+    "modelCode": "CA-8102",
+    "category": "ca-models"
+  },
+  "ca-models-ca-8104": {
+    "name": "Corporate Achievement Award",
+    "modelCode": "CA-8104",
+    "category": "ca-models"
+  },
+  "ca-models-ca-8201": {
+    "name": "Best Performance Award Plaque",
+    "modelCode": "CA-8201",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7904": {
+    "name": "Corporate Award",
+    "modelCode": "CA-7904",
+    "category": "ca-models"
+  },
+  "ca-models-ca-8302": {
+    "name": "Best Employee Star Corporate Award",
+    "modelCode": "CA-8302",
+    "category": "ca-models"
+  },
+  "wa-02-models-wa-02": {
+    "name": "Achievement Trophy",
+    "modelCode": "WA-02",
+    "category": "wa-02-models"
+  },
+  "ca-models-ca-8301": {
+    "name": "Best Employee Trophy",
+    "modelCode": "CA-8301",
+    "category": "ca-models"
+  },
+  "ca-models-ca-8303": {
+    "name": "Best Employee Golden Corporate Trophy",
+    "modelCode": "CA-8303",
+    "category": "ca-models"
+  },
+  "wa-02-models-wa-06": {
+    "name": "President Award Trophy",
+    "modelCode": "WA-06",
+    "category": "wa-02-models"
+  },
+  "wa-02-models-wa-14": {
+    "name": "Employee of the Month Trophy",
+    "modelCode": "WA-14",
+    "category": "wa-02-models"
+  },
+  "wa-02-models-wa-16": {
+    "name": "Excellence Award Trophy",
+    "modelCode": "WA-16",
+    "category": "wa-02-models"
+  },
+  "wa-02-models-wa-15": {
+    "name": "Safety Award Trophy",
+    "modelCode": "WA-15",
+    "category": "wa-02-models"
+  },
+  "wa-02-models-wa-17": {
+    "name": "Leadership Trophy",
+    "modelCode": "WA-17",
+    "category": "wa-02-models"
+  },
+  "ca-models-ca-7035": {
+    "name": "Team Leader Trophy",
+    "modelCode": "CA-7035",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7025": {
+    "name": "Cup Award Plaque",
+    "modelCode": "CA-7025",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7026": {
+    "name": "Star Award Plaque",
+    "modelCode": "CA-7026",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7028": {
+    "name": "Fashion Show Trophy",
+    "modelCode": "CA-7028",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7030": {
+    "name": "Fashion Show Trophy",
+    "modelCode": "CA-7030",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7029": {
+    "name": "Mrs. India Trophy",
+    "modelCode": "CA-7029",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7031": {
+    "name": "Best Employee Trophy",
+    "modelCode": "CA-7031",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7032": {
+    "name": "Corporate Award Trophy",
+    "modelCode": "CA-7032",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7033": {
+    "name": "Star Trophy",
+    "modelCode": "CA-7033",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7034": {
+    "name": "Best Manager Trophy",
+    "modelCode": "CA-7034",
+    "category": "ca-models"
+  },
+  "wa-02-models-wa-18": {
+    "name": "Appreciation Award",
+    "modelCode": "WA-18",
+    "category": "wa-02-models"
+  },
+  "ca-models-ca-7337": {
+    "name": "Performance Award Trophy",
+    "modelCode": "CA-7337",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7383": {
+    "name": "Long Service Award",
+    "modelCode": "CA-7383",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7389": {
+    "name": "Business Excellence Trophy",
+    "modelCode": "CA-7389",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7511": {
+    "name": "First Prize star Trophy",
+    "modelCode": "CA-7511",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7396": {
+    "name": "Best Salesperson Award",
+    "modelCode": "CA-7396",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7562": {
+    "name": "Best Performance Trophy",
+    "modelCode": "CA-7562",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7587": {
+    "name": "Sponsor Appreciation Trophy",
+    "modelCode": "CA-7587",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7583": {
+    "name": "First Prize Trophy",
+    "modelCode": "CA-7583",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7611": {
+    "name": "Best Performance Star Trophy",
+    "modelCode": "CA-7611",
+    "category": "ca-models"
+  },
+  "la-aca-ra-f-models-aca-204": {
+    "name": "Employee of the Month Trophy",
+    "modelCode": "ACA-204",
+    "category": "la-aca-ra-f-models"
+  },
+  "wa-02-models-wa-41": {
+    "name": "Retirement Award Plaque",
+    "modelCode": "WA-41",
+    "category": "wa-02-models"
+  },
+  "wa-02-models-wa-42": {
+    "name": "Excellence  Award Plaque",
+    "modelCode": "WA-42",
+    "category": "wa-02-models"
+  },
+  "wa-02-models-wa-44": {
+    "name": "Appreciation Award Plaque",
+    "modelCode": "WA-44",
+    "category": "wa-02-models"
+  },
+  "wa-02-models-wa-46": {
+    "name": "Appreciation Award Plaque",
+    "modelCode": "WA-46",
+    "category": "wa-02-models"
+  },
+  "wa-02-models-wa-47": {
+    "name": "Achievement Award Trophy",
+    "modelCode": "WA-47",
+    "category": "wa-02-models"
+  },
+  "wa-02-models-wa-48": {
+    "name": "Employee of the Month Trophy",
+    "modelCode": "WA-48",
+    "category": "wa-02-models"
+  },
+  "la-aca-ra-f-models-aca-201": {
+    "name": "Entertainment Award",
+    "modelCode": "ACA-201",
+    "category": "la-aca-ra-f-models"
+  },
+  "la-aca-ra-f-models-aca-202": {
+    "name": "DJ Competition Award",
+    "modelCode": "ACA-202",
+    "category": "la-aca-ra-f-models"
+  },
+  "la-aca-ra-f-models-aca-203": {
+    "name": "Star Acrylic Trophy",
+    "modelCode": "ACA-203",
+    "category": "la-aca-ra-f-models"
+  },
+  "wa-02-models-wa-40": {
+    "name": "Event Award Plaque",
+    "modelCode": "WA-40",
+    "category": "wa-02-models"
+  },
+  "la-aca-ra-f-models-aca-205": {
+    "name": "Appreciation Acrylic Trophy",
+    "modelCode": "ACA-205",
+    "category": "la-aca-ra-f-models"
+  },
+  "la-aca-ra-f-models-aca-206": {
+    "name": "Star Performer Trophy",
+    "modelCode": "ACA-206",
+    "category": "la-aca-ra-f-models"
+  },
+  "la-aca-ra-f-models-ra-401": {
+    "name": "Gold Achievement Trophy",
+    "modelCode": "RA-401",
+    "category": "la-aca-ra-f-models"
+  },
+  "la-aca-ra-f-models-ra-403": {
+    "name": "Dance Trophy",
+    "modelCode": "RA-403",
+    "category": "la-aca-ra-f-models"
+  },
+  "la-aca-ra-f-models-ra-402": {
+    "name": "Gold Star Trophy",
+    "modelCode": "RA-402",
+    "category": "la-aca-ra-f-models"
+  },
+  "la-aca-ra-f-models-ra-405": {
+    "name": "Esports Gaming Trophy",
+    "modelCode": "RA-405",
+    "category": "la-aca-ra-f-models"
+  },
+  "la-aca-ra-f-models-ra-404": {
+    "name": "Beauty Award",
+    "modelCode": "RA-404",
+    "category": "la-aca-ra-f-models"
+  },
+  "la-aca-ra-f-models-ra-406": {
+    "name": "Academic Trophy",
+    "modelCode": "RA-406",
+    "category": "la-aca-ra-f-models"
+  },
+  "la-aca-ra-f-models-ra-407": {
+    "name": "Gold Trophy",
+    "modelCode": "RA-407",
+    "category": "la-aca-ra-f-models"
+  },
+  "wa-02-models-wa-31": {
+    "name": "Star Performer Award",
+    "modelCode": "WA-31",
+    "category": "wa-02-models"
+  },
+  "wa-02-models-wa-20": {
+    "name": "Award Plaque",
+    "modelCode": "WA-20",
+    "category": "wa-02-models"
+  },
+  "wa-02-models-wa-21": {
+    "name": "Achievement Trophy",
+    "modelCode": "WA-21",
+    "category": "wa-02-models"
+  },
+  "wa-02-models-wa-22": {
+    "name": "Channel Partner Trophy",
+    "modelCode": "WA-22",
+    "category": "wa-02-models"
+  },
+  "wa-02-models-wa-23": {
+    "name": "Dealer of the year Trophy",
+    "modelCode": "WA-23",
+    "category": "wa-02-models"
+  },
+  "wa-02-models-wa-24": {
+    "name": "Star Performer Award",
+    "modelCode": "WA-24",
+    "category": "wa-02-models"
+  },
+  "wa-02-models-wa-26": {
+    "name": "Guest of Honour Memento",
+    "modelCode": "WA-26",
+    "category": "wa-02-models"
+  },
+  "wa-02-models-wa-28": {
+    "name": "Music Award Plaque",
+    "modelCode": "WA-28",
+    "category": "wa-02-models"
+  },
+  "wa-02-models-wa-29": {
+    "name": "Music Award Plaque",
+    "modelCode": "WA-29",
+    "category": "wa-02-models"
+  },
+  "wa-02-models-wa-30": {
+    "name": "Music Award Plaque",
+    "modelCode": "WA-30",
+    "category": "wa-02-models"
+  },
+  "ca-models-ca-7024": {
+    "name": "Personality Award",
+    "modelCode": "CA-7024",
+    "category": "ca-models"
+  },
+  "wa-02-models-wa-32": {
+    "name": "Sponsor Appreciation award",
+    "modelCode": "WA-32",
+    "category": "wa-02-models"
+  },
+  "wa-02-models-wa-33": {
+    "name": "Star performer Award",
+    "modelCode": "WA-33",
+    "category": "wa-02-models"
+  },
+  "wa-02-models-wa-34": {
+    "name": "Achievement Award Plaque",
+    "modelCode": "WA-34",
+    "category": "wa-02-models"
+  },
+  "wa-02-models-wa-36": {
+    "name": "Recognition Award Plaque",
+    "modelCode": "WA-36",
+    "category": "wa-02-models"
+  },
+  "wa-02-models-wa-35": {
+    "name": "Long Service Award Plaque",
+    "modelCode": "WA-35",
+    "category": "wa-02-models"
+  },
+  "wa-02-models-wa-37": {
+    "name": "Excellence Award Plaque",
+    "modelCode": "WA-37",
+    "category": "wa-02-models"
+  },
+  "wa-02-models-wa-38": {
+    "name": "Achievement Award Plaque",
+    "modelCode": "WA-38",
+    "category": "wa-02-models"
+  },
+  "wa-02-models-wa-39": {
+    "name": "Winner Award Plaque",
+    "modelCode": "WA-39",
+    "category": "wa-02-models"
+  },
+  "wooden-awards-w-6814": {
+    "name": "Farewell Award",
+    "modelCode": "W-6814",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-5007": {
+    "name": "Ice Hockey Memento",
+    "modelCode": "W-5007",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-5008": {
+    "name": "Chess Trophy",
+    "modelCode": "W-5008",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-5054": {
+    "name": "Snooker memento",
+    "modelCode": "W-5054",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6224": {
+    "name": "Archery Memento",
+    "modelCode": "W-6224",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-5053": {
+    "name": "Bowling Trophy",
+    "modelCode": "W-5053",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6226": {
+    "name": "Sports Memento \\",
+    "modelCode": "W-6226",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6227": {
+    "name": "Sports Award",
+    "modelCode": "W-6227",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6231": {
+    "name": "Best Principal Award",
+    "modelCode": "W-6231",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6813": {
+    "name": "Best House Award",
+    "modelCode": "W-6813",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-5006": {
+    "name": "Snow Boarding Memento",
+    "modelCode": "W-5006",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6824": {
+    "name": "Annual Function Award",
+    "modelCode": "W-6824",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6828": {
+    "name": "Cultural Fest Award",
+    "modelCode": "W-6828",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6829": {
+    "name": "Best Team Award",
+    "modelCode": "W-6829",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6830": {
+    "name": "Best Dealer Award",
+    "modelCode": "W-6830",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6831": {
+    "name": "Best Manager Award",
+    "modelCode": "W-6831",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6832": {
+    "name": "Business Excellence Award",
+    "modelCode": "W-6832",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6833": {
+    "name": "Award of Honour Trophy",
+    "modelCode": "W-6833",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6834": {
+    "name": "Cricket Trophy",
+    "modelCode": "W-6834",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6851": {
+    "name": "Dance Competition Trophy",
+    "modelCode": "W-6851",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-4720": {
+    "name": "Wrestling Trophy",
+    "modelCode": "W-4720",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-4710": {
+    "name": "Hocket Trophy",
+    "modelCode": "W-4710",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-4712": {
+    "name": "Best Speaker Memento",
+    "modelCode": "W-4712",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-4715": {
+    "name": "Boxing First Prize Trophy",
+    "modelCode": "W-4715",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-4713": {
+    "name": "Recognition Award",
+    "modelCode": "W-4713",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-4714": {
+    "name": "Leadership Award",
+    "modelCode": "W-4714",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-4716": {
+    "name": "Wooden Award",
+    "modelCode": "W-4716",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-4717": {
+    "name": "Appreciation Award",
+    "modelCode": "W-4717",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-4718": {
+    "name": "Tennis Trophy",
+    "modelCode": "W-4718",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-4719": {
+    "name": "Swimming Trophy",
+    "modelCode": "W-4719",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6856": {
+    "name": "Karate Trophy",
+    "modelCode": "W-6856",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-4721": {
+    "name": "Archery Trophy",
+    "modelCode": "W-4721",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-4722": {
+    "name": "Shooting Trophy",
+    "modelCode": "W-4722",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-4723": {
+    "name": "Karate Trophy",
+    "modelCode": "W-4723",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-4724": {
+    "name": "Handball Trophy",
+    "modelCode": "W-4724",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-4725": {
+    "name": "Cricket Trophy",
+    "modelCode": "W-4725",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-4726": {
+    "name": "Netball Trophy",
+    "modelCode": "W-4726",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-5004": {
+    "name": "Table Tennis Memento",
+    "modelCode": "W-5004",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-5005": {
+    "name": "Sumo Memento",
+    "modelCode": "W-5005",
+    "category": "wooden-awards"
+  },
+  "ca-models-ca-7012": {
+    "name": "Crystal Ball Trophy",
+    "modelCode": "CA-7012",
+    "category": "ca-models"
+  },
+  "acrylic-awards-ap-9502": {
+    "name": "Leadership Acrylic Award",
+    "modelCode": "AP-9502",
+    "category": "acrylic-awards"
+  },
+  "acrylic-awards-aa-9419": {
+    "name": "Appreciation Acrylic Memento",
+    "modelCode": "AA-9419",
+    "category": "acrylic-awards"
+  },
+  "acrylic-awards-ap-9501": {
+    "name": "Corporate Recognition Acrylic Award",
+    "modelCode": "AP-9501",
+    "category": "acrylic-awards"
+  },
+  "acrylic-awards-aa-9417": {
+    "name": "Achievement Acrylic Award",
+    "modelCode": "AA-9417",
+    "category": "acrylic-awards"
+  },
+  "acrylic-awards-ap-9503": {
+    "name": "Employee of the Month Acrylic Award",
+    "modelCode": "AP-9503",
+    "category": "acrylic-awards"
+  },
+  "acrylic-awards-ap-9504": {
+    "name": "Excellence Acrylic Award",
+    "modelCode": "AP-9504",
+    "category": "acrylic-awards"
+  },
+  "acrylic-awards-ap-9505": {
+    "name": "Leadership Acrylic Award",
+    "modelCode": "AP-9505",
+    "category": "acrylic-awards"
+  },
+  "ca-models-ca-7009": {
+    "name": "Star Trophy",
+    "modelCode": "CA-7009",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7010": {
+    "name": "Gold Star Trophy",
+    "modelCode": "CA-7010",
+    "category": "ca-models"
+  },
+  "acrylic-awards-aa-9413": {
+    "name": "Round Acrylic Trophy",
+    "modelCode": "AA-9413",
+    "category": "acrylic-awards"
+  },
+  "ca-models-ca-7013": {
+    "name": "Winner Trophy",
+    "modelCode": "CA-7013",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7014": {
+    "name": "Star Achievement Trophy",
+    "modelCode": "CA-7014",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7015": {
+    "name": "Star Achievement Trophy",
+    "modelCode": "CA-7015",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7016": {
+    "name": "Excellence Trophy",
+    "modelCode": "CA-7016",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7018": {
+    "name": "Star Trophy",
+    "modelCode": "CA-7018",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7019": {
+    "name": "Fashion Show Trophy",
+    "modelCode": "CA-7019",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7020": {
+    "name": "Winner Trophy",
+    "modelCode": "CA-7020",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7021": {
+    "name": "Star Trophy",
+    "modelCode": "CA-7021",
+    "category": "ca-models"
+  },
+  "ca-models-ca-7023": {
+    "name": "Best Model Trophy",
+    "modelCode": "CA-7023",
+    "category": "ca-models"
+  },
+  "wooden-awards-w-6878": {
+    "name": "Award of honour Trophy",
+    "modelCode": "W-6878",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6857": {
+    "name": "Acting Competiton Award",
+    "modelCode": "W-6857",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6858": {
+    "name": "Basketball Trophy",
+    "modelCode": "W-6858",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6859": {
+    "name": "Football Trophy",
+    "modelCode": "W-6859",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6860": {
+    "name": "Kabaddi Trophy",
+    "modelCode": "W-6860",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6861": {
+    "name": "VolleyBall Trophy",
+    "modelCode": "W-6861",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6863": {
+    "name": "Cricket Trophy",
+    "modelCode": "W-6863",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6864": {
+    "name": "Appreciation award",
+    "modelCode": "W-6864",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6862": {
+    "name": "Cricket Guest Honour Trophy",
+    "modelCode": "W-6862",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6877": {
+    "name": "Excellence Award",
+    "modelCode": "W-6877",
+    "category": "wooden-awards"
+  },
+  "la-aca-ra-f-models-la-101": {
+    "name": "Long Service Award",
+    "modelCode": "LA-101",
+    "category": "la-aca-ra-f-models"
+  },
+  "wooden-awards-w-6880": {
+    "name": "Appreciation Award",
+    "modelCode": "W-6880",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6890": {
+    "name": "Best Performance Award",
+    "modelCode": "W-6890",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6884": {
+    "name": "NGO Award",
+    "modelCode": "W-6884",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6891": {
+    "name": "Outstanding Achievement",
+    "modelCode": "W-6891",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-6892": {
+    "name": "Dedication Award",
+    "modelCode": "W-6892",
+    "category": "wooden-awards"
+  },
+  "acrylic-awards-aa-9401": {
+    "name": "Honour Award",
+    "modelCode": "AA-9401",
+    "category": "acrylic-awards"
+  },
+  "acrylic-awards-aa-9406": {
+    "name": "Yoga Competition Award",
+    "modelCode": "AA-9406",
+    "category": "acrylic-awards"
+  },
+  "acrylic-awards-aa-9407": {
+    "name": "Sports Acrylic Trophy",
+    "modelCode": "AA-9407",
+    "category": "acrylic-awards"
+  },
+  "bases-and-accessories-medal-07": {
+    "name": "Medal",
+    "modelCode": "MEDAL 07",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-lapel-pin-11": {
+    "name": "Rotatory Logo Lapel Pin",
+    "modelCode": "LAPEL PIN 11",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-lapel-pin-12": {
+    "name": "Rotatory Name Lapel Pin",
+    "modelCode": "LAPEL PIN 12",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-lion-01": {
+    "name": "Golden Ashoka Lion Figure",
+    "modelCode": "LION 01",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-medal-01": {
+    "name": "Gold Medal",
+    "modelCode": "MEDAL 01",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-medal-1st-2nd-3rd": {
+    "name": "First Second Third Place Medal Set",
+    "modelCode": "MEDAL 1ST,2ND,3RD",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-medal-02": {
+    "name": "Annual Day Medal",
+    "modelCode": "MEDAL 02",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-medal-03": {
+    "name": "Round Medal",
+    "modelCode": "MEDAL 03",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-medal-05": {
+    "name": "Annual Day Bronze Medal",
+    "modelCode": "MEDAL 05",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-medal-04": {
+    "name": "Bronze Medal",
+    "modelCode": "MEDAL 04",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-lapel-pin-05": {
+    "name": "India Map Pin",
+    "modelCode": "LAPEL PIN 05",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-medal-08": {
+    "name": "Bronze Medal With Ribbon",
+    "modelCode": "MEDAL 08",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-medal-09": {
+    "name": "Medal",
+    "modelCode": "MEDAL 09",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-medal-10": {
+    "name": "Silver Medal",
+    "modelCode": "MEDAL 10",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-medal-11": {
+    "name": "Medal With Ribbon",
+    "modelCode": "MEDAL 11",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-medal-12": {
+    "name": "Gold Medal With Ribbon",
+    "modelCode": "MEDAL 12",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-medal-13": {
+    "name": "Sports Meet Gold Medal",
+    "modelCode": "MEDAL 13",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-medal-14": {
+    "name": "Antique Medal",
+    "modelCode": "MEDAL 14",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-medal-15": {
+    "name": "Annual Meet Gold Medal",
+    "modelCode": "MEDAL 15",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-medal-16": {
+    "name": "Bronze Medal",
+    "modelCode": "MEDAL 16",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-gymnastic": {
+    "name": "Gymnastic Figure",
+    "modelCode": "GYMNASTIC",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-double-base-02": {
+    "name": "Double Step Red Base",
+    "modelCode": "DOUBLE BASE 02",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-double-magnet-02-round-corner": {
+    "name": "Magnetic Badge Holder",
+    "modelCode": "DOUBLE MAGNET 02 ROUND CORNER",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-flower": {
+    "name": "Golden Flower Trophy Top",
+    "modelCode": "FLOWER",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-football-02": {
+    "name": "Golden Football Player Figure",
+    "modelCode": "FOOTBALL 02",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-football-03": {
+    "name": "Football Figure",
+    "modelCode": "FOOTBALL 03",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-football-05": {
+    "name": "Football Trophy Top part",
+    "modelCode": "FOOTBALL 05",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-football-06": {
+    "name": "Football Trophy Figure",
+    "modelCode": "FOOTBALL 06",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-football-07": {
+    "name": "Football Trophy Upper Part",
+    "modelCode": "FOOTBALL 07",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-jaguar-medal": {
+    "name": "Gold Jaguar Medal",
+    "modelCode": "JAGUAR MEDAL",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-medal-17": {
+    "name": "First Place Winner Medal",
+    "modelCode": "MEDAL 17",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-jaipuri-base": {
+    "name": "Black Trophy Base",
+    "modelCode": "JAIPURI BASE",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-karate-03": {
+    "name": "Golden Karate Figure",
+    "modelCode": "KARATE 03",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-karate-04": {
+    "name": "Karate Trophy Top",
+    "modelCode": "KARATE 04",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-knob-02": {
+    "name": "Golden Trophy Knob",
+    "modelCode": "KNOB 02",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-knob-03": {
+    "name": "Golden Trophy Knob",
+    "modelCode": "KNOB 03",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-knob-04": {
+    "name": "Golden Trophy Knob",
+    "modelCode": "KNOB 04",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-lapel-pin-01": {
+    "name": "Round Gold Lapel Pin",
+    "modelCode": "LAPEL PIN 01",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-lapel-pin-02": {
+    "name": "Round Gold Lapel Pin",
+    "modelCode": "LAPEL PIN 02",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-sq-base-plastic-03": {
+    "name": "Red Square Trophy Base",
+    "modelCode": "SQ BASE PLASTIC 03",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-running-01": {
+    "name": "Running Figure",
+    "modelCode": "RUNNING 01",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-safty-pin": {
+    "name": "Badge Safety Pin",
+    "modelCode": "SAFTY PIN",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-shield-medal": {
+    "name": "Gold Medal",
+    "modelCode": "SHIELD MEDAL",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-single-base-01": {
+    "name": "Black Plastic Trophy Base",
+    "modelCode": "SINGLE BASE 01",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-single-base-02": {
+    "name": "Plastic Trophy Base",
+    "modelCode": "SINGLE BASE 02",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-single-base-03": {
+    "name": "Trophy Base",
+    "modelCode": "SINGLE BASE 03",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-single-base-04": {
+    "name": "Rectangle Trophy Base",
+    "modelCode": "SINGLE BASE 04",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-smiley-badge": {
+    "name": "Smiley Face Badge",
+    "modelCode": "SMILEY BADGE",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-sq-base-plastic-01": {
+    "name": "Square Plastic Trophy Base",
+    "modelCode": "SQ BASE PLASTIC 01",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-round-base": {
+    "name": "Round Plastic Trophy Base",
+    "modelCode": "ROUND BASE",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-sq-base-plastic-04": {
+    "name": "Red Double Step Trophy Base",
+    "modelCode": "SQ BASE PLASTIC 04",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-sq-base-plastic-05": {
+    "name": "Black and Gold Trophy Base",
+    "modelCode": "SQ BASE PLASTIC 05",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-sq-base-plastic-06": {
+    "name": "Red Trophy Base",
+    "modelCode": "SQ BASE PLASTIC 06",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-steel-badge-01": {
+    "name": "Round Steel Badge",
+    "modelCode": "STEEL BADGE 01",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-steel-badge-02": {
+    "name": "Round Steel Badge",
+    "modelCode": "STEEL BADGE 02",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-steel-badge-05": {
+    "name": "Rectangular Steel Badge",
+    "modelCode": "STEEL BADGE 05",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-steel-badge-07": {
+    "name": "Rectangular Steel Badge",
+    "modelCode": "STEEL BADGE 07",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-steel-badge-23": {
+    "name": "School Monitor Badge",
+    "modelCode": "STEEL BADGE 23",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-vollyball-01": {
+    "name": "Golden Volleyball Figure",
+    "modelCode": "VOLLYBALL 01",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-plastic-keyring-01": {
+    "name": "Round Plastic Keyring",
+    "modelCode": "PLASTIC KEYRING 01",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-medal-18": {
+    "name": "Gold Star Medal",
+    "modelCode": "MEDAL 18",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-medal-20": {
+    "name": "Square Gold Medal",
+    "modelCode": "MEDAL 20",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-medal-china-type": {
+    "name": "Gold Medal",
+    "modelCode": "MEDAL CHINA TYPE",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-new-sq-base-plastic-02": {
+    "name": "Red Square Plastic Trophy Base",
+    "modelCode": "NEW SQ BASE PLASTIC 02",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-mirror-medal": {
+    "name": "Gold star Medal",
+    "modelCode": "MIRROR MEDAL",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-nib": {
+    "name": "Pen Nib Trophy Top ( Figure )",
+    "modelCode": "NIB",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-olympic-medal": {
+    "name": "Olympic Style Gold Medal",
+    "modelCode": "OLYMPIC MEDAL",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-plastic-badge-01": {
+    "name": "Plastic Name Badge",
+    "modelCode": "PLASTIC BADGE 01",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-plastic-badge-02": {
+    "name": "Plastic Name Badge",
+    "modelCode": "PLASTIC BADGE 02",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-double-base-01": {
+    "name": "Double Step Trophy Base",
+    "modelCode": "DOUBLE BASE 01",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-plastic-keyring-02": {
+    "name": "Plastic keyring",
+    "modelCode": "PLASTIC KEYRING 02",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-plastic-medal-01": {
+    "name": "Golden Plastic Medal",
+    "modelCode": "PLASTIC MEDAL 01",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-pocket-badge-01": {
+    "name": "Metal Pocket Name Badge",
+    "modelCode": "POCKET BADGE 01",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-plastic-nut": {
+    "name": "Plastic Trophy Nuts",
+    "modelCode": "PLASTIC NUT",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-pocket-badge-03": {
+    "name": "Metal pocket Name Badge",
+    "modelCode": "POCKET BADGE 03",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-ring-crystal": {
+    "name": "Crystal Knob Trophy Knob",
+    "modelCode": "RING CRYSTAL",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-ring-crystal-candy": {
+    "name": "Golden Trophy Ring",
+    "modelCode": "RING CRYSTAL CANDY",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-rods": {
+    "name": "Trophy Threaded Base",
+    "modelCode": "RODS",
+    "category": "bases-and-accessories"
+  },
+  "fc-models-fc-33": {
+    "name": "Badminton Trophy Cup",
+    "modelCode": "FC-33",
+    "category": "fc-models"
+  },
+  "fc-models-fc-24": {
+    "name": "Winner Trophy Cup",
+    "modelCode": "FC-24",
+    "category": "fc-models"
+  },
+  "fc-models-fc-23": {
+    "name": "Winner Trophy Cup \\",
+    "modelCode": "FC-23",
+    "category": "fc-models"
+  },
+  "fc-models-fc-25": {
+    "name": "Kabadi Trophy Cup",
+    "modelCode": "FC-25",
+    "category": "fc-models"
+  },
+  "fc-models-fc-26": {
+    "name": "Sports Trophy Cup",
+    "modelCode": "FC-26",
+    "category": "fc-models"
+  },
+  "fc-models-fc-27": {
+    "name": "Golden Trophy Cup",
+    "modelCode": "FC-27",
+    "category": "fc-models"
+  },
+  "fc-models-fc-28": {
+    "name": "Winner Trophy Cup",
+    "modelCode": "FC-28",
+    "category": "fc-models"
+  },
+  "fc-models-fc-29": {
+    "name": "Cricket Trophy Cup",
+    "modelCode": "FC-29",
+    "category": "fc-models"
+  },
+  "fc-models-fc-30": {
+    "name": "Sports Trophy Cup",
+    "modelCode": "FC-30",
+    "category": "fc-models"
+  },
+  "fc-models-fc-31": {
+    "name": "Sports Trophy Cup",
+    "modelCode": "FC-31",
+    "category": "fc-models"
+  },
+  "fc-models-fc-18": {
+    "name": "Sports Trophy Cup",
+    "modelCode": "FC-18",
+    "category": "fc-models"
+  },
+  "fc-models-fc-34": {
+    "name": "Volleyball Trophy Cup",
+    "modelCode": "FC-34",
+    "category": "fc-models"
+  },
+  "ic-models-ic-02": {
+    "name": "Iron Trophy Cup",
+    "modelCode": "IC-02",
+    "category": "ic-models"
+  },
+  "ic-models-ic-03": {
+    "name": "Kabaddi Iron Trophy Cup",
+    "modelCode": "IC-03",
+    "category": "ic-models"
+  },
+  "ic-models-ic-04": {
+    "name": "Iron Basketball Trophy Cup",
+    "modelCode": "IC-04",
+    "category": "ic-models"
+  },
+  "ic-models-ic-14": {
+    "name": "Cricket Trophy Cup",
+    "modelCode": "IC-14",
+    "category": "ic-models"
+  },
+  "ic-models-ic-15": {
+    "name": "Handball Trophy Cup",
+    "modelCode": "IC-15",
+    "category": "ic-models"
+  },
+  "ic-models-ic-16": {
+    "name": "Cricket Trophy Cup",
+    "modelCode": "IC-16",
+    "category": "ic-models"
+  },
+  "ic-models-ic-18": {
+    "name": "Large Trop Cup",
+    "modelCode": "IC-18",
+    "category": "ic-models"
+  },
+  "bases-and-accessories-5mm-jhari-base-02": {
+    "name": "White Rectangular Base",
+    "modelCode": "5MM JHARI BASE 02",
+    "category": "bases-and-accessories"
+  },
+  "frames-f-05": {
+    "name": "Award of Honour Frame",
+    "modelCode": "F-05",
+    "category": "frames"
+  },
+  "la-aca-ra-f-models-la-102": {
+    "name": "Appreciation Award",
+    "modelCode": "LA-102",
+    "category": "la-aca-ra-f-models"
+  },
+  "la-aca-ra-f-models-la-103": {
+    "name": "Music Award Trophy",
+    "modelCode": "LA-103",
+    "category": "la-aca-ra-f-models"
+  },
+  "la-aca-ra-f-models-la-104": {
+    "name": "Appreciation Award",
+    "modelCode": "LA-104",
+    "category": "la-aca-ra-f-models"
+  },
+  "la-aca-ra-f-models-la-106": {
+    "name": "Corporate Award Trophy",
+    "modelCode": "LA-106",
+    "category": "la-aca-ra-f-models"
+  },
+  "la-aca-ra-f-models-la-105": {
+    "name": "Custom Award Trophy",
+    "modelCode": "LA-105",
+    "category": "la-aca-ra-f-models"
+  },
+  "la-aca-ra-f-models-la-107": {
+    "name": "Achievement Trophy",
+    "modelCode": "LA-107",
+    "category": "la-aca-ra-f-models"
+  },
+  "la-aca-ra-f-models-la-108": {
+    "name": "Anniversary Trophy",
+    "modelCode": "LA-108",
+    "category": "la-aca-ra-f-models"
+  },
+  "frames-f-04": {
+    "name": "Appreciation Award Frame",
+    "modelCode": "F-04",
+    "category": "frames"
+  },
+  "frames-f-01": {
+    "name": "Framed Award Plaque",
+    "modelCode": "F-01",
+    "category": "frames"
+  },
+  "bases-and-accessories-7-star-medal": {
+    "name": "Seven Star Medal",
+    "modelCode": "7 STAR MEDAL",
+    "category": "bases-and-accessories"
+  },
+  "frames-f-06": {
+    "name": "Award of Honour Frame",
+    "modelCode": "F-06",
+    "category": "frames"
+  },
+  "frames-f-07": {
+    "name": "Leadership Award frame",
+    "modelCode": "F-07",
+    "category": "frames"
+  },
+  "fc-models-fc-02": {
+    "name": "Golden Trophy Cup",
+    "modelCode": "FC-02",
+    "category": "fc-models"
+  },
+  "fc-models-fc-08": {
+    "name": "Sports Trophy Cup",
+    "modelCode": "FC-08",
+    "category": "fc-models"
+  },
+  "fc-models-fc-07": {
+    "name": "Golden Trophy Cup",
+    "modelCode": "FC-07",
+    "category": "fc-models"
+  },
+  "fc-models-fc-09": {
+    "name": "Golden Trophy Cup",
+    "modelCode": "FC-09",
+    "category": "fc-models"
+  },
+  "fc-models-fc-06": {
+    "name": "Tall Trophy Cup",
+    "modelCode": "FC-06",
+    "category": "fc-models"
+  },
+  "fc-models-fc-17": {
+    "name": "Winner Trophy Cup",
+    "modelCode": "FC-17",
+    "category": "fc-models"
+  },
+  "bases-and-accessories-cricket-02": {
+    "name": "Golden Cricket Batsman Figure",
+    "modelCode": "CRICKET 02",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-brass-badge-05": {
+    "name": "Gold Brass Name Badge",
+    "modelCode": "BRASS BADGE 05",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-brass-badge-07": {
+    "name": "Hexagonal Name Badge",
+    "modelCode": "BRASS BADGE 07",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-chest-flower-05": {
+    "name": "Blue Ribbon Badge",
+    "modelCode": "CHEST FLOWER 05",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-chest-flower-06": {
+    "name": "Tricolor Ribbon Badge",
+    "modelCode": "CHEST FLOWER 06",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-brass-badge-06": {
+    "name": "Gold Brass Name Badge",
+    "modelCode": "BRASS BADGE 06",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-chest-flower-07": {
+    "name": "Silver Red Ribbon Badge",
+    "modelCode": "CHEST FLOWER 07",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-chest-flower-08": {
+    "name": "Blue Silver Ribbon Badge",
+    "modelCode": "CHEST FLOWER 08",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-corner-for-base": {
+    "name": "Golden Trophy Base Corner",
+    "modelCode": "CORNER FOR BASE",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-cricket-01": {
+    "name": "Batsman Figure",
+    "modelCode": "CRICKET 01",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-brass-badge-02": {
+    "name": "Round Brass Badge",
+    "modelCode": "BRASS BADGE 02",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-cricket-04": {
+    "name": "Cricket Figure",
+    "modelCode": "CRICKET 04",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-cricket-05": {
+    "name": "Golden Cricket Bat and Ball Figure",
+    "modelCode": "CRICKET 05",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-cricket-07": {
+    "name": "Cricket Bat Figure",
+    "modelCode": "CRICKET 07",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-cricket-08": {
+    "name": "Batsman Figure",
+    "modelCode": "CRICKET 08",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-cricket-09": {
+    "name": "Cricket Figure",
+    "modelCode": "CRICKET 09",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-cricket-10": {
+    "name": "Cricket Ball Figure",
+    "modelCode": "CRICKET 10",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-cricket-11": {
+    "name": "Golden Cricket Ball and Bat Figure",
+    "modelCode": "CRICKET 11",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-crystal": {
+    "name": "Crystal Ball Trophy Knob",
+    "modelCode": "CRYSTAL",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-crystal-candy": {
+    "name": "Golden Trophy Knob",
+    "modelCode": "CRYSTAL CANDY",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-badminton-03": {
+    "name": "Golden Trophy Top",
+    "modelCode": "BADMINTON 03",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-8-mm-jhari-base-01": {
+    "name": "Black Rectangular Trophy Base",
+    "modelCode": "8 MM JHARI BASE 01",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-12-mm-jhari-base-03": {
+    "name": "Black Trophy Base ( Rectangular )",
+    "modelCode": "12 MM JHARI BASE 03",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-12-mm-red-plaque": {
+    "name": "Trophy Plaque",
+    "modelCode": "12 MM RED PLAQUE",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-abs-badge-03-also-in-silver": {
+    "name": "Gold ABS Name Plate ( present in Silver also )",
+    "modelCode": "ABS BADGE 03 ALSO IN SILVER",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-aluminium-badge-01-also-in-silver": {
+    "name": "Aluminium Name Badge",
+    "modelCode": "ALUMINIUM BADGE 01 ALSO IN SILVER",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-aluminium-badge-03-also-in-silver": {
+    "name": "Golden Aluminium Name Plate ( also present in silver )",
+    "modelCode": "ALUMINIUM BADGE 03 ALSO IN SILVER",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-aluminium-badge-04-also-in-silver": {
+    "name": "Gold name Plate ( present in silver also )",
+    "modelCode": "ALUMINIUM BADGE 04 ALSO IN SILVER",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-badminton-01": {
+    "name": "Golden Badminton Trophy Figure",
+    "modelCode": "BADMINTON 01",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-badminton-02": {
+    "name": "Badminton Trophy Top",
+    "modelCode": "BADMINTON 02",
+    "category": "bases-and-accessories"
+  },
+  "wooden-awards-w-4010": {
+    "name": "Leadership Award",
+    "modelCode": "W-4010",
+    "category": "wooden-awards"
+  },
+  "bases-and-accessories-basketball-01": {
+    "name": "Basketball Figure",
+    "modelCode": "BASKETBALL 01",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-body-bulider-02": {
+    "name": "Bodybuilder Figure",
+    "modelCode": "BODY BULIDER 02",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-book-01": {
+    "name": "Golden Book Figure",
+    "modelCode": "BOOK 01",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-book-02": {
+    "name": "Golden Book Figure",
+    "modelCode": "BOOK 02",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-bowling-01": {
+    "name": "Golden Cricket Bowler Figure",
+    "modelCode": "BOWLING 01",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-bowling-02": {
+    "name": "Bowler Golden Figure",
+    "modelCode": "BOWLING 02",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-bowling-03": {
+    "name": "Golden Bowler Figure",
+    "modelCode": "BOWLING 03",
+    "category": "bases-and-accessories"
+  },
+  "bases-and-accessories-brass-badge-04": {
+    "name": "Rectangular Brass Name Plate",
+    "modelCode": "BRASS BADGE 04",
+    "category": "bases-and-accessories"
+  },
+  "pf-models-pf-90": {
+    "name": "Small Plastic Cup",
+    "modelCode": "PF-90",
+    "category": "pf-models"
+  },
+  "mc-models-mc-148": {
+    "name": "2nd Runner Up Trophy Cup",
+    "modelCode": "MC-148",
+    "category": "mc-models"
+  },
+  "mp-models-mp-04": {
+    "name": "Velvet Box Silver Plate Award",
+    "modelCode": "MP-04",
+    "category": "mp-models"
+  },
+  "mp-models-mp-05": {
+    "name": "Plate Momento",
+    "modelCode": "MP-05",
+    "category": "mp-models"
+  },
+  "mp-models-mp-06": {
+    "name": "Award Metal Plate",
+    "modelCode": "MP-06",
+    "category": "mp-models"
+  },
+  "mp-models-mp-07": {
+    "name": "Golden Plate Award",
+    "modelCode": "MP-07",
+    "category": "mp-models"
+  },
+  "mp-models-mp-08": {
+    "name": "Chief Guest Award Plate",
+    "modelCode": "MP-08",
+    "category": "mp-models"
+  },
+  "pf-models-pf-85": {
+    "name": "Achievement Trophy",
+    "modelCode": "PF-85",
+    "category": "pf-models"
+  },
+  "pf-models-pf-84": {
+    "name": "Achievement Trophy",
+    "modelCode": "PF-84",
+    "category": "pf-models"
+  },
+  "pf-models-pf-86": {
+    "name": "Football Gold Trophy",
+    "modelCode": "PF-86",
+    "category": "pf-models"
+  },
+  "mp-models-mp-02": {
+    "name": "Gold Award Plate",
+    "modelCode": "MP-02",
+    "category": "mp-models"
+  },
+  "pf-models-pf-92": {
+    "name": "Victory Plastic Trophy",
+    "modelCode": "PF-92",
+    "category": "pf-models"
+  },
+  "pf-models-pf-93": {
+    "name": "Academic Plastic Trophy",
+    "modelCode": "PF-93",
+    "category": "pf-models"
+  },
+  "pf-models-pf-96": {
+    "name": "International Cricket Tournament Trophy",
+    "modelCode": "PF-96",
+    "category": "pf-models"
+  },
+  "pf-models-pf-97": {
+    "name": "Best Batter Cricket Trophy",
+    "modelCode": "PF-97",
+    "category": "pf-models"
+  },
+  "pf-models-pf-100": {
+    "name": "Cricket Tournament Trophy",
+    "modelCode": "PF-100",
+    "category": "pf-models"
+  },
+  "pf-models-pf-117": {
+    "name": "Best Performance Plastic Trophy",
+    "modelCode": "PF-117",
+    "category": "pf-models"
+  },
+  "pf-models-pf-116": {
+    "name": "University Topper Plastic Trophy",
+    "modelCode": "PF-116",
+    "category": "pf-models"
+  },
+  "pf-models-pf-99": {
+    "name": "Sports Plastic Trophy",
+    "modelCode": "PF-99",
+    "category": "pf-models"
+  },
+  "pf-models-pf-98": {
+    "name": "Best Singer Plastic Trophy",
+    "modelCode": "PF-98",
+    "category": "pf-models"
+  },
+  "mc-models-mc-142": {
+    "name": "First Prize Metal Cup",
+    "modelCode": "MC-142",
+    "category": "mc-models"
+  },
+  "mc-models-mc-134": {
+    "name": "Chief Guest Silver Metal Cup",
+    "modelCode": "MC-134",
+    "category": "mc-models"
+  },
+  "mc-models-mc-132": {
+    "name": "Silver Metal Cup Trophy",
+    "modelCode": "MC-132",
+    "category": "mc-models"
+  },
+  "mc-models-mc-135": {
+    "name": "Big Gold Metal Cup",
+    "modelCode": "MC-135",
+    "category": "mc-models"
+  },
+  "mc-models-mc-139": {
+    "name": "Football Metal Cups",
+    "modelCode": "MC-139",
+    "category": "mc-models"
+  },
+  "mc-models-mc-140": {
+    "name": "Badminton Tournament Metal Cup",
+    "modelCode": "MC-140",
+    "category": "mc-models"
+  },
+  "mc-models-mc-136": {
+    "name": "Big Gold Metal Cup",
+    "modelCode": "MC-136",
+    "category": "mc-models"
+  },
+  "mc-models-mc-137": {
+    "name": "Gold and Silver Metal Cup",
+    "modelCode": "MC-137",
+    "category": "mc-models"
+  },
+  "mc-models-mc-138": {
+    "name": "Champions Metal Cups",
+    "modelCode": "MC-138",
+    "category": "mc-models"
+  },
+  "mc-models-mc-141": {
+    "name": "Winner Metal Cup",
+    "modelCode": "MC-141",
+    "category": "mc-models"
+  },
+  "pf-models-pf-112": {
+    "name": "Beauty Competition Award",
+    "modelCode": "PF-112",
+    "category": "pf-models"
+  },
+  "mc-models-mc-143": {
+    "name": "Man of the Match Gold Cup",
+    "modelCode": "MC-143",
+    "category": "mc-models"
+  },
+  "mc-models-mc-144": {
+    "name": "Gold Crown Metal Cup",
+    "modelCode": "MC-144",
+    "category": "mc-models"
+  },
+  "mc-models-mc-146": {
+    "name": "Kabaddi Metal Trophy Cup",
+    "modelCode": "MC-146",
+    "category": "mc-models"
+  },
+  "mc-models-mc-147": {
+    "name": "Badminton Metal Cup trophy",
+    "modelCode": "MC-147",
+    "category": "mc-models"
+  },
+  "mp-models-mp-01": {
+    "name": "Gold Honour Metal Award Plate",
+    "modelCode": "MP-01",
+    "category": "mp-models"
+  },
+  "mc-models-mc-149": {
+    "name": "1st Runner up Metal Cup",
+    "modelCode": "MC-149",
+    "category": "mc-models"
+  },
+  "mp-models-mp-03": {
+    "name": "Metal Award Plaque",
+    "modelCode": "MP-03",
+    "category": "mp-models"
+  },
+  "mc-models-mc-150": {
+    "name": "Basketball Match Metal Cup",
+    "modelCode": "MC-150",
+    "category": "mc-models"
+  },
+  "pf-models-pf-175": {
+    "name": "Sports Trophy",
+    "modelCode": "PF-175",
+    "category": "pf-models"
+  },
+  "pf-models-pf-164": {
+    "name": "Sports Meet Gold Trophy",
+    "modelCode": "PF-164",
+    "category": "pf-models"
+  },
+  "pf-models-pf-165": {
+    "name": "Doubles Badminton Winner Plastic Trophy",
+    "modelCode": "PF-165",
+    "category": "pf-models"
+  },
+  "pf-models-pf-163": {
+    "name": "Football Gold Trophy",
+    "modelCode": "PF-163",
+    "category": "pf-models"
+  },
+  "pf-models-pf-166": {
+    "name": "Man of Match Trophy",
+    "modelCode": "PF-166",
+    "category": "pf-models"
+  },
+  "pf-models-pf-170": {
+    "name": "Cricket Tournament Plastic Trophy",
+    "modelCode": "PF-170",
+    "category": "pf-models"
+  },
+  "pf-models-pf-171": {
+    "name": "Sportsmanship Award Trophy",
+    "modelCode": "PF-171",
+    "category": "pf-models"
+  },
+  "pf-models-pf-172": {
+    "name": "Best Student Awards",
+    "modelCode": "PF-172",
+    "category": "pf-models"
+  },
+  "pf-models-pf-173": {
+    "name": "Best Academic Student Awards",
+    "modelCode": "PF-173",
+    "category": "pf-models"
+  },
+  "pf-models-pf-174": {
+    "name": "Best Team Leader Award",
+    "modelCode": "PF-174",
+    "category": "pf-models"
+  },
+  "pf-models-pf-162": {
+    "name": "Cricket Tournament Trophy",
+    "modelCode": "PF-162",
+    "category": "pf-models"
+  },
+  "pf-models-pf-176": {
+    "name": "Music and Arts Gold Achievement Trophy",
+    "modelCode": "PF-176",
+    "category": "pf-models"
+  },
+  "pf-models-pf-177": {
+    "name": "Chess Championship Trophy",
+    "modelCode": "PF-177",
+    "category": "pf-models"
+  },
+  "pf-models-pf-178": {
+    "name": "Star Award Trophy",
+    "modelCode": "PF-178",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1110": {
+    "name": "Cricket Match Trophy",
+    "modelCode": "PF-1110",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1112": {
+    "name": "School Award Trophy",
+    "modelCode": "PF-1112",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1114": {
+    "name": "Star Award Trophy",
+    "modelCode": "PF-1114",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1116": {
+    "name": "Golden Star Plastic Trophy",
+    "modelCode": "PF-1116",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1117": {
+    "name": "Sports Plastic Trophy",
+    "modelCode": "PF-1117",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1119": {
+    "name": "Momento Awards",
+    "modelCode": "PF-1119",
+    "category": "pf-models"
+  },
+  "pf-models-pf-154": {
+    "name": "Cricket  Bowler  Gold Trophy",
+    "modelCode": "PF-154",
+    "category": "pf-models"
+  },
+  "pf-models-pf-118": {
+    "name": "Football Winner Plastic Trophy",
+    "modelCode": "PF-118",
+    "category": "pf-models"
+  },
+  "pf-models-pf-128": {
+    "name": "Quiz Winner Plastic Trophy",
+    "modelCode": "PF-128",
+    "category": "pf-models"
+  },
+  "pf-models-pf-129": {
+    "name": "Best Writer Plastic Trophy",
+    "modelCode": "PF-129",
+    "category": "pf-models"
+  },
+  "pf-models-pf-131": {
+    "name": "Cricket Shield Gold Trophy",
+    "modelCode": "PF-131",
+    "category": "pf-models"
+  },
+  "pf-models-pf-133": {
+    "name": "Cricket Ball Shield Gold Trophy",
+    "modelCode": "PF-133",
+    "category": "pf-models"
+  },
+  "pf-models-pf-132": {
+    "name": "Best Bowler Trophy",
+    "modelCode": "PF-132",
+    "category": "pf-models"
+  },
+  "pf-models-pf-149": {
+    "name": "Awards of  Honour Plastic Trophy",
+    "modelCode": "PF-149",
+    "category": "pf-models"
+  },
+  "pf-models-pf-152": {
+    "name": "Best Employee Plastic Trophy",
+    "modelCode": "PF-152",
+    "category": "pf-models"
+  },
+  "pf-models-pf-148": {
+    "name": "Race Winner Plastic Trophy",
+    "modelCode": "PF-148",
+    "category": "pf-models"
+  },
+  "mc-models-mc-124": {
+    "name": "Soccer Metal Cup Trophy",
+    "modelCode": "MC-124",
+    "category": "mc-models"
+  },
+  "pf-models-pf-147": {
+    "name": "Inter House Winner Trophy",
+    "modelCode": "PF-147",
+    "category": "pf-models"
+  },
+  "pf-models-pf-151": {
+    "name": "Badminton Tournament Plastic Cups",
+    "modelCode": "PF-151",
+    "category": "pf-models"
+  },
+  "pf-models-pf-155": {
+    "name": "Champion Gold Trophy",
+    "modelCode": "PF-155",
+    "category": "pf-models"
+  },
+  "pf-models-pf-157": {
+    "name": "Gold Achievement Trophy",
+    "modelCode": "PF-157",
+    "category": "pf-models"
+  },
+  "pf-models-pf-160": {
+    "name": "Gold Plate Plastic Trophy",
+    "modelCode": "PF-160",
+    "category": "pf-models"
+  },
+  "pf-models-pf-156": {
+    "name": "Gold Trophy",
+    "modelCode": "PF-156",
+    "category": "pf-models"
+  },
+  "pf-models-pf-159": {
+    "name": "Gold Plastic Trophy",
+    "modelCode": "PF-159",
+    "category": "pf-models"
+  },
+  "pf-models-pf-161": {
+    "name": "Best Bowler Plastic Trophy",
+    "modelCode": "PF-161",
+    "category": "pf-models"
+  },
+  "pc-models-pc-302": {
+    "name": "Classic Gold Trophy",
+    "modelCode": "PC-302",
+    "category": "pc-models"
+  },
+  "pc-models-pc-230": {
+    "name": "Gold Plated Trophy",
+    "modelCode": "PC-230",
+    "category": "pc-models"
+  },
+  "pc-models-pc-223": {
+    "name": "Personalized Trophy",
+    "modelCode": "PC-223",
+    "category": "pc-models"
+  },
+  "pc-models-pc-224": {
+    "name": "Long Trophy",
+    "modelCode": "PC-224",
+    "category": "pc-models"
+  },
+  "pc-models-pc-225": {
+    "name": "Tennis Winner Trophy",
+    "modelCode": "PC-225",
+    "category": "pc-models"
+  },
+  "pc-models-pc-242": {
+    "name": "Plastic First Place Trophy",
+    "modelCode": "PC-242",
+    "category": "pc-models"
+  },
+  "pc-models-pc-243": {
+    "name": "Badminton Tournament Trophy",
+    "modelCode": "PC-243",
+    "category": "pc-models"
+  },
+  "pc-models-pc-244": {
+    "name": "Student of the year Trophy",
+    "modelCode": "PC-244",
+    "category": "pc-models"
+  },
+  "pc-models-pc-300": {
+    "name": "Science Fair Trophy Cup",
+    "modelCode": "PC-300",
+    "category": "pc-models"
+  },
+  "pc-models-pc-301": {
+    "name": "Cooking Competition Plastic Cup",
+    "modelCode": "PC-301",
+    "category": "pc-models"
+  },
+  "pc-models-pc-222": {
+    "name": "Participation Gold Cup Trophy",
+    "modelCode": "PC-222",
+    "category": "pc-models"
+  },
+  "pc-models-pc-305": {
+    "name": "Gold Cup Trophy",
+    "modelCode": "PC-305",
+    "category": "pc-models"
+  },
+  "pc-models-pc-309": {
+    "name": "Man of the match Gold Plastic Cup",
+    "modelCode": "PC-309",
+    "category": "pc-models"
+  },
+  "pc-models-pc-311": {
+    "name": "Plastic Gold Trophy",
+    "modelCode": "PC-311",
+    "category": "pc-models"
+  },
+  "pc-models-pc-312": {
+    "name": "Big Gold Cup Trophy",
+    "modelCode": "PC-312",
+    "category": "pc-models"
+  },
+  "pc-models-pc-320": {
+    "name": "Cricket Tournament Trophy",
+    "modelCode": "PC-320",
+    "category": "pc-models"
+  },
+  "pc-models-pc-318": {
+    "name": "Appreciation Gold Trophy",
+    "modelCode": "PC-318",
+    "category": "pc-models"
+  },
+  "pc-models-pc-313": {
+    "name": "Red Golden Trophy Cup",
+    "modelCode": "PC-313",
+    "category": "pc-models"
+  },
+  "pc-models-pc-315": {
+    "name": "Plastic Trophy Cup",
+    "modelCode": "PC-315",
+    "category": "pc-models"
+  },
+  "pc-models-pc-321": {
+    "name": "Soccer Tournament Winner Trophy",
+    "modelCode": "PC-321",
+    "category": "pc-models"
+  },
+  "pc-models-pc-51": {
+    "name": "Golden Winner Trophy",
+    "modelCode": "PC-51",
+    "category": "pc-models"
+  },
+  "pc-models-pc-21": {
+    "name": "Gold Classic Cup Trophy",
+    "modelCode": "PC-21",
+    "category": "pc-models"
+  },
+  "pc-models-pc-27": {
+    "name": "Olympic Gold Cup Trophy",
+    "modelCode": "PC-27",
+    "category": "pc-models"
+  },
+  "pc-models-pc-24": {
+    "name": "Royal Gold Cup Trophy",
+    "modelCode": "PC-24",
+    "category": "pc-models"
+  },
+  "pc-models-pc-33": {
+    "name": "IPL Gold Cup Trophy",
+    "modelCode": "PC-33",
+    "category": "pc-models"
+  },
+  "pc-models-pc-32": {
+    "name": "Asian Games Gold Cup Trophy",
+    "modelCode": "PC-32",
+    "category": "pc-models"
+  },
+  "pc-models-pc-22": {
+    "name": "Champion Gold Cup Trophy",
+    "modelCode": "PC-22",
+    "category": "pc-models"
+  },
+  "pc-models-pc-34": {
+    "name": "Gold Leaf Cup Trophy",
+    "modelCode": "PC-34",
+    "category": "pc-models"
+  },
+  "pc-models-pc-73": {
+    "name": "Crystal Gold Cup Trophy",
+    "modelCode": "PC-73",
+    "category": "pc-models"
+  },
+  "pc-models-pc-50": {
+    "name": "Gold and Red Trophy",
+    "modelCode": "PC-50",
+    "category": "pc-models"
+  },
+  "pc-models-pc-322": {
+    "name": "Winner Gold Cup Trophy",
+    "modelCode": "PC-322",
+    "category": "pc-models"
+  },
+  "pc-models-pc-35": {
+    "name": "Classic Winner Cup Trophy",
+    "modelCode": "PC-35",
+    "category": "pc-models"
+  },
+  "pc-models-pc-117": {
+    "name": "Red Golden Victory Trophy",
+    "modelCode": "PC-117",
+    "category": "pc-models"
+  },
+  "pc-models-pc-216": {
+    "name": "Crystal Top Premium Gold Trophy",
+    "modelCode": "PC-216",
+    "category": "pc-models"
+  },
+  "pc-models-pc-220": {
+    "name": "Star Gold Achievement Trophy",
+    "modelCode": "PC-220",
+    "category": "pc-models"
+  },
+  "pc-models-pc-219": {
+    "name": "Gold Celebration Trophy",
+    "modelCode": "PC-219",
+    "category": "pc-models"
+  },
+  "pc-models-pc-118": {
+    "name": "Red Golden Victory Trophy",
+    "modelCode": "PC-118",
+    "category": "pc-models"
+  },
+  "pc-models-pc-221": {
+    "name": "Gold Cup Trophy",
+    "modelCode": "PC-221",
+    "category": "pc-models"
+  },
+  "pc-models-pc-241": {
+    "name": "Plastic Cup Trophy",
+    "modelCode": "PC-241",
+    "category": "pc-models"
+  },
+  "mc-models-mc-57": {
+    "name": "Winner Metal Cup",
+    "modelCode": "MC-57",
+    "category": "mc-models"
+  },
+  "pc-models-pc-416": {
+    "name": "Achievement Trophy",
+    "modelCode": "PC-416",
+    "category": "pc-models"
+  },
+  "pc-models-pc-418": {
+    "name": "FIFA Cup",
+    "modelCode": "PC-418",
+    "category": "pc-models"
+  },
+  "pc-models-pc-417": {
+    "name": "World Cup",
+    "modelCode": "PC-417",
+    "category": "pc-models"
+  },
+  "pc-models-pc-423": {
+    "name": "Soccer Trophy Cup",
+    "modelCode": "PC-423",
+    "category": "pc-models"
+  },
+  "pc-models-pc-419": {
+    "name": "Personalized Trophy",
+    "modelCode": "PC-419",
+    "category": "pc-models"
+  },
+  "pc-models-pc-421": {
+    "name": "Custom Trophy",
+    "modelCode": "PC-421",
+    "category": "pc-models"
+  },
+  "pc-models-pc-422": {
+    "name": "Football Cup",
+    "modelCode": "PC-422",
+    "category": "pc-models"
+  },
+  "pc-models-pc-424": {
+    "name": "Soccer Trophy Cup",
+    "modelCode": "PC-424",
+    "category": "pc-models"
+  },
+  "pc-models-pc-426": {
+    "name": "Second Place Trophy",
+    "modelCode": "PC-426",
+    "category": "pc-models"
+  },
+  "pc-models-pc-415": {
+    "name": "Sports Trophy",
+    "modelCode": "PC-415",
+    "category": "pc-models"
+  },
+  "mc-models-mc-56": {
+    "name": "Cricket Metal Trophy Cup",
+    "modelCode": "MC-56",
+    "category": "mc-models"
+  },
+  "pc-models-pc-425": {
+    "name": "First Place Trophy",
+    "modelCode": "PC-425",
+    "category": "pc-models"
+  },
+  "mc-models-mc-107": {
+    "name": "First Prize Metal Cup",
+    "modelCode": "MC-107",
+    "category": "mc-models"
+  },
+  "mc-models-mc-102": {
+    "name": "Metal Gold Trophy Cup",
+    "modelCode": "MC-102",
+    "category": "mc-models"
+  },
+  "mc-models-mc-58": {
+    "name": "Gold  Metal Cup Trophy",
+    "modelCode": "MC-58",
+    "category": "mc-models"
+  },
+  "mc-models-mc-131": {
+    "name": "Champions Metal Cup",
+    "modelCode": "MC-131",
+    "category": "mc-models"
+  },
+  "mc-models-mc-123": {
+    "name": "Kabaddi Metal Cup Trophy",
+    "modelCode": "MC-123",
+    "category": "mc-models"
+  },
+  "mc-models-mc-108": {
+    "name": "Award of Honour Metal Cup",
+    "modelCode": "MC-108",
+    "category": "mc-models"
+  },
+  "mc-models-mc-115": {
+    "name": "Long Metal Cup",
+    "modelCode": "MC-115",
+    "category": "mc-models"
+  },
+  "pc-models-pc-406": {
+    "name": "Gold Cup Trophy",
+    "modelCode": "PC-406",
+    "category": "pc-models"
+  },
+  "pc-models-pc-326": {
+    "name": "Academic Plastic Gold cup Trophy",
+    "modelCode": "PC-326",
+    "category": "pc-models"
+  },
+  "pc-models-pc-324": {
+    "name": "Annual Function Cup Trophy",
+    "modelCode": "PC-324",
+    "category": "pc-models"
+  },
+  "pc-models-pc-346": {
+    "name": "Red Crown Filigree Gold Cup Trophy",
+    "modelCode": "PC-346",
+    "category": "pc-models"
+  },
+  "pc-models-pc-401": {
+    "name": "Gold Flower Cup",
+    "modelCode": "PC-401",
+    "category": "pc-models"
+  },
+  "pc-models-pc-327": {
+    "name": "Plastic Gold Cup",
+    "modelCode": "PC-327",
+    "category": "pc-models"
+  },
+  "pc-models-pc-402": {
+    "name": "Participation Trophy",
+    "modelCode": "PC-402",
+    "category": "pc-models"
+  },
+  "pc-models-pc-404": {
+    "name": "Tall Trophy Cup",
+    "modelCode": "PC-404",
+    "category": "pc-models"
+  },
+  "pc-models-pc-405": {
+    "name": "Royal Gold Trophy",
+    "modelCode": "PC-405",
+    "category": "pc-models"
+  },
+  "pc-models-pc-403": {
+    "name": "Footballl Gold cup",
+    "modelCode": "PC-403",
+    "category": "pc-models"
+  },
+  "pf-models-pf-1120": {
+    "name": "Cricket Tournament Trophy",
+    "modelCode": "PF-1120",
+    "category": "pf-models"
+  },
+  "pc-models-pc-409": {
+    "name": "Boxing Championship Trophy",
+    "modelCode": "PC-409",
+    "category": "pc-models"
+  },
+  "pc-models-pc-407": {
+    "name": "Excellence Trophy",
+    "modelCode": "PC-407",
+    "category": "pc-models"
+  },
+  "pc-models-pc-408": {
+    "name": "Plastic Trophy",
+    "modelCode": "PC-408",
+    "category": "pc-models"
+  },
+  "pc-models-pc-410": {
+    "name": "Plastic trophy",
+    "modelCode": "PC-410",
+    "category": "pc-models"
+  },
+  "pc-models-pc-411": {
+    "name": "Winner Plastic Trophy",
+    "modelCode": "PC-411",
+    "category": "pc-models"
+  },
+  "pc-models-pc-412": {
+    "name": "Star Trophy",
+    "modelCode": "PC-412",
+    "category": "pc-models"
+  },
+  "pc-models-pc-413": {
+    "name": "Crown Trophy",
+    "modelCode": "PC-413",
+    "category": "pc-models"
+  },
+  "pc-models-pc-414": {
+    "name": "First Position trophy",
+    "modelCode": "PC-414",
+    "category": "pc-models"
+  },
+  "wooden-awards-w-1315": {
+    "name": "School Trophy",
+    "modelCode": "W-1315",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-4050": {
+    "name": "Award of Honour Trophy",
+    "modelCode": "PW-4050",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-4051": {
+    "name": "Best Attendance Award",
+    "modelCode": "PW-4051",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-4057": {
+    "name": "Best Fundraiser Award",
+    "modelCode": "PW-4057",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-4058": {
+    "name": "Third Prize Trophy",
+    "modelCode": "PW-4058",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-6817": {
+    "name": "Football Guest of Honour Trophy",
+    "modelCode": "PW-6817",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-6820": {
+    "name": "Award of Honour Trophy",
+    "modelCode": "PW-6820",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-6819": {
+    "name": "Cultural Event Memento",
+    "modelCode": "PW-6819",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-6821": {
+    "name": "Award of Honour Trophy",
+    "modelCode": "PW-6821",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-1311": {
+    "name": "First Prize Trophy",
+    "modelCode": "W-1311",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-4019": {
+    "name": "Boxing First Prize Trophy",
+    "modelCode": "PW-4019",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-1318": {
+    "name": "Corporate Recognition Award",
+    "modelCode": "W-1318",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-1451": {
+    "name": "Best Attendance Awards",
+    "modelCode": "W-1451",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-1452": {
+    "name": "Appreciation Award",
+    "modelCode": "W-1452",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-1454": {
+    "name": "Cricket Guest  oof Honour Trophy",
+    "modelCode": "W-1454",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-1456": {
+    "name": "Appreciation Award",
+    "modelCode": "W-1456",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-1455": {
+    "name": "Boxing First Prize Trophy",
+    "modelCode": "W-1455",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-2521": {
+    "name": "Retirement Memento",
+    "modelCode": "W-2521",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-2523": {
+    "name": "Award of Honour Trophy",
+    "modelCode": "W-2523",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-2522": {
+    "name": "Retirement Memento",
+    "modelCode": "W-2522",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-4003": {
+    "name": "Corporate Recognition  Award",
+    "modelCode": "PW-4003",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-3014": {
+    "name": "Wooden Award",
+    "modelCode": "PW-3014",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-3018": {
+    "name": "Guest of Honour Memento",
+    "modelCode": "PW-3018",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-3022": {
+    "name": "Best Employee Award",
+    "modelCode": "PW-3022",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-3020": {
+    "name": "Commemorative Award",
+    "modelCode": "PW-3020",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-3021": {
+    "name": "Cricket Man of the Match Trophy",
+    "modelCode": "PW-3021",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-3025": {
+    "name": "Recognition Award",
+    "modelCode": "PW-3025",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-3026": {
+    "name": "Cricket Guest of Honour Trophy",
+    "modelCode": "PW-3026",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-3023": {
+    "name": "Appreciation Award",
+    "modelCode": "PW-3023",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-3024": {
+    "name": "VolleyBall Trophy",
+    "modelCode": "PW-3024",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-2524": {
+    "name": "Badminton Trophy",
+    "modelCode": "W-2524",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-4001": {
+    "name": "Badminton Guest of Honour Trophy",
+    "modelCode": "PW-4001",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-3607": {
+    "name": "Third Prize Trophy",
+    "modelCode": "PW-3607",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-4004": {
+    "name": "Footbaal Guest of Honour Award",
+    "modelCode": "PW-4004",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-4013": {
+    "name": "Award of Honour Trophy",
+    "modelCode": "PW-4013",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-4014": {
+    "name": "Award of Honour Trophy",
+    "modelCode": "PW-4014",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-4015": {
+    "name": "Award of Honour Trophy",
+    "modelCode": "PW-4015",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-4018": {
+    "name": "Appreciation Award",
+    "modelCode": "PW-4018",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-4020": {
+    "name": "Anniversary Memento",
+    "modelCode": "PW-4020",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-3603": {
+    "name": "Chief Guest Memento",
+    "modelCode": "W-3603",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-3518": {
+    "name": "Cultural Event Memento",
+    "modelCode": "W-3518",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-3517": {
+    "name": "Basketballl Guest of honour Memento",
+    "modelCode": "W-3517",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-3519": {
+    "name": "Football Trophy",
+    "modelCode": "W-3519",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-3520": {
+    "name": "Player of Football Tournament Trophy",
+    "modelCode": "W-3520",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-3523": {
+    "name": "Cultural Event Memento",
+    "modelCode": "W-3523",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-3524": {
+    "name": "First Prize Trophy",
+    "modelCode": "W-3524",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-3525": {
+    "name": "Appreciation Award",
+    "modelCode": "W-3525",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-3601": {
+    "name": "Best Performance Award",
+    "modelCode": "W-3601",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-3605": {
+    "name": "School Sports Trophy",
+    "modelCode": "W-3605",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-3484": {
+    "name": "Guest of Honour Memento",
+    "modelCode": "W-3484",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-3604": {
+    "name": "Appreciation Award",
+    "modelCode": "W-3604",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-3602": {
+    "name": "School Trophy",
+    "modelCode": "W-3602",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-4005": {
+    "name": "Best Movie Award",
+    "modelCode": "W-4005",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-3606": {
+    "name": "Cultural Event Trophy",
+    "modelCode": "W-3606",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-4008": {
+    "name": "Cultural Event Memento",
+    "modelCode": "W-4008",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-4711": {
+    "name": "Cricket Trophy",
+    "modelCode": "W-4711",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-4011": {
+    "name": "Achievement Award",
+    "modelCode": "W-4011",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-4012": {
+    "name": "Creative Excellence Award",
+    "modelCode": "W-4012",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-4009": {
+    "name": "Appreciation Award",
+    "modelCode": "W-4009",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-2536": {
+    "name": "Appreciation Award",
+    "modelCode": "W-2536",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-2525": {
+    "name": "Award of Honour Trophy",
+    "modelCode": "W-2525",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-2526": {
+    "name": "Best Performance award",
+    "modelCode": "W-2526",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-2528": {
+    "name": "Third Prize Trophy",
+    "modelCode": "W-2528",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-2529": {
+    "name": "Cricket Trophy",
+    "modelCode": "W-2529",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-2530": {
+    "name": "School Sports Trophy",
+    "modelCode": "W-2530",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-2531": {
+    "name": "Achievement Trophy",
+    "modelCode": "W-2531",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-2533": {
+    "name": "Creative Excellence Award",
+    "modelCode": "W-2533",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-2534": {
+    "name": "Corporate Recognition Award",
+    "modelCode": "W-2534",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-2535": {
+    "name": "Appreciation Award",
+    "modelCode": "W-2535",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1517": {
+    "name": "Basket Ball Trophy",
+    "modelCode": "PW-1517",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-2539": {
+    "name": "Recognition Memento",
+    "modelCode": "W-2539",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-2538": {
+    "name": "Golden Memento",
+    "modelCode": "W-2538",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-2537": {
+    "name": "Games Trophy",
+    "modelCode": "W-2537",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-3507": {
+    "name": "Cultural Event Memento",
+    "modelCode": "W-3507",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-3513": {
+    "name": "Appreciation Award",
+    "modelCode": "W-3513",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-3487": {
+    "name": "Excellence Award",
+    "modelCode": "W-3487",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-3483": {
+    "name": "Appreciation Award",
+    "modelCode": "W-3483",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-w-3485": {
+    "name": "Talent Award",
+    "modelCode": "W-3485",
+    "category": "wooden-awards"
+  },
+  "pf-models-pf-1605": {
+    "name": "Star Gold Trophy",
+    "modelCode": "PF-1605",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1210": {
+    "name": "Recognition Award Trophy",
+    "modelCode": "PF-1210",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1211": {
+    "name": "Gold Achievement Trophy",
+    "modelCode": "PF-1211",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1250": {
+    "name": "Achievement Trophy",
+    "modelCode": "PF-1250",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1302": {
+    "name": "Achievement Trophy",
+    "modelCode": "PF-1302",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1303": {
+    "name": "School Award Troophy",
+    "modelCode": "PF-1303",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1304": {
+    "name": "Star Trophy",
+    "modelCode": "PF-1304",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1601": {
+    "name": "Employee Award Trophy",
+    "modelCode": "PF-1601",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1602": {
+    "name": "Plastic Trophy Cup",
+    "modelCode": "PF-1602",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1604": {
+    "name": "Gold Trophy",
+    "modelCode": "PF-1604",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1209": {
+    "name": "Appreciation Trophy",
+    "modelCode": "PF-1209",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1606": {
+    "name": "School Awards Trophy",
+    "modelCode": "PF-1606",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1607": {
+    "name": "Academic Trophy",
+    "modelCode": "PF-1607",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1610": {
+    "name": "First Prize Trophy",
+    "modelCode": "PF-1610",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1608": {
+    "name": "Plastic Trophy Cup",
+    "modelCode": "PF-1608",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1611": {
+    "name": "Star Trophy",
+    "modelCode": "PF-1611",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1612": {
+    "name": "Beauty Award",
+    "modelCode": "PF-1612",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1613": {
+    "name": "Best Employee Award",
+    "modelCode": "PF-1613",
+    "category": "pf-models"
+  },
+  "wooden-awards-pw-1317": {
+    "name": "Guest of Honour Momento",
+    "modelCode": "PW-1317",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1312": {
+    "name": "Award of Honour Trophy",
+    "modelCode": "PW-1312",
+    "category": "wooden-awards"
+  },
+  "pf-models-pf-1128": {
+    "name": "School Function Trophy",
+    "modelCode": "PF-1128",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1121": {
+    "name": "Plastic Sports Trophy",
+    "modelCode": "PF-1121",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1123": {
+    "name": "Tournament Trophy",
+    "modelCode": "PF-1123",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1122": {
+    "name": "Badminton Trophy",
+    "modelCode": "PF-1122",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1124": {
+    "name": "Winner Trophy",
+    "modelCode": "PF-1124",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1125": {
+    "name": "Best Performance Trophy",
+    "modelCode": "PF-1125",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1126": {
+    "name": "Hockey Tournament Trophy",
+    "modelCode": "PF-1126",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1127": {
+    "name": "Race Trophy",
+    "modelCode": "PF-1127",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1131": {
+    "name": "Chess Awards Trophy",
+    "modelCode": "PF-1131",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1130": {
+    "name": "Dance Competition Trophy",
+    "modelCode": "PF-1130",
+    "category": "pf-models"
+  },
+  "wooden-awards-pw-1368": {
+    "name": "Cultural Event Memento",
+    "modelCode": "PW-1368",
+    "category": "wooden-awards"
+  },
+  "pf-models-pf-1129": {
+    "name": "Plastic Sports Trophy",
+    "modelCode": "PF-1129",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1201": {
+    "name": "Plastic Cup Trophy",
+    "modelCode": "PF-1201",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1205": {
+    "name": "Plastic Star Trophy",
+    "modelCode": "PF-1205",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1206": {
+    "name": "Achievement Award",
+    "modelCode": "PF-1206",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1202": {
+    "name": "Achievement Trophy",
+    "modelCode": "PF-1202",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1204": {
+    "name": "Recognition Awarrds",
+    "modelCode": "PF-1204",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1207": {
+    "name": "School Trophy",
+    "modelCode": "PF-1207",
+    "category": "pf-models"
+  },
+  "pf-models-pf-1208": {
+    "name": "Gold Cup Trophy",
+    "modelCode": "PF-1208",
+    "category": "pf-models"
+  },
+  "wooden-awards-pw-1509": {
+    "name": "Guest of Honour Memento",
+    "modelCode": "PW-1509",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1501": {
+    "name": "Badminton Trophy",
+    "modelCode": "PW-1501",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1406": {
+    "name": "Best Performance Award",
+    "modelCode": "PW-1406",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1502": {
+    "name": "Hocket Trophy",
+    "modelCode": "PW-1502",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1503": {
+    "name": "Cricket Runner Up Trophy \\",
+    "modelCode": "PW-1503",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1504": {
+    "name": "Hocket Trophy",
+    "modelCode": "PW-1504",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1505": {
+    "name": "School Trophy",
+    "modelCode": "PW-1505",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1506": {
+    "name": "Sales Achievement Trophy",
+    "modelCode": "PW-1506",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1507": {
+    "name": "Guest of Honour Memento",
+    "modelCode": "PW-1507",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1508": {
+    "name": "Cricket Man of the Match Trophy",
+    "modelCode": "PW-1508",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1405": {
+    "name": "Corporate Recognition Award",
+    "modelCode": "PW-1405",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1510": {
+    "name": "Appreciation Award",
+    "modelCode": "PW-1510",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1511": {
+    "name": "Commemorative Memento",
+    "modelCode": "PW-1511",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1512": {
+    "name": "Appreciation Award",
+    "modelCode": "PW-1512",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1513": {
+    "name": "Ambassador Award",
+    "modelCode": "PW-1513",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1514": {
+    "name": "Winner Trophy",
+    "modelCode": "PW-1514",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1516": {
+    "name": "Recognition Award",
+    "modelCode": "PW-1516",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1518": {
+    "name": "BasketBall Trophy",
+    "modelCode": "PW-1518",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1520": {
+    "name": "Corporate Recognition Award",
+    "modelCode": "PW-1520",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1519": {
+    "name": "BasketBall Trophy",
+    "modelCode": "PW-1519",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1381": {
+    "name": "Football Trophy",
+    "modelCode": "PW-1381",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1365": {
+    "name": "Golden Foil Award",
+    "modelCode": "PW-1365",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1363": {
+    "name": "Golden Strip Award",
+    "modelCode": "PW-1363",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1357": {
+    "name": "Best Fundraiser Awards",
+    "modelCode": "PW-1357",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1371": {
+    "name": "Winner Trophy",
+    "modelCode": "PW-1371",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1372": {
+    "name": "Appreciation Awards",
+    "modelCode": "PW-1372",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1374": {
+    "name": "Best Employee Awards",
+    "modelCode": "PW-1374",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1383": {
+    "name": "Athletics Trophy",
+    "modelCode": "PW-1383",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1382": {
+    "name": "Cricket Match Trophy",
+    "modelCode": "PW-1382",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1376": {
+    "name": "Appreciation Award",
+    "modelCode": "PW-1376",
+    "category": "wooden-awards"
+  },
+  "pc-models-pc-20": {
+    "name": "Gold Cup Trophy",
+    "modelCode": "PC-20",
+    "category": "pc-models"
+  },
+  "wooden-awards-pw-1385": {
+    "name": "BasketBall Trophy",
+    "modelCode": "PW-1385",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1384": {
+    "name": "VolleyBall Winner Trophy",
+    "modelCode": "PW-1384",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1386": {
+    "name": "Kabaddi Trophy",
+    "modelCode": "PW-1386",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1402": {
+    "name": "Guest of Honour Memento",
+    "modelCode": "PW-1402",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1400": {
+    "name": "First Prize Trophy",
+    "modelCode": "PW-1400",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1403": {
+    "name": "Participation Trophy",
+    "modelCode": "PW-1403",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1404": {
+    "name": "Cultural Event Memento",
+    "modelCode": "PW-1404",
+    "category": "wooden-awards"
+  },
+  "wooden-awards-pw-1407": {
+    "name": "Cricket Trophy",
+    "modelCode": "PW-1407",
+    "category": "wooden-awards"
+  }
+}

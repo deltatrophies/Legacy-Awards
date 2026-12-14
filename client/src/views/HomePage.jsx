@@ -1,4 +1,5 @@
 "use client";
+import Seo from "../components/common/Seo.jsx";
 
 import Link from "next/link";
 import CampaignHero from "../components/layout/CampaignHero.jsx";
@@ -45,10 +46,11 @@ function ProductTile({ product, categoryName }) {
   </Link>;
 }
 
-export default function HomePage() {
-  const [products, setProducts] = useState([]);
-  const [categories, setCategories] = useState([]);
+export default function HomePage({ initialData }) {
+  const [products, setProducts] = useState(initialData?.products || []);
+  const [categories, setCategories] = useState(initialData?.categories || []);
   useEffect(() => {
+    if (initialData) return;
     let active = true;
     Promise.all([catalogApi.list(), categoryApi.list()]).then(([items, groups]) => { if (active) { setProducts(items || []); setCategories(groups || []); } }).catch(() => {});
     return () => { active = false; };
@@ -57,12 +59,12 @@ export default function HomePage() {
   const categoryCards = useMemo(() => displayCategories.map((category) => {
     const key = categoryKey(category);
     const items = products.filter((product) => product.category === key);
-    const cover = items.find((product) => product.name === COLLECTION_COVERS[key]);
-    return { ...category, slug: key, image: cover?.image || category.imageUrl || items[0]?.image || "/images/all.jpg", count: items.length };
+    const cover = items.find((product) => (product.modelCode || product.name) === COLLECTION_COVERS[key]);
+    return { ...category, slug: key, image: cover?.image || category.imageUrl || items[0]?.image || "/images/all.jpg", count: category.productCount ?? items.length };
   }), [displayCategories, products]);
   const featured = FEATURED_IDS.map(id => products.find(product => product.id === id)).filter(Boolean);
   return <main className="aa-home">
-    <CampaignHero />
+    <Seo path="/" /><CampaignHero />
     <section className="aa-marquee" aria-label="Award services"><div>Custom Engraving <StarMark /> Corporate Awards <StarMark /> Sports Trophies <StarMark /> School Medals <StarMark /> Bulk Orders <StarMark /> Pan-India Delivery <StarMark /> Custom Engraving <StarMark /> Corporate Awards <StarMark /></div></section>
     <section className="aa-intro" aria-labelledby="philosophy-heading">
       <div className="container-aa">

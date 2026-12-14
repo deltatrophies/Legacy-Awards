@@ -1,3 +1,4 @@
+import { productSeo } from "../../../shared/seo/seo.js";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Heart, Minus, Plus, ZoomIn, X, GitCompareArrows } from "lucide-react";
 import { Link, useNavigate, useParams } from "@/compat/navigation";
@@ -8,7 +9,7 @@ import { CATALOG_CHANGED_EVENT, CATALOG_CHANGED_STORAGE_KEY, catalogApi, categor
 import { formatPrice } from "../utils/formatPrice.js";
 import { readStorage, writeStorage } from "../utils/storage.js";
 import { optimizedImage, responsiveImageProps } from "../utils/cloudinaryImage.js";
-import Seo, { absoluteUrl, breadcrumbSchema } from "../components/common/Seo.jsx";
+import Seo from "../components/common/Seo.jsx";
 import "../styles/pages/commerce.css";
 
 const MAX_QUANTITY = 10000;
@@ -30,16 +31,16 @@ function ProductImageViewer({ image, name, onClose }) {
   return <dialog className="product-image-viewer" ref={dialog} aria-label={`${name} enlarged image`} onClose={(event) => { if (!event.currentTarget.open) onClose(); }} onClick={(event) => { if (event.target === dialog.current) onClose(); }}><button type="button" autoFocus onClick={onClose} aria-label="Close enlarged image"><X size={20} /></button><img src={optimizedImage(image, 1800)} alt={name} /></dialog>;
 }
 
-export default function ProductDetailPage() {
+export default function ProductDetailPage({ initialData }) {
   const { slug } = useParams();
   const navigate = useNavigate();
-  const [product, setProduct] = useState(null);
+  const [product, setProduct] = useState(initialData?.product || null);
   const [notFound, setNotFound] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!initialData?.product);
   const [error, setError] = useState("");
-  const [categories, setCategories] = useState([]);
-  const [qty, setQty] = useState(1);
-  const [selectedImage, setSelectedImage] = useState("");
+  const [categories, setCategories] = useState(initialData?.categories || []);
+  const [qty, setQty] = useState(Math.max(1, Number(initialData?.product?.minOrder) || 1));
+  const [selectedImage, setSelectedImage] = useState(initialData?.product?.image || "");
   const [notice, setNotice] = useState("");
   const [wishlist, setWishlist] = useState([]);
   const [compare, setCompare] = useState([]);
@@ -61,13 +62,17 @@ export default function ProductDetailPage() {
     } finally { if (version === requestVersion.current) setLoading(false); }
   }, [slug]);
   useEffect(() => {
-    setProduct(null); setNotice(""); setZoomOpen(false);
-    loadProduct();
+    setNotice(""); setZoomOpen(false); setNotFound(false); setError("");
+    if (initialData?.product?.id === slug) {
+      setProduct(initialData.product); setQty(Math.max(1, Number(initialData.product.minOrder) || 1));
+      setSelectedImage(initialData.product.image || ""); setLoading(false);
+      if (initialData.fallback) loadProduct();
+    } else { setProduct(null); loadProduct(); }
     const refresh = () => loadProduct();
     const onStorage = (event) => { if (event.key === CATALOG_CHANGED_STORAGE_KEY) loadProduct(); };
     window.addEventListener(CATALOG_CHANGED_EVENT, refresh); window.addEventListener("storage", onStorage);
     return () => { requestVersion.current += 1; window.removeEventListener(CATALOG_CHANGED_EVENT, refresh); window.removeEventListener("storage", onStorage); };
-  }, [loadProduct]);
+  }, [loadProduct, initialData]);
   useEffect(() => {
     let active = true;
     categoryApi.list().then((items) => { if (active) setCategories(items || []); }).catch(() => {});
@@ -89,8 +94,7 @@ export default function ProductDetailPage() {
   const name = categories.find((entry) => (entry.slug || entry.id) === product.category)?.name || categoryLabel(product.category);
   const saved = wishlist.includes(product.id), compared = compare.includes(product.id);
   const path = `/products/${product.id}`;
-  const inquiryHref = `/contact?product=${encodeURIComponent(product.name)}&quantity=${normalizeQuantity(qty, minimum)}#enquiry-form`;
-  const schemas = [{ "@context": "https://schema.org", "@type": "Product", name: product.name, description: product.description, sku: product.sku, image: gallery, category: name, brand: { "@type": "Brand", name: "Award Arts" }, url: absoluteUrl(path), ...(Number(product.price) > 0 ? { offers: { "@type": "Offer", priceCurrency: "INR", price: Number(product.price).toFixed(2), availability: "https://schema.org/InStock", url: absoluteUrl(path) } } : {}) }, breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Awards", path: "/products" }, { name: product.name, path }])];
+  const inquiryHref = `/contact?product=${encodeURIComponent(product.modelCode ? `${product.name} (${product.modelCode})` : product.name)}&quantity=${normalizeQuantity(qty, minimum)}&productId=${encodeURIComponent(product.id)}#enquiry-form`;
   const adjustQuantity = (value) => {
     const next = normalizeQuantity(value, minimum);
     if (Number(value) < minimum || !Number.isFinite(Number(value))) setNotice(`Minimum order: ${minimum} ${minimum === 1 ? "piece" : "pieces"}.`);
@@ -113,7 +117,7 @@ export default function ProductDetailPage() {
     writeStorage("compareProducts", next); setCompare(next); setNotice("");
   };
   return <main className="commerce-page product-focus-page">
-    <Seo title={`${product.name} — ${name} | Award Arts`} description={String(product.description || `Explore ${product.name} from Award Arts.`).slice(0, 300)} path={path} image={activeImage} type="product" schemas={schemas} />
+    <Seo {...productSeo(product, categories)} />
     <div className="pdp-container">
       <nav className="pdp-breadcrumbs" aria-label="Breadcrumb"><Link to="/products"><ArrowLeft size={14} strokeWidth={1.5} />All awards</Link><span>/</span><Link to={`/products/category/${product.category}`}>{name}</Link><span>/</span><span>{product.name}</span></nav>
       {error && <div className="catalog-load-error" role="alert"><p>{error}</p><button type="button" disabled={loading} onClick={loadProduct}>Try again</button></div>}
@@ -125,7 +129,7 @@ export default function ProductDetailPage() {
           <div className="pdp-pricing"><strong>{formatPrice(product.price)}</strong>{Number(product.price) > 0 && <span>per piece</span>}<p>{Number(product.price) > 0 ? "Final estimate depends on quantity and personalization." : "Tell us your quantity and personalization for a tailored estimate."}</p></div>
           <div className="pdp-order"><div className="pdp-quantity-heading"><label htmlFor="pdp-quantity">Choose quantity</label><span>Minimum {minimum} {minimum === 1 ? "piece" : "pieces"}</span></div><div className="pdp-order-row"><div className="pdp-stepper"><button type="button" aria-label="Decrease quantity" disabled={Number(qty) <= minimum} onClick={() => adjustQuantity(Number(qty) - 1)}><Minus size={16} strokeWidth={1.5} /></button><input id="pdp-quantity" type="number" min={minimum} max={MAX_QUANTITY} step="1" value={qty} onChange={(event) => setQty(event.target.value)} onBlur={() => adjustQuantity(qty)} /><button type="button" aria-label="Increase quantity" disabled={Number(qty) >= MAX_QUANTITY} onClick={() => adjustQuantity(Number(qty) + 1)}><Plus size={16} strokeWidth={1.5} /></button></div><button className="pdp-add" type="button" onClick={addToCart}>Add to cart<ArrowRight size={18} strokeWidth={1.5} /></button></div><Link className="pdp-enquire" to={inquiryHref}>Ask about this award<ArrowUpRight size={17} strokeWidth={1.5} /></Link><p className="pdp-order-note">Send your selection. Our team will contact you directly.</p>{notice && <p className="pdp-notice" role="status">{notice}</p>}</div>
           <div className="pdp-tools"><button type="button" onClick={toggleSaved} aria-pressed={saved}><Heart size={15} strokeWidth={1.5} fill={saved ? "currentColor" : "none"} />{saved ? "Saved to wishlist" : "Save for later"}</button><button type="button" onClick={toggleCompared} aria-pressed={compared}>{compared ? <Check size={15} /> : <GitCompareArrows size={15} strokeWidth={1.5} />}{compared ? "Added to comparison" : "Compare award"}</button>{compared && <Link to={`/compare?items=${compare.map(encodeURIComponent).join(",")}`}>View comparison ↗</Link>}</div>
-          <div className="pdp-details"><details open><summary>Product details<Plus size={15} strokeWidth={1.5} /></summary><dl>{[["Collection", name], ["Material", product.material || "Options available on enquiry"], ["Size", product.size || "Contact us for available sizes"], ["Minimum order", `${minimum} ${minimum === 1 ? "piece" : "pieces"}`], ["Ideal for", product.useCase]].filter(([, value]) => value).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></details><details><summary>Personalization<Plus size={15} strokeWidth={1.5} /></summary><p>Share the recipient names, award text and your logo with our team. We’ll discuss the layout, suitable finish and available customization for this piece.</p>{product.tag && <p>{product.tag}</p>}</details><details><summary>Delivery & ordering<Plus size={15} strokeWidth={1.5} /></summary><p>{product.delivery || "Delivery timing is confirmed with our team for your quantity and destination."}</p><p>Include the date you need the awards in hand when sending your enquiry. Contact and payment arrangements are handled directly with our team.</p></details></div>
+          <div className="pdp-details"><details open><summary>Product details<Plus size={15} strokeWidth={1.5} /></summary><dl>{[["Model code", product.modelCode], ["Collection", name], ["Material", product.material || "Options available on enquiry"], ["Size", product.size || "Contact us for available sizes"], ["Minimum order", `${minimum} ${minimum === 1 ? "piece" : "pieces"}`], ["Ideal for", product.useCase]].filter(([, value]) => value).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></details><details><summary>Personalization<Plus size={15} strokeWidth={1.5} /></summary><p>Share the recipient names, award text and your logo with our team. We’ll discuss the layout, suitable finish and available customization for this piece.</p>{product.tag && <p>{product.tag}</p>}</details><details><summary>Delivery & ordering<Plus size={15} strokeWidth={1.5} /></summary><p>{product.delivery || "Delivery timing is confirmed with our team for your quantity and destination."}</p><p>Include the date you need the awards in hand when sending your enquiry. Contact and payment arrangements are handled directly with our team.</p></details></div>
         </section>
       </div>
       <div className="pdp-help"><span>Award Arts</span><p>A piece for the occasion.<br />Details that make it yours.</p><Link to={inquiryHref}>Let’s talk about your event<ArrowUpRight size={18} strokeWidth={1.4} /></Link></div>

@@ -15,6 +15,18 @@ const inquirySchema = new mongoose.Schema({
   quantity: { type: Number, min: 1 },
   event: { type: String, trim: true },
   message: { type: String, trim: true },
+  product: {
+    type: new mongoose.Schema({
+      productId: { type: mongoose.Schema.Types.ObjectId, ref: "Product", required: true },
+      slug: { type: String, required: true },
+      name: { type: String, required: true },
+      modelCode: String,
+      sku: String,
+      category: String,
+      image: String,
+    }, { _id: false }),
+    default: undefined,
+  },
   attachment: {
     url: String,
     publicId: String,

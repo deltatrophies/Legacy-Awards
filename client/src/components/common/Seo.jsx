@@ -1,3 +1,4 @@
+import { staticPageSeo } from "../../../../shared/seo/seo.js";
 import { useEffect } from "react";
 
 export const SITE_URL = "https://www.awardarts.in";
@@ -43,11 +44,12 @@ export function breadcrumbSchema(items) {
   };
 }
 
-export default function Seo({
+function ManagedSeo({
   title,
   description,
   path = "/",
   image = DEFAULT_OG_IMAGE,
+  imageAlt = title,
   type = "website",
   robots = "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
   schemas = EMPTY_SCHEMAS,
@@ -68,25 +70,22 @@ export default function Seo({
     upsertMeta('meta[property="og:description"]', { property: "og:description", content: description });
     upsertMeta('meta[property="og:url"]', { property: "og:url", content: canonical });
     upsertMeta('meta[property="og:image"]', { property: "og:image", content: socialImage });
-    upsertMeta('meta[property="og:image:alt"]', { property: "og:image:alt", content: `${title} — Award Arts` });
+    upsertMeta('meta[property="og:image:alt"]', { property: "og:image:alt", content: imageAlt });
     upsertMeta('meta[name="twitter:card"]', { name: "twitter:card", content: "summary_large_image" });
     upsertMeta('meta[name="twitter:title"]', { name: "twitter:title", content: title });
     upsertMeta('meta[name="twitter:description"]', { name: "twitter:description", content: description });
     upsertMeta('meta[name="twitter:image"]', { name: "twitter:image", content: socialImage });
 
-    document.head.querySelectorAll('script[data-seo-schema="true"]').forEach((node) => node.remove());
-    schemaPayloads.forEach((payload) => {
-      const script = document.createElement("script");
-      script.type = "application/ld+json";
-      script.dataset.seoSchema = "true";
-      script.textContent = payload;
-      document.head.appendChild(script);
-    });
-  }, [description, image, path, robots, schemaKey, title, type]);
+  }, [description, image, imageAlt, path, robots, schemaKey, title, type]);
 
-  return null;
+  return <>{schemaPayloads.map((payload, index) => <script key={index} type="application/ld+json" data-seo-schema="true" dangerouslySetInnerHTML={{ __html: payload }} />)}</>;
 }
 
 export function NoIndexSeo({ title = "Award Arts" }) {
   return <Seo title={title} description="Secure Award Arts account page." robots="noindex,nofollow,noarchive" />;
+}
+
+export default function Seo(props) {
+  const resolved = props.robots?.startsWith("noindex") ? props : { ...props, ...(staticPageSeo(props.path || "/") || {}) };
+  return <ManagedSeo {...resolved} />;
 }

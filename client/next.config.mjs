@@ -1,9 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  htmlLimitedBots: /.*/,
   images: { unoptimized: true },
   devIndicators: false,
   async redirects() {
     return [
+      { source: "/:path*", has: [{ type: "host", value: "awardarts.in" }], destination: "https://www.awardarts.in/:path*", permanent: true },
       {
         source: "/:path*",
         has: [{ type: "host", value: "awardsarts.com" }],
@@ -23,7 +25,6 @@ const nextConfig = {
     const apiOrigin = process.env.AWARD_ARTS_API_ORIGIN || (process.env.NODE_ENV === "development" ? "http://127.0.0.1:5000" : "https://award-arts-api.onrender.com");
     return {
       beforeFiles: [
-        { source: "/sitemap.xml", destination: `${apiOrigin}/sitemap.xml` },
         { source: "/api/:path*", destination: `${apiOrigin}/api/:path*` },
       ],
     };

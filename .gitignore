@@ -8,3 +8,8 @@ client/test-results/
 .env
 .env.*
 !.env.example
+# Keep local screenshots and duplicate product-photo audit downloads out of commits.
+output/product-names/*.jpg
+output/product-names/*.png
+output/seo/*.png
+output/final-*.json

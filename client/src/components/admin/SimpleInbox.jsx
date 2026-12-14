@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { apiRequest } from "../../services/apiClient.js";
+import { withProductName } from "../../utils/productNames.js";
 import "../../styles/pages/admin-inbox.css";
 
 const money = (value) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(value || 0);
@@ -12,6 +13,14 @@ function DesignDetails({ value }) {
     return /^https?:\/\//i.test(text) ? <a href={text} target="_blank" rel="noreferrer">Open file / link ↗</a> : <span>{text}</span>;
   }
   return <dl className="inbox-design">{Object.entries(value).map(([key, entry]) => <div key={key}><dt>{key.replace(/([A-Z])/g, " $1")}</dt><dd><DesignDetails value={entry} /></dd></div>)}</dl>;
+}
+
+function EnquiryProduct({ product, compact = false }) {
+  const item = withProductName({ ...product, id: product.slug });
+  return <article className={compact ? "inbox-product-summary" : "inbox-product inbox-enquiry-product"}>
+    {item.image && <img src={item.image} alt={item.name || "Enquired product"} />}
+    <div><strong>{item.name}</strong>{item.modelCode && <p>Model: {item.modelCode}</p>}{!compact && <a href={`/products/${encodeURIComponent(item.slug)}`} target="_blank" rel="noreferrer">Open product ↗</a>}</div>
+  </article>;
 }
 
 export default function SimpleInbox({ kind = "all", refreshKey = 0 }) {
@@ -62,13 +71,14 @@ export default function SimpleInbox({ kind = "all", refreshKey = 0 }) {
   return <section className="simple-inbox">
     <div className="inbox-intro"><div><h2>Every request, in one place.</h2><p>View customer details and mark a request handled after you have taken action.</p></div><span className="inbox-count">{data.total} requests</span></div>
     <div className="inbox-toolbar">
-      <label><span className="inbox-sr">Search requests</span><input type="search" value={search} placeholder="Search name, phone, email or reference" onChange={(e) => { setSearch(e.target.value); setPage(1); }} /></label>
+      <label><span className="inbox-sr">Search requests</span><input type="search" value={search} placeholder="Search customer, product, model or reference" onChange={(e) => { setSearch(e.target.value); setPage(1); }} /></label>
       <label><span className="inbox-sr">Filter by status</span><select value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }}><option value="all">All requests</option><option value="new">New</option><option value="handled">Handled</option></select></label>
     </div>
     {error && <p className="admin-alert admin-alert-error" role="alert">{error}</p>}
-    <div aria-live="polite">{loading ? <p className="admin-empty">Loading requests…</p> : data.records.length ? <div className="admin-table-wrap"><table className="admin-table inbox-table"><thead><tr><th>Request</th><th>Customer</th><th>Received</th><th>Status</th><th>Action</th></tr></thead><tbody>{data.records.map((record) => <tr key={`${record.kind}-${record._id}`}>
+    <div aria-live="polite">{loading ? <p className="admin-empty">Loading requests…</p> : data.records.length ? <div className="admin-table-wrap"><table className="admin-table inbox-table"><thead><tr><th>Request</th><th>Customer</th><th>Product</th><th>Received</th><th>Status</th><th>Action</th></tr></thead><tbody>{data.records.map((record) => <tr key={`${record.kind}-${record._id}`}>
       <td><strong>{record.reference}</strong><small>{record.kind === "inquiry" ? "Enquiry" : "Order request"}</small></td>
       <td><strong>{record.customer?.name || "Customer"}</strong><small>{record.customer?.phone || record.customer?.email || "—"}</small></td>
+      <td>{record.product ? <EnquiryProduct product={record.product} compact /> : record.items?.length ? <><strong>{record.items[0].name}</strong>{record.items.length > 1 && <small>+{record.items.length - 1} more</small>}</> : <small>See requirement</small>}</td>
       <td>{date(record.createdAt)}</td><td><span className={`inbox-status ${record.handled ? "is-handled" : ""}`}>{record.handled ? "✓ Handled" : "New"}</span></td>
       <td><button className="admin-secondary-button" type="button" onClick={() => setSelected(record)}>View details</button></td>
     </tr>)}</tbody></table></div> : <div className="admin-empty"><h3>No requests found</h3><p>New customer enquiries and order requests will appear here.</p></div>}</div>
@@ -106,6 +116,7 @@ function RequestDetails({ record, saving, error, onClose, onToggle }) {
         <div><dt>Email</dt><dd>{customer.email ? <a href={`mailto:${customer.email}`}>{customer.email}</a> : "—"}</dd></div>
         {customer.preference && <div><dt>Preferred contact</dt><dd>{customer.preference}</dd></div>}
       </dl>
+      {record.kind === "inquiry" && record.product && <section aria-label="Product enquired about"><h3>Product enquired about</h3><EnquiryProduct product={record.product} /></section>}
       {record.kind === "inquiry" ? <><h3>Requirement</h3><dl className="inbox-customer"><div><dt>Type</dt><dd>{record.type || "General"}</dd></div><div><dt>Quantity</dt><dd>{record.quantity || "—"}</dd></div><div><dt>Event</dt><dd>{record.event || "—"}</dd></div></dl><p className="inbox-message">{record.message}</p>{record.attachment?.url && <a href={record.attachment.url} target="_blank" rel="noreferrer">View attachment ↗</a>}</> : <><h3>Requested products</h3>{record.items?.map((item, index) => <article className="inbox-product" key={index}>{item.image && <img src={item.image} alt={item.name || "Requested product"} />}<div><strong>{item.name}</strong><p>{item.sku ? `${item.sku} · ` : ""}Quantity: {item.quantity}</p><p>{money(item.unitPrice)} each · {money(item.lineTotal)}</p>{item.design && <details><summary>Customization details</summary><DesignDetails value={item.design} /></details>}</div></article>)}<p className="inbox-estimate">Submitted estimate <strong>{money(record.total)}</strong></p></>}
       {(customer.notes || record.customerNotes) && <><h3>Customer notes</h3><p className="inbox-message">{[customer.notes, record.customerNotes].filter(Boolean).join("\n")}</p></>}
       {record.handled && <p className="inbox-handled-note">✓ Handled{record.handledAt ? ` on ${date(record.handledAt)}` : ""}</p>}
