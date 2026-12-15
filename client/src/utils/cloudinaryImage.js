@@ -4,6 +4,6 @@ export function optimizedImage(url) { return cdnAsset(url); }
 
 export function squareThumbnail(url) { return cdnAsset(url); }
 
-// Keep the original bytes and resolution, including in zoom and thumbnails.
-// Speed comes from direct CDN delivery, caching and lazy loading, not q_auto.
+// No resize or lossy quality transformation, including in zoom and thumbnails.
+// Verified lossless files discard bulky metadata without losing image detail.
 export function responsiveImageProps(url) { return { src: cdnAsset(url) }; }

@@ -2,6 +2,7 @@ import { expect, test } from "../fixtures/test.js";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { BUSINESS_ADDRESS, BUSINESS_MAP_URL } from "../../../shared/business/location.js";
+import { cdnAsset } from "../../../shared/media/assets.js";
 
 const snapshot = JSON.parse(readFileSync(resolve("src/data/catalogSnapshot.json"), "utf8"));
 const products = snapshot.products.filter(item => ["acrylic-awards-ap-9502", "pc-models-pc-309", "ca-models-ca-8301"].includes(item.id));
@@ -18,6 +19,8 @@ test.beforeEach(async ({ page }) => {
     return route.fulfill({ json: { success: true, data } });
   });
   await page.route("https://res.cloudinary.com/**/legacy-trophies/**", route => route.fulfill({ path: resolve("public/images/craft-ap-9502.webp"), contentType: "image/webp" }));
+  const productPhotos = new Set(products.map(product => cdnAsset(product.image)));
+  await page.route("https://res.cloudinary.com/**/award-arts/lossless/**", route => productPhotos.has(route.request().url()) ? route.fulfill({ path: resolve("public/images/craft-ap-9502.webp"), contentType: "image/webp" }) : route.fallback());
 });
 
 test("the WhatsApp shortcut uses the number configured in public business settings", async ({ page }) => {

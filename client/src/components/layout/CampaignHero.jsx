@@ -61,9 +61,18 @@ export default function CampaignHero() {
   useEffect(() => {
     const next = (active + 1) % heroSlides.length;
     let cancelled = false;
-    // Decode the next scene before the transition, rather than flashing an empty frame.
-    prepare(next).then((ready) => { if (ready && !cancelled) setMountedImages((current) => new Set([...current, next])); });
-    return () => { cancelled = true; };
+    let timer;
+    // Let the visible hero finish downloading before the next scene competes
+    // for bandwidth. Still decode ahead of the five-second dissolve.
+    const queue = () => {
+      timer = window.setTimeout(() => {
+        if (!cancelled) prepare(next).then((ready) => { if (ready && !cancelled) setMountedImages((current) => new Set([...current, next])); });
+      }, 120);
+    };
+    const current = hero.current?.querySelector(".campaign-scene.is-active img");
+    if (!current || current.complete) queue();
+    else { current.addEventListener("load", queue, { once: true }); current.addEventListener("error", queue, { once: true }); }
+    return () => { cancelled = true; window.clearTimeout(timer); current?.removeEventListener("load", queue); current?.removeEventListener("error", queue); };
   }, [active, prepare]);
 
   useEffect(() => {

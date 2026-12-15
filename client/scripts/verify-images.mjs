@@ -1,9 +1,10 @@
 import fs from "node:fs/promises";
 import snapshot from "../src/data/catalogSnapshot.json" with { type: "json" };
 import assets from "../../shared/media/cloudinaryAssets.json" with { type: "json" };
+import { cdnAsset } from "../../shared/media/assets.js";
 
 await fs.mkdir("output", { recursive: true });
-const urls = [...new Set([...Object.values(assets).map(item => item.url), ...snapshot.products.flatMap(item => [item.image, ...(item.images || []).map(image => image.url || image)])])];
+const urls = [...new Set([...Object.values(assets).map(item => item.url), ...snapshot.products.flatMap(item => [item.image, ...(item.images || []).map(image => image.url || image)])].map(cdnAsset))];
 let next = 0;
 const results = [];
 async function worker() {

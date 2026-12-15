@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { apiRequest } from "../../services/apiClient.js";
 import { withProductName } from "../../utils/productNames.js";
+import { optimizedImage } from "../../utils/cloudinaryImage.js";
 import "../../styles/pages/admin-inbox.css";
 
 const money = (value) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(value || 0);
@@ -18,7 +19,7 @@ function DesignDetails({ value }) {
 function EnquiryProduct({ product, compact = false }) {
   const item = withProductName({ ...product, id: product.slug });
   return <article className={compact ? "inbox-product-summary" : "inbox-product inbox-enquiry-product"}>
-    {item.image && <img src={item.image} alt={item.name || "Enquired product"} />}
+    {item.image && <img src={optimizedImage(item.image)} alt={item.name || "Enquired product"} />}
     <div><strong>{item.name}</strong>{item.modelCode && <p>Model: {item.modelCode}</p>}{!compact && <a href={`/products/${encodeURIComponent(item.slug)}`} target="_blank" rel="noreferrer">Open product ↗</a>}</div>
   </article>;
 }
@@ -117,7 +118,7 @@ function RequestDetails({ record, saving, error, onClose, onToggle }) {
         {customer.preference && <div><dt>Preferred contact</dt><dd>{customer.preference}</dd></div>}
       </dl>
       {record.kind === "inquiry" && record.product && <section aria-label="Product enquired about"><h3>Product enquired about</h3><EnquiryProduct product={record.product} /></section>}
-      {record.kind === "inquiry" ? <><h3>Requirement</h3><dl className="inbox-customer"><div><dt>Type</dt><dd>{record.type || "General"}</dd></div><div><dt>Quantity</dt><dd>{record.quantity || "—"}</dd></div><div><dt>Event</dt><dd>{record.event || "—"}</dd></div></dl><p className="inbox-message">{record.message}</p>{record.attachment?.url && <a href={record.attachment.url} target="_blank" rel="noreferrer">View attachment ↗</a>}</> : <><h3>Requested products</h3>{record.items?.map((item, index) => <article className="inbox-product" key={index}>{item.image && <img src={item.image} alt={item.name || "Requested product"} />}<div><strong>{item.name}</strong><p>{item.sku ? `${item.sku} · ` : ""}Quantity: {item.quantity}</p><p>{money(item.unitPrice)} each · {money(item.lineTotal)}</p>{item.design && <details><summary>Customization details</summary><DesignDetails value={item.design} /></details>}</div></article>)}<p className="inbox-estimate">Submitted estimate <strong>{money(record.total)}</strong></p></>}
+      {record.kind === "inquiry" ? <><h3>Requirement</h3><dl className="inbox-customer"><div><dt>Type</dt><dd>{record.type || "General"}</dd></div><div><dt>Quantity</dt><dd>{record.quantity || "—"}</dd></div><div><dt>Event</dt><dd>{record.event || "—"}</dd></div></dl><p className="inbox-message">{record.message}</p>{record.attachment?.url && <a href={record.attachment.url} target="_blank" rel="noreferrer">View attachment ↗</a>}</> : <><h3>Requested products</h3>{record.items?.map((item, index) => <article className="inbox-product" key={index}>{item.image && <img src={optimizedImage(item.image)} alt={item.name || "Requested product"} />}<div><strong>{item.name}</strong><p>{item.sku ? `${item.sku} · ` : ""}Quantity: {item.quantity}</p><p>{money(item.unitPrice)} each · {money(item.lineTotal)}</p>{item.design && <details><summary>Customization details</summary><DesignDetails value={item.design} /></details>}</div></article>)}<p className="inbox-estimate">Submitted estimate <strong>{money(record.total)}</strong></p></>}
       {(customer.notes || record.customerNotes) && <><h3>Customer notes</h3><p className="inbox-message">{[customer.notes, record.customerNotes].filter(Boolean).join("\n")}</p></>}
       {record.handled && <p className="inbox-handled-note">✓ Handled{record.handledAt ? ` on ${date(record.handledAt)}` : ""}</p>}
       {error && <p className="admin-alert admin-alert-error" role="alert">{error}</p>}

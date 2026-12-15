@@ -30,6 +30,8 @@
     "seo:verify": "node client/scripts/verify-seo.mjs",
     "seo:refresh": "node client/scripts/refresh-seo-catalog.mjs",
     "images:upload": "node client/scripts/upload-site-images.mjs",
+    "images:lossless": "node client/scripts/publish-lossless-images.mjs",
+    "images:verify": "node client/scripts/verify-images.mjs",
     "catalog:publish": "node client/scripts/publish-public-catalog.mjs"
   },
   "devDependencies": {

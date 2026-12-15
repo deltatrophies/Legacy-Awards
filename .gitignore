@@ -13,3 +13,5 @@ output/product-names/*.jpg
 output/product-names/*.png
 output/seo/*.png
 output/final-*.json
+output/media-cache/
+shared/media/*.json.tmp

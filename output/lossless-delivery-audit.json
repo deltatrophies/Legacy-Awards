@@ -1,0 +1,23 @@
+{
+  "assets": 719,
+  "smallerCopies": 630,
+  "originalBytes": 1384935974,
+  "deliveryBytes": 185308794,
+  "products": 625,
+  "pc309": {
+    "originalBytes": 2239215,
+    "bytes": 205208,
+    "hash": "303bae2872f8f4007f7a32152a7ee4da8a9e2dd0983314b8a48e20b31ea066f5",
+    "width": 409,
+    "height": 735,
+    "verified": true,
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797322966/award-arts/lossless/6c0922f74d68e8f2c38e1bc0/pc-309.webp",
+    "unchanged": false,
+    "algorithm": "browser-pixels-v1",
+    "pixelIdentical": true,
+    "sha256": "6c0922f74d68e8f2c38e1bc0046deac6a943aa410d0fcb29f50e47a0b4e7f68b"
+  },
+  "reference": "Chromium sRGB browser pixels, full dimensions; originals retained",
+  "pixelComparisons": 718,
+  "originalsRetained": 89
+}

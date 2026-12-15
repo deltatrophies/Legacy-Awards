@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { cdnAsset } from "../../../shared/media/assets.js";
 import fs from "node:fs";
 import { withProductName } from "../../../shared/catalog/productNames.js";
 import { articleSeo, collectionSeo, productSearchTerms, productSeo, staticPageSeo, staticSeo } from "../../../shared/seo/seo.js";
@@ -20,7 +21,7 @@ test("every verified product has unique canonical metadata and truthful product 
     titles.add(seo.title); paths.add(seo.path);
     const schema = seo.schemas.find(item => item["@type"] === "Product");
     assert.equal(schema.name, product.name);
-    assert.equal(schema.image[0], product.image);
+    assert.equal(schema.image[0], cdnAsset(product.image));
     assert.equal(schema.offers, undefined);
     assert.equal(schema.aggregateRating, undefined);
     assert.equal(schema.review, undefined);

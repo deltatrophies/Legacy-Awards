@@ -1,4 +1,5 @@
 import { expect, test } from "../fixtures/test.js";
+import { cdnAsset } from "../../../shared/media/assets.js";
 import { resolve } from "node:path";
 
 const award = { id: "acrylic-awards-ap-9502", name: "AP-9502", category: "acrylic-awards", sku: "LA-73C6620CF08C", image: "/images/AP-9502.jpg", images: [{ url: "/images/AP-9502.jpg" }], description: "Personalised recognition award", minOrder: 1, price: 0 };
@@ -71,6 +72,6 @@ test("admin sees the product name, model, photo and link alongside the customer"
   await expect(dialog).toContainText(enquiry.customer.name);
   await expect(dialog).toContainText(enquiry.customer.phone);
   await expect(dialog).toContainText("12");
-  await expect(dialog.getByRole("img", { name: snapshot.name, exact: true })).toHaveAttribute("src", award.image);
+  await expect(dialog.getByRole("img", { name: snapshot.name, exact: true })).toHaveAttribute("src", cdnAsset(award.image));
   await expect(dialog.getByRole("link", { name: "Open product", exact: false })).toHaveAttribute("href", `/products/${award.id}`);
 });

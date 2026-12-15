@@ -1,4 +1,5 @@
 import siteAssets from "../shared/media/cloudinaryAssets.json" with { type: "json" };
+import { cdnAsset } from "../shared/media/assets.js";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -7,7 +8,7 @@ const nextConfig = {
   devIndicators: false,
   async redirects() {
     return [
-      ...Object.entries(siteAssets).map(([source, asset]) => ({ source: source.replace(/[()]/g, "\\$&"), destination: asset.url, permanent: false })),
+      ...Object.keys(siteAssets).map(source => ({ source: source.replace(/[()]/g, "\\$&"), destination: cdnAsset(source), permanent: false })),
       { source: "/:path*", has: [{ type: "host", value: "awardarts.in" }], destination: "https://www.awardarts.in/:path*", permanent: true },
       {
         source: "/:path*",

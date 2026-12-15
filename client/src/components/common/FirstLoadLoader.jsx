@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { BrandLockup } from "../layout/BrandMark.jsx";
 
-const MAXIMUM_WAIT = 1600;
-const FADE_DURATION = 240;
+// The brand transition must not hide already-rendered content while unrelated
+// images continue downloading.
+const MAXIMUM_WAIT = 650;
+const FADE_DURATION = 180;
 
 export default function FirstLoadLoader() {
   const [visible, setVisible] = useState(true);

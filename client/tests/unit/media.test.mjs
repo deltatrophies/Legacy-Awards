@@ -3,6 +3,7 @@ import test from "node:test";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import assets from "../../../shared/media/cloudinaryAssets.json" with { type: "json" };
+import lossless from "../../../shared/media/losslessAssets.json" with { type: "json" };
 import { cdnAsset } from "../../../shared/media/assets.js";
 import { optimizedImage, squareThumbnail, responsiveImageProps } from "../../src/utils/cloudinaryImage.js";
 
@@ -17,12 +18,26 @@ test("all 94 uploaded originals retain their exact local bytes and original CDN 
   }
 });
 
-test("product rendering never inserts quality compression, resizing or format conversion", () => {
+test("product rendering never inserts lossy quality compression or resizing", () => {
   const original = "https://res.cloudinary.com/negr8ym5/image/upload/v123/catalog/ap-9502.jpg";
   assert.equal(optimizedImage(original, 180), original);
   assert.equal(squareThumbnail(original, 112), original);
   assert.deepEqual(responsiveImageProps(original), { src: original });
   assert.equal(optimizedImage("/brand/award-arts-logo.png"), cdnAsset("/brand/award-arts-logo.png"));
+});
+
+test("smaller delivery copies have verified browser-identical pixels at full resolution", () => {
+  assert.equal(Object.keys(lossless).length, 719);
+  for (const [original, item] of Object.entries(lossless)) {
+    assert.equal(item.algorithm, "browser-pixels-v1", original);
+    assert.equal(item.verified, true, original);
+    assert.equal(cdnAsset(original), item.url, original);
+    if (item.unchanged) { assert.equal(item.url, original); continue; }
+    assert.equal(item.pixelIdentical, true, original);
+    assert.ok(item.width > 0 && item.height > 0);
+    assert.match(item.hash, /^[a-f0-9]{64}$/);
+    assert.ok(item.bytes < item.originalBytes);
+  }
 });
 
 test("public catalogue snapshot contains direct product images without Render proxy URLs", () => {
