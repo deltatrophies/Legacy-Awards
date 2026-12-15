@@ -205,7 +205,7 @@ export default function CartPage() {
                 const quantity = Number(item.qty) || minimum;
                 return (
                   <article className="quote-item" key={item.id}>
-                    <div className="cart-item-media"><img src={item.image || item.visual || "/images/shopping.jpg"} alt={item.name} /></div>
+                    <div className="cart-item-media"><img src={item.image || item.visual || "https://res.cloudinary.com/negr8ym5/image/upload/v1797318424/award-arts/site-assets/images/shopping-224aebe13bc55777.jpg"} alt={item.name} /></div>
                     <div className="cart-item-copy">
                       <span>{item.tag || "Award"}</span>
                       <h3>{item.name}</h3>

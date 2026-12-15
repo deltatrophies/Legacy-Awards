@@ -8,7 +8,9 @@
     "start": "next start --hostname 127.0.0.1",
     "preview": "next start --hostname 127.0.0.1",
     "typecheck": "tsc --project jsconfig.json --noEmit",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "prebuild": "node scripts/publish-public-catalog.mjs",
+    "predev": "node scripts/publish-public-catalog.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

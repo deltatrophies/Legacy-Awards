@@ -1,18 +1,18 @@
 export const customOptions = {
   tips: [
-    { id: "classic", name: "Classic Cup", image: "/images/tip.jpg", price: 300 },
-    { id: "star", name: "Star Tip", image: "/images/tip2.png", price: 360 },
-    { id: "flame", name: "Crystal Flame", image: "/images/crystal 2.jpg", price: 520 },
+    { id: "classic", name: "Classic Cup", image: "https://res.cloudinary.com/negr8ym5/image/upload/v1797318424/award-arts/site-assets/images/tip-1646128707c2d2b4.jpg", price: 300 },
+    { id: "star", name: "Star Tip", image: "https://res.cloudinary.com/negr8ym5/image/upload/v1797318425/award-arts/site-assets/images/tip2-b1d1ced2b689a028.png", price: 360 },
+    { id: "flame", name: "Crystal Flame", image: "https://res.cloudinary.com/negr8ym5/image/upload/v1797318362/award-arts/site-assets/images/crystal-2-bc383d302ff46a57.jpg", price: 520 },
   ],
   bodies: [
-    { id: "slim", name: "Slim Gold", image: "/images/body.jpg", price: 450 },
-    { id: "marble", name: "Marble Pillar", image: "/images/body2.png", price: 620 },
-    { id: "crystal", name: "Crystal Tower", image: "/images/crystal.jpg", price: 780 },
+    { id: "slim", name: "Slim Gold", image: "https://res.cloudinary.com/negr8ym5/image/upload/v1797318352/award-arts/site-assets/images/body-8ae67dcf51b515b3.jpg", price: 450 },
+    { id: "marble", name: "Marble Pillar", image: "https://res.cloudinary.com/negr8ym5/image/upload/v1797318354/award-arts/site-assets/images/body2-ecff1ea8733e544a.png", price: 620 },
+    { id: "crystal", name: "Crystal Tower", image: "https://res.cloudinary.com/negr8ym5/image/upload/v1797318362/award-arts/site-assets/images/crystal-c27bd910eedccdcd.jpg", price: 780 },
   ],
   bases: [
-    { id: "wood", name: "Wood Base", image: "/images/base.jpg", price: 300 },
-    { id: "marble", name: "Marble Base", image: "/images/base2.png", price: 380 },
-    { id: "metal", name: "Metal Base", image: "/images/Metal-Trophies-3.jpg", price: 420 },
+    { id: "wood", name: "Wood Base", image: "https://res.cloudinary.com/negr8ym5/image/upload/v1797318350/award-arts/site-assets/images/base-e0ada351902d18e6.jpg", price: 300 },
+    { id: "marble", name: "Marble Base", image: "https://res.cloudinary.com/negr8ym5/image/upload/v1797318351/award-arts/site-assets/images/base2-c8432a3f6aaf3c35.png", price: 380 },
+    { id: "metal", name: "Metal Base", image: "https://res.cloudinary.com/negr8ym5/image/upload/v1797318332/award-arts/site-assets/images/Metal-Trophies-3-7c95d38d4686c179.jpg", price: 420 },
   ],
   sizes: [{ id: "small", name: "8 inch", multiplier: 1 }, { id: "medium", name: "10 inch", multiplier: 1.25 }, { id: "large", name: "12 inch", multiplier: 1.5 }, { id: "xl", name: "15 inch", multiplier: 1.85 }],
   finishes: [{ id: "gold", name: "Classic Gold", color: "#c9a84c", price: 0 }, { id: "rose", name: "Rose Gold", color: "#c9866a", price: 120 }, { id: "silver", name: "Silver Chrome", color: "#c9ced6", price: 90 }, { id: "black", name: "Matte Black", color: "#28251f", price: 150 }],

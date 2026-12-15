@@ -36,8 +36,10 @@ export default function ProductsPage({ initialData }) {
   const [catalogLoading, setCatalogLoading] = useState(!initialData);
   const [catalogError, setCatalogError] = useState("");
   const catalogRequest = useRef(0);
+  const catalogReady = useRef(Boolean(initialData));
 
   const applyCatalog = useCallback((products, categoryItems) => {
+    catalogReady.current = true;
     const nextProducts = products || [];
     const validIds = new Set(nextProducts.map((item) => item.id));
     setCatalog(nextProducts);
@@ -60,7 +62,7 @@ export default function ProductsPage({ initialData }) {
 
   const loadCatalog = useCallback(async () => {
     const request = ++catalogRequest.current;
-    setCatalogLoading(true);
+    setCatalogLoading(!catalogReady.current);
     setCatalogError("");
     try {
       const [products, categoryItems] = await Promise.all([catalogApi.list(), categoryApi.list()]);

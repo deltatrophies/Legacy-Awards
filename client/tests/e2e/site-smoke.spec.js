@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../fixtures/test.js";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { BUSINESS_ADDRESS, BUSINESS_MAP_URL } from "../../../shared/business/location.js";
@@ -17,7 +17,7 @@ test.beforeEach(async ({ page }) => {
     else if (url.pathname.includes("/products/")) data = products.find(item => url.pathname.endsWith('/' + item.id));
     return route.fulfill({ json: { success: true, data } });
   });
-  await page.route("https://res.cloudinary.com/**", route => route.fulfill({ path: resolve("public/images/craft-ap-9502.webp"), contentType: "image/webp" }));
+  await page.route("https://res.cloudinary.com/**/legacy-trophies/**", route => route.fulfill({ path: resolve("public/images/craft-ap-9502.webp"), contentType: "image/webp" }));
 });
 
 test("the WhatsApp shortcut uses the number configured in public business settings", async ({ page }) => {

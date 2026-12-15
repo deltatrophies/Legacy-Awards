@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { cdnAsset } from "../../../shared/media/assets.js";
+import { expect, test } from "../fixtures/test.js";
 
 const award = {
   id: "presentation-award", name: "PC-117", category: "pc-models", sku: "LA-HIDDEN-123",
@@ -35,7 +36,7 @@ test("gallery, wishlist, comparison and quantity remain functional", async ({ pa
   await expect(page.getByLabel("Choose quantity", { exact: true })).toHaveValue("5");
   await expect(page.getByRole("button", { name: "Decrease quantity", exact: true })).toBeDisabled();
   await page.getByRole("button", { name: "Show product image 2", exact: true }).click();
-  await expect(page.locator(".pdp-image-button>img")).toHaveAttribute("src", award.images[1].url);
+  await expect(page.locator(".pdp-image-button>img")).toHaveAttribute("src", cdnAsset(award.images[1].url));
   await page.getByRole("button", { name: `Enlarge ${award.name} image`, exact: true }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.getByRole("button", { name: "Close enlarged image", exact: true }).click();

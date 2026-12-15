@@ -80,7 +80,7 @@ try {
   });
   const page = await context.newPage();
   const errors = []; page.on("pageerror", error => errors.push(error.message));
-  await page.goto("http://127.0.0.1:4174/products?page=2");
+  await page.goto("http://127.0.0.1:4174/products?page=2", { waitUntil: "domcontentloaded" });
   await page.locator(".first-load-loader").waitFor({ state: "hidden" });
   assert.match(await page.title(), /Page 2/);
   assert.equal(await page.locator(".product-tile").count(), 24);
@@ -98,7 +98,7 @@ try {
   await page.waitForURL("**/products/category/acrylic-awards");
   await expect(page.locator(".product-tile")).toHaveCount(11);
   assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://www.awardarts.in/products/category/acrylic-awards");
-  await page.goto("http://127.0.0.1:4174/products/acrylic-awards-ap-9502");
+  await page.goto("http://127.0.0.1:4174/products/acrylic-awards-ap-9502", { waitUntil: "domcontentloaded" });
   await page.getByRole("heading", { name: "Leadership Acrylic Award", exact: true }).waitFor();
   assert.match(await page.title(), /AP-9502/);
   assert.equal(await page.locator('script[type="application/ld+json"]').count(), 3);
@@ -106,11 +106,11 @@ try {
   await page.screenshot({ path: "output/seo/product-desktop.png", fullPage: true });
   const noJS = await browser.newContext({ javaScriptEnabled: false });
   const plain = await noJS.newPage();
-  await plain.goto("http://127.0.0.1:4174/products/acrylic-awards-ap-9502");
+  await plain.goto("http://127.0.0.1:4174/products/acrylic-awards-ap-9502", { waitUntil: "domcontentloaded" });
   assert.ok(await plain.getByRole("heading", { name: "Leadership Acrylic Award", exact: true }).isVisible());
   assert.equal(await plain.locator(".first-load-loader").isVisible(), false);
   for (const path of ["/", "/about", "/products", "/custom", "/blogs", ...journalArticles.map(article => `/blogs/${article.slug}`), "/contact", "/shipping", "/returns", "/privacy"]) {
-    await plain.goto(`http://127.0.0.1:4174${path}`);
+    await plain.goto(`http://127.0.0.1:4174${path}`, { waitUntil: "domcontentloaded" });
     assert.ok(await plain.locator("main h1").first().isVisible(), `No-JS heading: ${path}`);
   }
   assert.deepEqual(errors, [], "browser errors");

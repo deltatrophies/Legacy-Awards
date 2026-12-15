@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { cdnAsset } from "../../../shared/media/assets.js";
+import { expect, test } from "../fixtures/test.js";
 
 test.beforeEach(async ({ page }) => {
   await page.route(/\/api\/v1\/(?:categories|products)(?:\?.*)?$/, (route) => route.fulfill({ json: { success: true, data: [] } }));
@@ -33,7 +34,7 @@ test("all ten scenes retain their images, matching copy and working manual contr
   await expect(page.getByRole("status", { name: "Loading Award Arts" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Play hero slideshow", exact: true })).toBeVisible();
   await expect(hero.locator("h1")).toContainText("Recognition,");
-  await expect(hero.locator(".is-active img")).toHaveAttribute("src", "/images/recognition-studio-1536.webp");
+  await expect(hero.locator(".is-active img")).toHaveAttribute("src", cdnAsset("/images/recognition-studio-1536.webp"));
   const titles = new Set();
   for (let index = 1; index <= 10; index += 1) {
     await expect(hero).toHaveAttribute("data-slide", String(index));

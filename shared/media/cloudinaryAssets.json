@@ -1,0 +1,942 @@
+{
+  "/brand/award-arts-icon-180.png": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318318/award-arts/site-assets/brand/award-arts-icon-180-a47085f50b8b2957.png",
+    "publicId": "award-arts/site-assets/brand/award-arts-icon-180-a47085f50b8b2957",
+    "sha256": "a47085f50b8b2957fdc6922c6e98499816fa92aba1d38513ee39c29ce475a7e8",
+    "bytes": 13582,
+    "width": 180,
+    "height": 180,
+    "format": "png",
+    "verified": true
+  },
+  "/brand/award-arts-icon-192.png": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318317/award-arts/site-assets/brand/award-arts-icon-192-aa37066047910bc4.png",
+    "publicId": "award-arts/site-assets/brand/award-arts-icon-192-aa37066047910bc4",
+    "sha256": "aa37066047910bc4b5b3271de6fe81faa6585a9819fbfdd391010c4343242d45",
+    "bytes": 14975,
+    "width": 192,
+    "height": 192,
+    "format": "png",
+    "verified": true
+  },
+  "/brand/award-arts-icon-32.png": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318317/award-arts/site-assets/brand/award-arts-icon-32-220b8c7def82cfe2.png",
+    "publicId": "award-arts/site-assets/brand/award-arts-icon-32-220b8c7def82cfe2",
+    "sha256": "220b8c7def82cfe2dc7defde123e55b9e92f3709a166ca262ba92bf971f66094",
+    "bytes": 1106,
+    "width": 32,
+    "height": 32,
+    "format": "png",
+    "verified": true
+  },
+  "/brand/award-arts-icon-512.png": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318318/award-arts/site-assets/brand/award-arts-icon-512-19aab601012e979b.png",
+    "publicId": "award-arts/site-assets/brand/award-arts-icon-512-19aab601012e979b",
+    "sha256": "19aab601012e979bedf6594e023a95786d46887098c6fadf6b7b88dbf2bab043",
+    "bytes": 71826,
+    "width": 512,
+    "height": 512,
+    "format": "png",
+    "verified": true
+  },
+  "/brand/award-arts-icon-64.png": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318319/award-arts/site-assets/brand/award-arts-icon-64-abfca50f5c11d31f.png",
+    "publicId": "award-arts/site-assets/brand/award-arts-icon-64-abfca50f5c11d31f",
+    "sha256": "abfca50f5c11d31f89759bceb5a245cc6c52a61ddafa7ac3b8d7127ed9c2e9d5",
+    "bytes": 2965,
+    "width": 64,
+    "height": 64,
+    "format": "png",
+    "verified": true
+  },
+  "/brand/award-arts-logo-320.png": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318319/award-arts/site-assets/brand/award-arts-logo-320-f868939b8e7f11c2.png",
+    "publicId": "award-arts/site-assets/brand/award-arts-logo-320-f868939b8e7f11c2",
+    "sha256": "f868939b8e7f11c2b60cbac3382f6091bb07ffbc3409079b64da925565f1c6cf",
+    "bytes": 31177,
+    "width": 320,
+    "height": 146,
+    "format": "png",
+    "verified": true
+  },
+  "/brand/award-arts-logo-640.png": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318320/award-arts/site-assets/brand/award-arts-logo-640-db9dfd5955460a50.png",
+    "publicId": "award-arts/site-assets/brand/award-arts-logo-640-db9dfd5955460a50",
+    "sha256": "db9dfd5955460a50aeb263895caaade0ef291d6684901bd6f7957eb39a5e6484",
+    "bytes": 90001,
+    "width": 640,
+    "height": 291,
+    "format": "png",
+    "verified": true
+  },
+  "/brand/award-arts-logo.png": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318332/award-arts/site-assets/brand/award-arts-logo-9adaee6bff2fa504.png",
+    "publicId": "award-arts/site-assets/brand/award-arts-logo-9adaee6bff2fa504",
+    "sha256": "9adaee6bff2fa504c3d6397dd4e296dfce5d44f72ea000b86af1acf68c09a267",
+    "bytes": 1023505,
+    "width": 2699,
+    "height": 1228,
+    "format": "png",
+    "verified": true
+  },
+  "/brand/award-arts-navbar-320.png": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318320/award-arts/site-assets/brand/award-arts-navbar-320-6892c6b5f09efb62.png",
+    "publicId": "award-arts/site-assets/brand/award-arts-navbar-320-6892c6b5f09efb62",
+    "sha256": "6892c6b5f09efb626d87f8b156c6d036b39c967e7886c6c872ec05812810bab9",
+    "bytes": 26213,
+    "width": 320,
+    "height": 128,
+    "format": "png",
+    "verified": true
+  },
+  "/brand/award-arts-navbar-640.png": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318321/award-arts/site-assets/brand/award-arts-navbar-640-779d7fe6b9a00dfe.png",
+    "publicId": "award-arts/site-assets/brand/award-arts-navbar-640-779d7fe6b9a00dfe",
+    "sha256": "779d7fe6b9a00dfeb2dd83977e8f2d7c33547adfefa78bd0da3e8a30cf169107",
+    "bytes": 76734,
+    "width": 640,
+    "height": 255,
+    "format": "png",
+    "verified": true
+  },
+  "/brand/award-arts-navbar.png": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318333/award-arts/site-assets/brand/award-arts-navbar-7e9ae51dbe8cb8b0.png",
+    "publicId": "award-arts/site-assets/brand/award-arts-navbar-7e9ae51dbe8cb8b0",
+    "sha256": "7e9ae51dbe8cb8b0029dd9a873cc1080dc46a55d70da13a7a6b2e662e5cf6bcf",
+    "bytes": 894494,
+    "width": 2699,
+    "height": 1076,
+    "format": "png",
+    "verified": true
+  },
+  "/brand/award-arts-symbol.png": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318329/award-arts/site-assets/brand/award-arts-symbol-1c6d9a74175fe29e.png",
+    "publicId": "award-arts/site-assets/brand/award-arts-symbol-1c6d9a74175fe29e",
+    "sha256": "1c6d9a74175fe29eb7f63a6548b841ba3244b5e46ec523b7bf4f7a4226940161",
+    "bytes": 396191,
+    "width": 1232,
+    "height": 719,
+    "format": "png",
+    "verified": true
+  },
+  "/favicon.svg": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318323/award-arts/site-assets/favicon-df08d88d5aa771eb.svg",
+    "publicId": "award-arts/site-assets/favicon-df08d88d5aa771eb",
+    "sha256": "df08d88d5aa771eb06c986bc2623c3be3e29fc05837320396b0a477a84a17793",
+    "bytes": 20099,
+    "width": 192,
+    "height": 192,
+    "format": "svg",
+    "verified": true
+  },
+  "/images/20.png": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318376/award-arts/site-assets/images/20-3a45974572f9cba9.png",
+    "publicId": "award-arts/site-assets/images/20-3a45974572f9cba9",
+    "sha256": "3a45974572f9cba9861bee83de1351922ef19cf97cbeac9ab480254f0dec8177",
+    "bytes": 2148316,
+    "width": 1254,
+    "height": 1254,
+    "format": "png",
+    "verified": true
+  },
+  "/images/about-awards-collection.jpg": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318343/award-arts/site-assets/images/about-awards-collection-5b24145e3e9417b2.jpg",
+    "publicId": "award-arts/site-assets/images/about-awards-collection-5b24145e3e9417b2",
+    "sha256": "5b24145e3e9417b240e665b37bdfbac602e900b666ce713f6008ee48d074ab46",
+    "bytes": 397048,
+    "width": 1441,
+    "height": 1911,
+    "format": "jpg",
+    "verified": true
+  },
+  "/images/all.jpg": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318339/award-arts/site-assets/images/all-5cae24914d4d1a78.jpg",
+    "publicId": "award-arts/site-assets/images/all-5cae24914d4d1a78",
+    "sha256": "5cae24914d4d1a78b924505b10d3fca348234d60198e0983e13ecdd281d88435",
+    "bytes": 220639,
+    "width": 1300,
+    "height": 923,
+    "format": "jpg",
+    "verified": true
+  },
+  "/images/auth-awards-studio.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318339/award-arts/site-assets/images/auth-awards-studio-f2cabd1cba5dd042.webp",
+    "publicId": "award-arts/site-assets/images/auth-awards-studio-f2cabd1cba5dd042",
+    "sha256": "f2cabd1cba5dd042f44f43f7fee7bc684d185592a21790d0a8401759e04f91ee",
+    "bytes": 156308,
+    "width": 1086,
+    "height": 1448,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/award-arts-hero-v2.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318353/award-arts/site-assets/images/award-arts-hero-v2-39646be52c89d7a6.webp",
+    "publicId": "award-arts/site-assets/images/award-arts-hero-v2-39646be52c89d7a6",
+    "sha256": "39646be52c89d7a6b1a2e9314e7eeb4d1517ee9edcb8a26d03e7a6d26bee5bb3",
+    "bytes": 228644,
+    "width": 1122,
+    "height": 1402,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/award-arts-icon-192.png": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318348/award-arts/site-assets/images/award-arts-icon-192-aa37066047910bc4.png",
+    "publicId": "award-arts/site-assets/images/award-arts-icon-192-aa37066047910bc4",
+    "sha256": "aa37066047910bc4b5b3271de6fe81faa6585a9819fbfdd391010c4343242d45",
+    "bytes": 14975,
+    "width": 192,
+    "height": 192,
+    "format": "png",
+    "verified": true
+  },
+  "/images/award-arts-icon-512.png": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318350/award-arts/site-assets/images/award-arts-icon-512-19aab601012e979b.png",
+    "publicId": "award-arts/site-assets/images/award-arts-icon-512-19aab601012e979b",
+    "sha256": "19aab601012e979bedf6594e023a95786d46887098c6fadf6b7b88dbf2bab043",
+    "bytes": 71826,
+    "width": 512,
+    "height": 512,
+    "format": "png",
+    "verified": true
+  },
+  "/images/base.jpg": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318350/award-arts/site-assets/images/base-e0ada351902d18e6.jpg",
+    "publicId": "award-arts/site-assets/images/base-e0ada351902d18e6",
+    "sha256": "e0ada351902d18e613e877fb6bb31f617e7f30c1f953717403767986968dc585",
+    "bytes": 13850,
+    "width": 385,
+    "height": 177,
+    "format": "jpg",
+    "verified": true
+  },
+  "/images/base2.png": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318351/award-arts/site-assets/images/base2-c8432a3f6aaf3c35.png",
+    "publicId": "award-arts/site-assets/images/base2-c8432a3f6aaf3c35",
+    "sha256": "c8432a3f6aaf3c357e1cccbe7bedb2921876ae3b1fd015b7eae24650a134c594",
+    "bytes": 19878,
+    "width": 500,
+    "height": 112,
+    "format": "png",
+    "verified": true
+  },
+  "/images/body.jpg": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318352/award-arts/site-assets/images/body-8ae67dcf51b515b3.jpg",
+    "publicId": "award-arts/site-assets/images/body-8ae67dcf51b515b3",
+    "sha256": "8ae67dcf51b515b39c0d59e4a9f6a40fc0641196727249e9c05eb5f4938e0444",
+    "bytes": 54985,
+    "width": 385,
+    "height": 463,
+    "format": "jpg",
+    "verified": true
+  },
+  "/images/body2.png": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318354/award-arts/site-assets/images/body2-ecff1ea8733e544a.png",
+    "publicId": "award-arts/site-assets/images/body2-ecff1ea8733e544a",
+    "sha256": "ecff1ea8733e544ada04610b0a8a66b577321693bec201d67bcb9f4af649e6a4",
+    "bytes": 65957,
+    "width": 500,
+    "height": 226,
+    "format": "png",
+    "verified": true
+  },
+  "/images/brand-logo.png": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318357/award-arts/site-assets/images/brand-logo-206622ef6e56df28.png",
+    "publicId": "award-arts/site-assets/images/brand-logo-206622ef6e56df28",
+    "sha256": "206622ef6e56df28b152c5d4e89d587c0bea0431bf22a4cca16ecc5809052585",
+    "bytes": 161119,
+    "width": 309,
+    "height": 360,
+    "format": "png",
+    "verified": true
+  },
+  "/images/campaign-ribbon.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318355/award-arts/site-assets/images/campaign-ribbon-e47fc50cb43d1b6a.webp",
+    "publicId": "award-arts/site-assets/images/campaign-ribbon-e47fc50cb43d1b6a",
+    "sha256": "e47fc50cb43d1b6a330257fc7a992ad6fe0e9c385ebac7d3bf3bc3fb7e843f15",
+    "bytes": 67174,
+    "width": 1860,
+    "height": 845,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/campaign-trophy.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318357/award-arts/site-assets/images/campaign-trophy-5c56c1a6c03ea5b6.webp",
+    "publicId": "award-arts/site-assets/images/campaign-trophy-5c56c1a6c03ea5b6",
+    "sha256": "5c56c1a6c03ea5b68ecacf2bf201eb76f41d60c48691c7208b1cad575c3e0891",
+    "bytes": 157654,
+    "width": 474,
+    "height": 1400,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/craft-ap-9502.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318358/award-arts/site-assets/images/craft-ap-9502-2376d548021f400b.webp",
+    "publicId": "award-arts/site-assets/images/craft-ap-9502-2376d548021f400b",
+    "sha256": "2376d548021f400b2ec83b4b88a39c2b0cdbf399f513c945728f91c07ca7079f",
+    "bytes": 59642,
+    "width": 445,
+    "height": 835,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/craft-ca-8204.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318362/award-arts/site-assets/images/craft-ca-8204-c71c4fc8f4cbcd2c.webp",
+    "publicId": "award-arts/site-assets/images/craft-ca-8204-c71c4fc8f4cbcd2c",
+    "sha256": "c71c4fc8f4cbcd2c94e9888804f7c48a2beb3a19f38597c6dc673286eb7c6271",
+    "bytes": 73736,
+    "width": 505,
+    "height": 652,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/craft-mc-148.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318361/award-arts/site-assets/images/craft-mc-148-f60bab4edee72bbe.webp",
+    "publicId": "award-arts/site-assets/images/craft-mc-148-f60bab4edee72bbe",
+    "sha256": "f60bab4edee72bbeeedc32b1096a4e90fc298e22a0776259866cb6c879187417",
+    "bytes": 72152,
+    "width": 1440,
+    "height": 960,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/craft-medal-07.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318361/award-arts/site-assets/images/craft-medal-07-91081cd997d12c9c.webp",
+    "publicId": "award-arts/site-assets/images/craft-medal-07-91081cd997d12c9c",
+    "sha256": "91081cd997d12c9cdb0f067ff6a0b06263f71d5cab02c170a0564cbc70a7bd3a",
+    "bytes": 51970,
+    "width": 349,
+    "height": 376,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/crystal 2.jpg": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318362/award-arts/site-assets/images/crystal-2-bc383d302ff46a57.jpg",
+    "publicId": "award-arts/site-assets/images/crystal-2-bc383d302ff46a57",
+    "sha256": "bc383d302ff46a57a153d50c30fd2f308ce1e0bc8de9f7249ce47f3877b08e8e",
+    "bytes": 6682,
+    "width": 225,
+    "height": 225,
+    "format": "jpg",
+    "verified": true
+  },
+  "/images/crystal.jpg": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318362/award-arts/site-assets/images/crystal-c27bd910eedccdcd.jpg",
+    "publicId": "award-arts/site-assets/images/crystal-c27bd910eedccdcd",
+    "sha256": "c27bd910eedccdcd9c0bca9878d4a7740dbb5f807e6efcfe596d0acfde3694e6",
+    "bytes": 3924,
+    "width": 234,
+    "height": 215,
+    "format": "jpg",
+    "verified": true
+  },
+  "/images/hero.png": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318397/award-arts/site-assets/images/hero-dfd29195ea59adf6.png",
+    "publicId": "award-arts/site-assets/images/hero-dfd29195ea59adf6",
+    "sha256": "dfd29195ea59adf678c64192c5f0a7dd0480bb0b3eb31ca6e8d7f9a3104e998b",
+    "bytes": 1853165,
+    "width": 1584,
+    "height": 672,
+    "format": "png",
+    "verified": true
+  },
+  "/images/hero/collection-01-mobile.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318364/award-arts/site-assets/images/hero/collection-01-mobile-2fbcc73dd31b84e1.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-01-mobile-2fbcc73dd31b84e1",
+    "sha256": "2fbcc73dd31b84e19ceb6a6bb471826440546626f30ee9f86796170794a6208b",
+    "bytes": 51858,
+    "width": 768,
+    "height": 745,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/hero/collection-02-1536.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318365/award-arts/site-assets/images/hero/collection-02-1536-ffcdd8197daed995.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-02-1536-ffcdd8197daed995",
+    "sha256": "ffcdd8197daed995293d73645d16a7adae50885eafb8221836106e29653d1863",
+    "bytes": 159410,
+    "width": 1536,
+    "height": 1024,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/hero/collection-02-768.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318366/award-arts/site-assets/images/hero/collection-02-768-bda1265c92e7f90d.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-02-768-bda1265c92e7f90d",
+    "sha256": "bda1265c92e7f90dd2a423564a893b67e7c1ca843f1ad4bcf23dea12f725010d",
+    "bytes": 41464,
+    "width": 768,
+    "height": 512,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/hero/collection-02-mobile.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318367/award-arts/site-assets/images/hero/collection-02-mobile-5cfc41f83d1cb520.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-02-mobile-5cfc41f83d1cb520",
+    "sha256": "5cfc41f83d1cb52031c3d813cea7e06008bd2a2a4974ced0bdf28a05f814e235",
+    "bytes": 77328,
+    "width": 768,
+    "height": 745,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/hero/collection-03-1536.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318372/award-arts/site-assets/images/hero/collection-03-1536-6a38ad2fb0adb319.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-03-1536-6a38ad2fb0adb319",
+    "sha256": "6a38ad2fb0adb3196cb70bd86b9fb2590f4ebb702b6e6b23b2286a6d00f6cfe5",
+    "bytes": 170822,
+    "width": 1536,
+    "height": 1024,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/hero/collection-03-768.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318369/award-arts/site-assets/images/hero/collection-03-768-840518da815762a7.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-03-768-840518da815762a7",
+    "sha256": "840518da815762a7f707ad1ac9d4b3e1c7e6030dbc183a9d6cc7e5cc56867366",
+    "bytes": 45002,
+    "width": 768,
+    "height": 512,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/hero/collection-03-mobile.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318371/award-arts/site-assets/images/hero/collection-03-mobile-9df31b14a701a24c.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-03-mobile-9df31b14a701a24c",
+    "sha256": "9df31b14a701a24c9b5133f324667f68d7819632230522654c00fe2cdae24517",
+    "bytes": 81500,
+    "width": 768,
+    "height": 745,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/hero/collection-04-1536.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318376/award-arts/site-assets/images/hero/collection-04-1536-85e7979ca8cbc018.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-04-1536-85e7979ca8cbc018",
+    "sha256": "85e7979ca8cbc01804bdb5c0775c75b5acb43650db40ce6ed42b1cf1c30442a2",
+    "bytes": 162708,
+    "width": 1536,
+    "height": 1024,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/hero/collection-04-768.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318375/award-arts/site-assets/images/hero/collection-04-768-6defca7d755f6563.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-04-768-6defca7d755f6563",
+    "sha256": "6defca7d755f65635ff26786d0d9ed58276aaf66d551e0d4032eadb4e466a818",
+    "bytes": 44094,
+    "width": 768,
+    "height": 512,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/hero/collection-04-mobile.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318379/award-arts/site-assets/images/hero/collection-04-mobile-2b421347495b1da8.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-04-mobile-2b421347495b1da8",
+    "sha256": "2b421347495b1da83b6d8a5511d8f6b4230253d9a0a55c9e42dd5efcfb85e813",
+    "bytes": 77156,
+    "width": 768,
+    "height": 745,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/hero/collection-05-1536.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318381/award-arts/site-assets/images/hero/collection-05-1536-9e89db3ccfee6788.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-05-1536-9e89db3ccfee6788",
+    "sha256": "9e89db3ccfee6788f55b9becdb3164200ed1382ed0e01c9613d5ed254920ed2a",
+    "bytes": 183000,
+    "width": 1536,
+    "height": 1024,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/hero/collection-05-768.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318381/award-arts/site-assets/images/hero/collection-05-768-34075f22db7960d9.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-05-768-34075f22db7960d9",
+    "sha256": "34075f22db7960d961a2d2ec74ebcbdb6e72ea77748d72c09fca7359801d49ab",
+    "bytes": 43652,
+    "width": 768,
+    "height": 512,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/hero/collection-05-mobile.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318382/award-arts/site-assets/images/hero/collection-05-mobile-05c591749ffc547b.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-05-mobile-05c591749ffc547b",
+    "sha256": "05c591749ffc547b2faa3eb939f6d73e32eb960ab733b02630e2f9eb114cb080",
+    "bytes": 83266,
+    "width": 768,
+    "height": 745,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/hero/collection-06-1536.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318386/award-arts/site-assets/images/hero/collection-06-1536-37fe23b5a11e663e.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-06-1536-37fe23b5a11e663e",
+    "sha256": "37fe23b5a11e663e39e7343123fecb1cf3818640b86d751080da108bd4f32ca8",
+    "bytes": 220130,
+    "width": 1536,
+    "height": 1024,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/hero/collection-06-768.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318384/award-arts/site-assets/images/hero/collection-06-768-287f61ed8df4c7fe.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-06-768-287f61ed8df4c7fe",
+    "sha256": "287f61ed8df4c7fe5110a4ae0656aff662e594e4cd1911bb09ea7e006916ef1f",
+    "bytes": 55374,
+    "width": 768,
+    "height": 512,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/hero/collection-06-mobile.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318385/award-arts/site-assets/images/hero/collection-06-mobile-0dbdb55aa3a25e26.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-06-mobile-0dbdb55aa3a25e26",
+    "sha256": "0dbdb55aa3a25e263febcfe1bd994d8629f19a2915015d1ad813bc2b612f0572",
+    "bytes": 106442,
+    "width": 768,
+    "height": 745,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/hero/collection-07-1536.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318390/award-arts/site-assets/images/hero/collection-07-1536-ad7ddd0b01bc6244.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-07-1536-ad7ddd0b01bc6244",
+    "sha256": "ad7ddd0b01bc6244f975e8630e2332705f2345237c04c8bc15a94247e79be569",
+    "bytes": 213880,
+    "width": 1536,
+    "height": 1024,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/hero/collection-07-768.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318388/award-arts/site-assets/images/hero/collection-07-768-9f51ab26099573cd.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-07-768-9f51ab26099573cd",
+    "sha256": "9f51ab26099573cdf5527ad6faebb4d67c503845323d1ff116ebff259faccfa4",
+    "bytes": 51844,
+    "width": 768,
+    "height": 512,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/hero/collection-07-mobile.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318391/award-arts/site-assets/images/hero/collection-07-mobile-e1dc1b33962f84a9.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-07-mobile-e1dc1b33962f84a9",
+    "sha256": "e1dc1b33962f84a99542845a9a50fa17bdee1da5d505a22dc47e46f9bace725e",
+    "bytes": 96616,
+    "width": 768,
+    "height": 745,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/hero/collection-08-1536.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318393/award-arts/site-assets/images/hero/collection-08-1536-04aec0edc16d2e52.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-08-1536-04aec0edc16d2e52",
+    "sha256": "04aec0edc16d2e52f57908e1e426dc85544560d0c49e9b9a769ece5b730a4628",
+    "bytes": 181298,
+    "width": 1536,
+    "height": 1024,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/hero/collection-08-768.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318393/award-arts/site-assets/images/hero/collection-08-768-02f0a0597b3d61c8.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-08-768-02f0a0597b3d61c8",
+    "sha256": "02f0a0597b3d61c88969535297114a05dbc9bd41892145021a02d677e3c06f82",
+    "bytes": 47302,
+    "width": 768,
+    "height": 512,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/hero/collection-08-mobile.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318393/award-arts/site-assets/images/hero/collection-08-mobile-358cffc0d33055d6.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-08-mobile-358cffc0d33055d6",
+    "sha256": "358cffc0d33055d6e3c864b5300f129a2be5a224bfadebcf66f69881cecc23d2",
+    "bytes": 87706,
+    "width": 768,
+    "height": 745,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/hero/collection-09-1536.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318398/award-arts/site-assets/images/hero/collection-09-1536-3e40693aa05b7354.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-09-1536-3e40693aa05b7354",
+    "sha256": "3e40693aa05b7354c3d680d1a45314689296944d3034f78c594ef4d2ac7084d5",
+    "bytes": 166596,
+    "width": 1536,
+    "height": 1024,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/hero/collection-09-768.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318395/award-arts/site-assets/images/hero/collection-09-768-73ddeb6594128dca.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-09-768-73ddeb6594128dca",
+    "sha256": "73ddeb6594128dcaeb42f330687aea803193109e56a8e4b9ffc5b4e4fba3d7d2",
+    "bytes": 46024,
+    "width": 768,
+    "height": 512,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/hero/collection-09-mobile.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318396/award-arts/site-assets/images/hero/collection-09-mobile-9aa6f9f362746747.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-09-mobile-9aa6f9f362746747",
+    "sha256": "9aa6f9f362746747b51504fab7ce24de2f04f99fe2f102d14638d94b8dda9e7e",
+    "bytes": 82840,
+    "width": 768,
+    "height": 745,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/hero/collection-10-1536.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318398/award-arts/site-assets/images/hero/collection-10-1536-08e7db94bf8b2230.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-10-1536-08e7db94bf8b2230",
+    "sha256": "08e7db94bf8b22300f3061dae1a3f9fa1fd9adffe55fcf88e507bacd0105c22a",
+    "bytes": 89096,
+    "width": 1536,
+    "height": 1024,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/hero/collection-10-768.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318397/award-arts/site-assets/images/hero/collection-10-768-e9ed511f142931f1.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-10-768-e9ed511f142931f1",
+    "sha256": "e9ed511f142931f1c339e47624fa329425f751d59e21e0df0c3521da6a01274b",
+    "bytes": 25354,
+    "width": 768,
+    "height": 512,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/hero/collection-10-mobile.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318400/award-arts/site-assets/images/hero/collection-10-mobile-107914f52faebdac.webp",
+    "publicId": "award-arts/site-assets/images/hero/collection-10-mobile-107914f52faebdac",
+    "sha256": "107914f52faebdacc580ffdbaf589e1717a36af093b64b23035dce9c8a9efc7f",
+    "bytes": 41456,
+    "width": 768,
+    "height": 745,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/icon-192.png": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318401/award-arts/site-assets/images/icon-192-0b2dfbacaa7ffadc.png",
+    "publicId": "award-arts/site-assets/images/icon-192-0b2dfbacaa7ffadc",
+    "sha256": "0b2dfbacaa7ffadcc84d54c9b1c63c28efc89ece4a250b34089648dafa16b7c8",
+    "bytes": 46724,
+    "width": 192,
+    "height": 192,
+    "format": "png",
+    "verified": true
+  },
+  "/images/icon-512.png": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318406/award-arts/site-assets/images/icon-512-e7f8797f32574a0c.png",
+    "publicId": "award-arts/site-assets/images/icon-512-e7f8797f32574a0c",
+    "sha256": "e7f8797f32574a0c77f9198274e5504d6d04fe71fe18115b1ed9e5ff319260d6",
+    "bytes": 298890,
+    "width": 512,
+    "height": 512,
+    "format": "png",
+    "verified": true
+  },
+  "/images/journal-crystal-1536.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318402/award-arts/site-assets/images/journal-crystal-1536-864759b54966c63b.webp",
+    "publicId": "award-arts/site-assets/images/journal-crystal-1536-864759b54966c63b",
+    "sha256": "864759b54966c63b0e80ecd43bd5647fe59b3e13512e1a3d3c62a79289814c1c",
+    "bytes": 83296,
+    "width": 1536,
+    "height": 1024,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/journal-crystal-800.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318402/award-arts/site-assets/images/journal-crystal-800-ff444617dd110546.webp",
+    "publicId": "award-arts/site-assets/images/journal-crystal-800-ff444617dd110546",
+    "sha256": "ff444617dd1105469c66bba2d43a356f38d222d47a77cb384a1a0446814cbed6",
+    "bytes": 30526,
+    "width": 800,
+    "height": 533,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/journal-marble-1536.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318405/award-arts/site-assets/images/journal-marble-1536-1c49a5f11a860acd.webp",
+    "publicId": "award-arts/site-assets/images/journal-marble-1536-1c49a5f11a860acd",
+    "sha256": "1c49a5f11a860acda0d82b7de72e2426ce34f03b413b80d47aa34cd5d22951d0",
+    "bytes": 153506,
+    "width": 1536,
+    "height": 1024,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/journal-marble-800.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318403/award-arts/site-assets/images/journal-marble-800-779e1c0b1fead521.webp",
+    "publicId": "award-arts/site-assets/images/journal-marble-800-779e1c0b1fead521",
+    "sha256": "779e1c0b1fead5217a957f37f9a9c230b5fce7a8ceed5d5f4b01c0a6fd130b71",
+    "bytes": 53882,
+    "width": 800,
+    "height": 533,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/journal-medal-1536.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318411/award-arts/site-assets/images/journal-medal-1536-1fe24fed3c818fac.webp",
+    "publicId": "award-arts/site-assets/images/journal-medal-1536-1fe24fed3c818fac",
+    "sha256": "1fe24fed3c818fac99f5038d4182ebacba03e7b463b5d1a7b65e445eb8aca142",
+    "bytes": 415820,
+    "width": 1536,
+    "height": 1024,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/journal-medal-800.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318407/award-arts/site-assets/images/journal-medal-800-4d935cfef2087e8a.webp",
+    "publicId": "award-arts/site-assets/images/journal-medal-800-4d935cfef2087e8a",
+    "sha256": "4d935cfef2087e8ac833106f94ca92fe1d9121cad32b396accca1be669fd2bc4",
+    "bytes": 117264,
+    "width": 800,
+    "height": 533,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/journal-packaging-1536.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318411/award-arts/site-assets/images/journal-packaging-1536-ffb2cc153ab3f683.webp",
+    "publicId": "award-arts/site-assets/images/journal-packaging-1536-ffb2cc153ab3f683",
+    "sha256": "ffb2cc153ab3f683189f66440ab35172f4d9fec7628a29eda8ed054c61351bcf",
+    "bytes": 229170,
+    "width": 1536,
+    "height": 1024,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/journal-packaging-800.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318409/award-arts/site-assets/images/journal-packaging-800-b1f237d82a941860.webp",
+    "publicId": "award-arts/site-assets/images/journal-packaging-800-b1f237d82a941860",
+    "sha256": "b1f237d82a9418609e368912c1940c1f1700e934c88800f050a9b60b1f5a6ba0",
+    "bytes": 73398,
+    "width": 800,
+    "height": 533,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/journal-school-1536.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318412/award-arts/site-assets/images/journal-school-1536-c116c9b822e09407.webp",
+    "publicId": "award-arts/site-assets/images/journal-school-1536-c116c9b822e09407",
+    "sha256": "c116c9b822e09407906957d41ef097170cf82e163ccc8f0caac5fde43c03ee98",
+    "bytes": 129940,
+    "width": 1536,
+    "height": 1024,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/journal-school-800.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318411/award-arts/site-assets/images/journal-school-800-6a5e7e34afac6ee4.webp",
+    "publicId": "award-arts/site-assets/images/journal-school-800-6a5e7e34afac6ee4",
+    "sha256": "6a5e7e34afac6ee42a5f76f2b2e78abb913f2404065eae321462d41cf4082fcd",
+    "bytes": 42378,
+    "width": 800,
+    "height": 533,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/journal-shield-1536.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318415/award-arts/site-assets/images/journal-shield-1536-0838d77126de9097.webp",
+    "publicId": "award-arts/site-assets/images/journal-shield-1536-0838d77126de9097",
+    "sha256": "0838d77126de90975e9cb4ee707139adfcdbfc45ea95fc459eafaebcdb319415",
+    "bytes": 156656,
+    "width": 1536,
+    "height": 1024,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/journal-shield-800.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318413/award-arts/site-assets/images/journal-shield-800-7097e86e4229e4c8.webp",
+    "publicId": "award-arts/site-assets/images/journal-shield-800-7097e86e4229e4c8",
+    "sha256": "7097e86e4229e4c8c0d497909b7debb9f0dd68ca36dd0995c0e5d8a4a22cb552",
+    "bytes": 54098,
+    "width": 800,
+    "height": 533,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/journal-shield-v2-1536.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318415/award-arts/site-assets/images/journal-shield-v2-1536-9f6393f42f3c2f83.webp",
+    "publicId": "award-arts/site-assets/images/journal-shield-v2-1536-9f6393f42f3c2f83",
+    "sha256": "9f6393f42f3c2f83b795d938f03120d3ba28336585d6e1aebae5eb78e876baa4",
+    "bytes": 124362,
+    "width": 1536,
+    "height": 1024,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/journal-shield-v2-800.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318414/award-arts/site-assets/images/journal-shield-v2-800-ea5e4ff53dbfd856.webp",
+    "publicId": "award-arts/site-assets/images/journal-shield-v2-800-ea5e4ff53dbfd856",
+    "sha256": "ea5e4ff53dbfd856116f857480eeee6fbe673494828300f1f663e091dddb3626",
+    "bytes": 45586,
+    "width": 800,
+    "height": 533,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/journal-wood-1536.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318418/award-arts/site-assets/images/journal-wood-1536-a6e8d2ee6604b167.webp",
+    "publicId": "award-arts/site-assets/images/journal-wood-1536-a6e8d2ee6604b167",
+    "sha256": "a6e8d2ee6604b16729b99dcf541a064bbdae6f5eb6108613c6a148c977cb83a9",
+    "bytes": 172678,
+    "width": 1536,
+    "height": 1024,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/journal-wood-800.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318416/award-arts/site-assets/images/journal-wood-800-637e06de4aa76a85.webp",
+    "publicId": "award-arts/site-assets/images/journal-wood-800-637e06de4aa76a85",
+    "sha256": "637e06de4aa76a852bc9adb637ba63173988860e9199c41ef21927457cc0bb4d",
+    "bytes": 52020,
+    "width": 800,
+    "height": 533,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/medals.jpg": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318416/award-arts/site-assets/images/medals-11ac55e6caa71ae7.jpg",
+    "publicId": "award-arts/site-assets/images/medals-11ac55e6caa71ae7",
+    "sha256": "11ac55e6caa71ae7676f2cae908bc76f0ee1941db8b871a38eb240117e81a66f",
+    "bytes": 8110,
+    "width": 294,
+    "height": 171,
+    "format": "jpg",
+    "verified": true
+  },
+  "/images/memento.jpg": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318418/award-arts/site-assets/images/memento-ffbb6fc207a0d8a0.jpg",
+    "publicId": "award-arts/site-assets/images/memento-ffbb6fc207a0d8a0",
+    "sha256": "ffbb6fc207a0d8a09c9a95e3bccbe412800297b79a7e0e19a3bd677c4980a837",
+    "bytes": 58073,
+    "width": 384,
+    "height": 500,
+    "format": "jpg",
+    "verified": true
+  },
+  "/images/Metal-Trophies-3.jpg": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318332/award-arts/site-assets/images/Metal-Trophies-3-7c95d38d4686c179.jpg",
+    "publicId": "award-arts/site-assets/images/Metal-Trophies-3-7c95d38d4686c179",
+    "sha256": "7c95d38d4686c1796350efde99bd199bc01c3593f223e58b1ee53af921e7d5a1",
+    "bytes": 53989,
+    "width": 1000,
+    "height": 1000,
+    "format": "jpg",
+    "verified": true
+  },
+  "/images/og-default.jpg": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318419/award-arts/site-assets/images/og-default-52bdf373ed762616.jpg",
+    "publicId": "award-arts/site-assets/images/og-default-52bdf373ed762616",
+    "sha256": "52bdf373ed7626163e9f10be1d2fe90ed431568bba5b066a741ba379405ed053",
+    "bytes": 126657,
+    "width": 1200,
+    "height": 630,
+    "format": "jpg",
+    "verified": true
+  },
+  "/images/our-craft-trophies.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318422/award-arts/site-assets/images/our-craft-trophies-f7cc60803d435cab.webp",
+    "publicId": "award-arts/site-assets/images/our-craft-trophies-f7cc60803d435cab",
+    "sha256": "f7cc60803d435cabba45bef793370578c1d20f0141de98d7c7d0393aea23a31a",
+    "bytes": 217844,
+    "width": 1375,
+    "height": 1144,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/plaques.jpg": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318420/award-arts/site-assets/images/plaques-0cf32c792e6e1f7f.jpg",
+    "publicId": "award-arts/site-assets/images/plaques-0cf32c792e6e1f7f",
+    "sha256": "0cf32c792e6e1f7fc71856457cc240fdd000ee1a628b4c72a4f5655fdc4bf4ee",
+    "bytes": 35763,
+    "width": 500,
+    "height": 501,
+    "format": "jpg",
+    "verified": true
+  },
+  "/images/recognition-studio-1536.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318422/award-arts/site-assets/images/recognition-studio-1536-870a99c3af43ce28.webp",
+    "publicId": "award-arts/site-assets/images/recognition-studio-1536-870a99c3af43ce28",
+    "sha256": "870a99c3af43ce28a356a805303090aedaadcdbec7d5421d04ee0e1e684b7997",
+    "bytes": 126604,
+    "width": 1536,
+    "height": 1024,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/recognition-studio-768.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318420/award-arts/site-assets/images/recognition-studio-768-f415d611f2f313af.webp",
+    "publicId": "award-arts/site-assets/images/recognition-studio-768-f415d611f2f313af",
+    "sha256": "f415d611f2f313af4e0f2bd5cad95945b820d959f4f62dc47cd29b778bd82861",
+    "bytes": 33650,
+    "width": 768,
+    "height": 512,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/shopping (1).jpg": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318424/award-arts/site-assets/images/shopping--1--9112888d25928954.jpg",
+    "publicId": "award-arts/site-assets/images/shopping--1--9112888d25928954",
+    "sha256": "9112888d25928954de0f9cc717b9faf6c1dc0d14460e040640740c686edd06e5",
+    "bytes": 158547,
+    "width": 900,
+    "height": 900,
+    "format": "jpg",
+    "verified": true
+  },
+  "/images/shopping.jpg": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318424/award-arts/site-assets/images/shopping-224aebe13bc55777.jpg",
+    "publicId": "award-arts/site-assets/images/shopping-224aebe13bc55777",
+    "sha256": "224aebe13bc55777e5e7e14f8b0a7096bd78d5d2ec8eb50bacec408a67c7dc57",
+    "bytes": 86639,
+    "width": 385,
+    "height": 773,
+    "format": "jpg",
+    "verified": true
+  },
+  "/images/story-design-studio.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318427/award-arts/site-assets/images/story-design-studio-fd7c48b40b380b5f.webp",
+    "publicId": "award-arts/site-assets/images/story-design-studio-fd7c48b40b380b5f",
+    "sha256": "fd7c48b40b380b5f62bd8bb090ca3702e3d116f9aca066491e03aaab5aee46ab",
+    "bytes": 166004,
+    "width": 1280,
+    "height": 720,
+    "format": "webp",
+    "verified": true
+  },
+  "/images/tip.jpg": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318424/award-arts/site-assets/images/tip-1646128707c2d2b4.jpg",
+    "publicId": "award-arts/site-assets/images/tip-1646128707c2d2b4",
+    "sha256": "1646128707c2d2b4e7c941450f49fdbe7f142a9e842f39a76e3c2c645427b7cf",
+    "bytes": 6137,
+    "width": 387,
+    "height": 131,
+    "format": "jpg",
+    "verified": true
+  },
+  "/images/tip2.png": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318425/award-arts/site-assets/images/tip2-b1d1ced2b689a028.png",
+    "publicId": "award-arts/site-assets/images/tip2-b1d1ced2b689a028",
+    "sha256": "b1d1ced2b689a028945e40dd13c8afdf0d690635e044f55355ee9bc977d6d33c",
+    "bytes": 27345,
+    "width": 500,
+    "height": 159,
+    "format": "png",
+    "verified": true
+  },
+  "/images/winged-star-campaign.webp": {
+    "url": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318428/award-arts/site-assets/images/winged-star-campaign-007ebc119028d227.webp",
+    "publicId": "award-arts/site-assets/images/winged-star-campaign-007ebc119028d227",
+    "sha256": "007ebc119028d2273fed21526267b05c8f232bc5b4f941ddee834b5e4b76bd22",
+    "bytes": 145212,
+    "width": 1860,
+    "height": 846,
+    "format": "webp",
+    "verified": true
+  }
+}

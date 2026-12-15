@@ -1,3 +1,4 @@
+import { cdnAsset } from "../../../shared/media/assets.js";
 import { useMemo, useState } from "react";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { Link } from "@/compat/navigation";
@@ -6,7 +7,7 @@ import { journalArticles, journalTopics, articlePath, readingTime } from "../dat
 import "../styles/pages/blogs.css";
 
 export function JournalImage({ article, eager = false, className = "" }) {
-  return <img className={className} src={article.image} srcSet={`${article.image.replace("-1536.webp", "-800.webp")} 800w, ${article.image} 1536w`} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 600px" width="1536" height="1024" alt={article.imageAlt} loading={eager ? "eager" : "lazy"} decoding="async" />;
+  return <img className={className} src={cdnAsset(article.image)} width="1536" height="1024" alt={article.imageAlt} loading={eager ? "eager" : "lazy"} decoding="async" />;
 }
 
 export function JournalCard({ article }) {

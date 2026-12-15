@@ -21,7 +21,7 @@ function formatCategory(value) {
 }
 
 function productImage(product) {
-  return product.images?.[0]?.url || product.image || "/images/shopping.jpg";
+  return product.images?.[0]?.url || product.image || "https://res.cloudinary.com/negr8ym5/image/upload/v1797318424/award-arts/site-assets/images/shopping-224aebe13bc55777.jpg";
 }
 
 export default function ComparePage() {

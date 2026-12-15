@@ -11,10 +11,10 @@ const occasions = [
 ];
 
 const gallery = [
-  ["Corporate gold trophies", "/images/shopping.jpg"],
-  ["Academic medals", "/images/medals.jpg"],
-  ["Crystal award set", "/images/crystal.jpg"],
-  ["Wooden plaques", "/images/plaques.jpg"],
+  ["Corporate gold trophies", "https://res.cloudinary.com/negr8ym5/image/upload/v1797318424/award-arts/site-assets/images/shopping-224aebe13bc55777.jpg"],
+  ["Academic medals", "https://res.cloudinary.com/negr8ym5/image/upload/v1797318416/award-arts/site-assets/images/medals-11ac55e6caa71ae7.jpg"],
+  ["Crystal award set", "https://res.cloudinary.com/negr8ym5/image/upload/v1797318362/award-arts/site-assets/images/crystal-c27bd910eedccdcd.jpg"],
+  ["Wooden plaques", "https://res.cloudinary.com/negr8ym5/image/upload/v1797318420/award-arts/site-assets/images/plaques-0cf32c792e6e1f7f.jpg"],
 ];
 
 function formatMoney(value) {

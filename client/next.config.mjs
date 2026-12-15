@@ -1,3 +1,5 @@
+import siteAssets from "../shared/media/cloudinaryAssets.json" with { type: "json" };
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   htmlLimitedBots: /.*/,
@@ -5,6 +7,7 @@ const nextConfig = {
   devIndicators: false,
   async redirects() {
     return [
+      ...Object.entries(siteAssets).map(([source, asset]) => ({ source: source.replace(/[()]/g, "\\$&"), destination: asset.url, permanent: false })),
       { source: "/:path*", has: [{ type: "host", value: "awardarts.in" }], destination: "https://www.awardarts.in/:path*", permanent: true },
       {
         source: "/:path*",
@@ -31,10 +34,10 @@ const nextConfig = {
   },
   async headers() {
     const privatePaths = ["/admin/:path*", "/sales/:path*", "/account/:path*", "/login", "/cart", "/compare", "/quote-success"];
-    return privatePaths.map((source) => ({
+    return [{ source: "/catalog/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=60, s-maxage=300, stale-while-revalidate=86400" }] }, ...privatePaths.map((source) => ({
       source,
       headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
-    }));
+    }))];
   },
   webpack(config) {
     config.module.rules.push({ resourceQuery: /raw/, type: "asset/source" });

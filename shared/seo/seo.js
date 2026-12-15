@@ -1,4 +1,5 @@
 import { BUSINESS_MAP_URL, BUSINESS_POSTAL_ADDRESS } from "../business/location.js";
+import { cdnAsset } from "../media/assets.js";
 
 export const SITE_URL = "https://www.awardarts.in";
 export const BRAND = "Award Arts";
@@ -6,7 +7,7 @@ export const DEFAULT_IMAGE = "/images/og-default.jpg";
 export const PAGE_SIZE = 24;
 export const INDEX_ROBOTS = "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1";
 export const PRIVATE_PREFIXES = ["/admin", "/sales", "/account", "/login", "/cart", "/compare", "/quote-success"];
-export const absoluteUrl = path => new URL(path || "/", SITE_URL).href;
+export const absoluteUrl = path => new URL(cdnAsset(path || "/"), SITE_URL).href;
 export const isPrivatePath = path => PRIVATE_PREFIXES.some(prefix => path === prefix || path.startsWith(`${prefix}/`));
 
 export const categorySeo = {

@@ -1,0 +1,49 @@
+{
+  "backendRequests": 0,
+  "browserApiBlocked": true,
+  "productCount": 625,
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "image": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318422/award-arts/site-assets/images/recognition-studio-1536-870a99c3af43ce28.webp",
+      "naturalWidth": 1536
+    },
+    {
+      "path": "/products",
+      "status": 200,
+      "image": "https://res.cloudinary.com/negr8ym5/image/upload/v1789807348/legacy-trophies/catalog-2026/1.%20PLASTIC%20CUPS%20%28%20PC%20%29/pc-309.jpg",
+      "naturalWidth": 409
+    },
+    {
+      "path": "/products/category/pc-models",
+      "status": 200,
+      "image": "https://res.cloudinary.com/negr8ym5/image/upload/v1789807348/legacy-trophies/catalog-2026/1.%20PLASTIC%20CUPS%20%28%20PC%20%29/pc-309.jpg",
+      "naturalWidth": 409
+    },
+    {
+      "path": "/products/acrylic-awards-ap-9502",
+      "status": 200,
+      "image": "https://res.cloudinary.com/negr8ym5/image/upload/v1789807846/legacy-trophies/catalog-2026/6.%20ACRYLIC%20MODEL/ap-9502.jpg",
+      "naturalWidth": 445
+    },
+    {
+      "path": "/blogs",
+      "status": 200,
+      "image": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318333/award-arts/site-assets/brand/award-arts-navbar-7e9ae51dbe8cb8b0.png",
+      "naturalWidth": 2699
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "image": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318333/award-arts/site-assets/brand/award-arts-navbar-7e9ae51dbe8cb8b0.png",
+      "naturalWidth": 2699
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "image": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318333/award-arts/site-assets/brand/award-arts-navbar-7e9ae51dbe8cb8b0.png",
+      "naturalWidth": 2699
+    }
+  ]
+}

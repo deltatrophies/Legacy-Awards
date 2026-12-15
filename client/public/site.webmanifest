@@ -8,12 +8,12 @@
   "theme_color": "#641f32",
   "icons": [
     {
-      "src": "/brand/award-arts-icon-192.png",
+      "src": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318317/award-arts/site-assets/brand/award-arts-icon-192-aa37066047910bc4.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/brand/award-arts-icon-512.png",
+      "src": "https://res.cloudinary.com/negr8ym5/image/upload/v1797318318/award-arts/site-assets/brand/award-arts-icon-512-19aab601012e979b.png",
       "sizes": "512x512",
       "type": "image/png"
     }

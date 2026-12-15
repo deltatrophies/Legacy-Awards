@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../fixtures/test.js";
 
 const productRoute = /\/api\/v1\/products\?limit=1000$/;
 const product = {

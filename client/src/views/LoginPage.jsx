@@ -66,7 +66,7 @@ export default function LoginPage() {
       <div className="backdrop-blur-overlay" />
       <div className="card">
         <div className="left-panel">
-          <div className="award-photo"><img src="/images/auth-awards-studio.webp" alt="Our gold lion and star awards with a white and gold plaque, arranged on ivory plinths against a burgundy backdrop" width="1086" height="1448" fetchPriority="high" decoding="async" /></div>
+          <div className="award-photo"><img src="https://res.cloudinary.com/negr8ym5/image/upload/v1797318339/award-arts/site-assets/images/auth-awards-studio-f2cabd1cba5dd042.webp" alt="Our gold lion and star awards with a white and gold plaque, arranged on ivory plinths against a burgundy backdrop" width="1086" height="1448" fetchPriority="high" decoding="async" /></div>
           <div className="auth-proof"><span>Premium awards</span><strong>Since 2001</strong></div>
         </div>
         <div className="right-panel">

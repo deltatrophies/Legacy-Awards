@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../fixtures/test.js";
 import { resolve } from "node:path";
 
 const product = { id: "acrylic-awards-ap-9502", name: "AP-9502", sku: "LA-PRIVATE-SKU", category: "acrylic-awards", image: "/images/AP-9502.jpg", images: [{ url: "/images/AP-9502.jpg" }], minOrder: 1, price: 0, description: "AP-9502 is available for customized awards and recognition requirements. Contact Award Arts for details." };

@@ -42,7 +42,7 @@ export default function SalesLoginPage() {
       <section className="admin-login-panel" aria-labelledby="sales-login-title">
         <div className="admin-login-media">
           <Link to="/" className="admin-login-brand">Award Arts</Link>
-          <img src="/images/hero.png" alt="Premium award display" />
+          <img src="https://res.cloudinary.com/negr8ym5/image/upload/v1797318397/award-arts/site-assets/images/hero-dfd29195ea59adf6.png" alt="Premium award display" />
         </div>
         <div className="admin-login-form-wrap">
           <p className="admin-eyebrow">Private sales workspace</p>

@@ -2,7 +2,7 @@ import { cache } from "react";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getJournalArticle } from "@/data/journal";
 import ClientApplication from "@/app/ClientApplication";
-import { getCatalog, findProduct } from "@/lib/server/catalog";
+import { getCatalog, getLiveCatalog, findProduct } from "@/lib/server/catalog";
 import { orderFeaturedProducts } from "@/utils/featuredCatalog";
 import { absoluteUrl, articleSeo, collectionSeo, isPrivatePath, productSeo, staticPageSeo, PAGE_SIZE } from "../../../../shared/seo/seo.js";
 
@@ -10,12 +10,13 @@ const resolve = cache(async (pathname, pageValue, legacyCategory) => {
   if (isPrivatePath(pathname)) return { private: true };
   if (pathname === "/products" && legacyCategory && legacyCategory !== "all") permanentRedirect('/products/category/' + encodeURIComponent(legacyCategory) + (pageValue ? '?page=' + encodeURIComponent(pageValue) : ''));
   if (pathname === "/products" || /^\/products\/category\/[^/]+$/.test(pathname)) {
-    const catalog = await getCatalog();
+    let catalog = await getCatalog();
     const category = pathname.split("/")[3] || "all";
-    const group = catalog?.categories.find(item => (item.slug || item.id) === category);
-    if (catalog && category !== "all" && !group) notFound();
     const page = pageValue ? Number(pageValue) : 1;
     if (!Number.isSafeInteger(page) || page < 1) notFound();
+    if (catalog && ((category !== "all" && !catalog.categories.some(item => (item.slug || item.id) === category)) || page > Math.max(1, Math.ceil(catalog.products.filter(item => category === "all" || item.category === category).length / PAGE_SIZE)))) catalog = await getLiveCatalog();
+    const group = catalog?.categories.find(item => (item.slug || item.id) === category);
+    if (catalog && category !== "all" && !group) notFound();
     const products = orderFeaturedProducts((catalog?.products || []).filter(item => category === "all" || item.category === category));
     if (catalog && page > Math.max(1, Math.ceil(products.length / PAGE_SIZE))) notFound();
     return { seo: collectionSeo({ category, categoryName: group?.name, page, products: products.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE) }), initialData: catalog };

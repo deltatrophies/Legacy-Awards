@@ -14,4 +14,4 @@ const products = items.filter(item => item.isActive !== false).map(item => Objec
 if (!products.every(item => item.id && item.name && item.image && item.category) || new Set(products.map(item => item.id)).size !== products.length) throw new Error("Incomplete or duplicate products: snapshot was not changed");
 const categories = groups.filter(item => item.isActive !== false).map(item => ({ slug: item.slug || item.id, name: item.name, ...(item.description ? { description: item.description } : {}) }));
 await fs.writeFile(new URL("../src/data/catalogSnapshot.json", import.meta.url), JSON.stringify({ products, categories }));
-console.log(`Refreshed public SEO fallback: ${products.length} products, ${categories.length} categories.`);
+console.log(`Refreshed published public catalogue: ${products.length} products, ${categories.length} categories.`);

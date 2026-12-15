@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../fixtures/test.js";
 
 const award = { id: "scroll-test-award", name: "Scroll test award", category: "pc-models", image: "/images/craft-ap-9502.webp", price: 0, description: "An award", tag: "Awards", useCase: "Recognition", minOrder: 1 };
 test.beforeEach(async ({ page }) => {
@@ -10,6 +10,7 @@ test.beforeEach(async ({ page }) => {
 test("switching category and returning to All Products preserves the viewport", async ({ page }) => {
   await page.goto("/products");
   await expect(page.locator(".product-tile").first()).toBeVisible();
+  await expect(page.getByRole("status", { name: "Loading Award Arts" })).toHaveCount(0);
   await page.evaluate(() => window.scrollTo({ top: 350, behavior: "instant" }));
   const before = await page.evaluate(() => window.scrollY);
   expect(before).toBeGreaterThan(200);

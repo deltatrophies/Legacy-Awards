@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../fixtures/test.js";
 
 const categories = Array.from({ length: 13 }, (_, i) => ({ slug: `collection-${i}`, name: `Award Collection ${i + 1}` }));
 test.beforeEach(async ({ page }) => {

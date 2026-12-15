@@ -1,6 +1,8 @@
 import { withProductSearchTerms } from "../../../shared/seo/seo.js";
 import { withProductName } from "../utils/productNames.js";
 import { writeStorage } from "../utils/storage.js";
+import { withCdnImages } from "../../../shared/media/assets.js";
+import { apiCatalogMode, readPublicCatalog, refreshPublicCatalog, onPublicCatalogChanged } from "./publicCatalog.js";
 
 const API_BASE = `${process.env.NEXT_PUBLIC_API_URL || ""}/api/v1`;
 const AUTH_SESSION_KEY = "legacyHasAuthSession";
@@ -13,6 +15,19 @@ if (typeof window !== "undefined") {
   try { accessToken = sessionStorage.getItem("legacyAccessToken") || ""; } catch { /* Browser storage may be disabled. */ }
 }
 let refreshPromise;
+const namedProduct = item => withCdnImages(withProductSearchTerms(withProductName(item)));
+const loadLiveCatalog = async () => {
+  const [products, categories] = await Promise.all([apiRequest("/products?limit=1000"), apiRequest("/categories")]);
+  return { products, categories };
+};
+onPublicCatalogChanged(() => {
+  if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent(CATALOG_CHANGED_EVENT));
+});
+async function publicCatalog() {
+  const value = await readPublicCatalog();
+  refreshPublicCatalog(loadLiveCatalog);
+  return value;
+}
 const authRoutesWithoutRefresh = new Set(["/auth/register", "/auth/login", "/auth/refresh", "/auth/logout"]);
 
 export class ApiError extends Error {
@@ -91,6 +106,7 @@ export async function apiRequest(path, options = {}, allowRefresh = true, includ
 }
 
 function notifyCatalogChanged() {
+  if (!apiCatalogMode) refreshPublicCatalog(loadLiveCatalog, { force: true });
   const changedAt = String(Date.now());
   writeStorage(CATALOG_CHANGED_STORAGE_KEY, changedAt);
   window.dispatchEvent(new CustomEvent(CATALOG_CHANGED_EVENT, { detail: { changedAt } }));
@@ -130,8 +146,15 @@ export const authApi = {
 };
 
 export const catalogApi = {
-  list: async () => (await apiRequest("/products?limit=1000")).map(item => withProductSearchTerms(withProductName(item))),
-  get: async (slug) => withProductSearchTerms(withProductName(await apiRequest(`/products/${encodeURIComponent(slug)}`))),
+  list: async () => (apiCatalogMode ? await apiRequest("/products?limit=1000") : (await publicCatalog()).products).map(namedProduct),
+  get: async (slug) => {
+    if (!apiCatalogMode) {
+      const item = (await publicCatalog()).products.find(product => product.id === slug);
+      if (item) return namedProduct(item);
+    }
+    return namedProduct(await apiRequest(`/products/${encodeURIComponent(slug)}`));
+  },
+  refreshPublic: () => apiCatalogMode ? Promise.resolve() : refreshPublicCatalog(loadLiveCatalog, { force: true }),
   adminList: ({ page = 1, limit = 50, category = "all", search = "" } = {}) => {
     const params = new URLSearchParams({
       page: String(page),
@@ -166,7 +189,7 @@ export const catalogApi = {
 };
 
 export const categoryApi = {
-  list: () => apiRequest("/categories"),
+  list: async () => apiCatalogMode ? apiRequest("/categories") : (await publicCatalog()).categories,
   adminList: () => apiRequest("/categories?includeInactive=true"),
   async create(input) {
     const category = await apiRequest("/categories", { method: "POST", body: JSON.stringify(input) });

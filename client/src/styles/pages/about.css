@@ -70,7 +70,7 @@
 .legacy-page-about .story-copy-card .section-title { margin-bottom: 25px; }
 .legacy-page-about .story-body + .story-body { margin-top: 18px; }
 .legacy-page-about .story-side-card { padding: 16px; border: 1px solid var(--line); border-radius: 20px; background: var(--ivory); }
-.legacy-page-about .story-image { min-height: 270px; border-radius: 12px; background: #e9ddcf url("/images/story-design-studio.webp") center / cover no-repeat; }
+.legacy-page-about .story-image { min-height: 270px; border-radius: 12px; background: #e9ddcf url("https://res.cloudinary.com/negr8ym5/image/upload/v1797318427/award-arts/site-assets/images/story-design-studio-fd7c48b40b380b5f.webp") center / cover no-repeat; }
 .legacy-page-about .story-side-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: 16px; background: var(--line); }
 .legacy-page-about .mini-stat { padding: 20px 16px; background: var(--ivory); }
 .legacy-page-about .mini-stat-num { color: var(--wine); font-size: 32px; line-height: 1; }

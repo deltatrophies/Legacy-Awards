@@ -49,7 +49,7 @@ export default function AdminLoginPage() {
     <main className="admin-login-page">
       <section className="admin-login-panel" aria-labelledby="admin-login-title">
         <div className="admin-login-media">
-          <img src="/images/hero.png" alt="Premium award display" />
+          <img src="https://res.cloudinary.com/negr8ym5/image/upload/v1797318397/award-arts/site-assets/images/hero-dfd29195ea59adf6.png" alt="Premium award display" />
         </div>
         <div className="admin-login-form-wrap">
           <Link to="/" className="admin-login-brand" aria-label="Award Arts home"><BrandLockup /></Link>

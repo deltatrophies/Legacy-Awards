@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import { HERO_INTERVAL, heroSlides } from "../../data/heroSlides.js";
+import { cdnAsset } from "../../../../shared/media/assets.js";
 
 export default function CampaignHero() {
   const [active, setActive] = useState(0);
@@ -27,7 +28,7 @@ export default function CampaignHero() {
     const promise = new Promise((resolve) => {
       image.onload = () => { image.decode().catch(() => {}).then(() => resolve(true)); };
       image.onerror = () => { cache.current.delete(index); resolve(false); };
-      image.src = window.matchMedia("(max-width: 640px)").matches ? item.mobile : `${item.image}-1536.webp`;
+      image.src = cdnAsset(window.matchMedia("(max-width: 640px)").matches ? item.mobile : `${item.image}-1536.webp`);
     });
     cache.current.set(index, promise);
     return promise;
@@ -74,7 +75,7 @@ export default function CampaignHero() {
   return <section ref={hero} className="aa-campaign aa-campaign-carousel" data-theme={slide.theme} data-slide={active + 1} data-transitioned={previous !== null} data-playing={playing} aria-roledescription="carousel" aria-label="Award Arts signature collections" style={{ "--campaign-bg": slide.background }} onFocusCapture={() => setFocused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>
     <div className="campaign-scenes" aria-hidden="true">
       {heroSlides.map((item, index) => <div key={item.id} className={`campaign-scene${active === index ? " is-active" : previous === index ? " is-previous" : ""}`} style={{ "--scene-bg": item.background }}>
-        {mountedImages.has(index) && <div className={`aa-campaign-art${index === 0 ? " campaign-original-art" : ""}`}><picture><source media="(max-width: 640px)" srcSet={item.mobile} /><img src={`${item.image}-1536.webp`} srcSet={`${item.image}-768.webp 768w, ${item.image}-1536.webp 1536w`} sizes="(max-width: 640px) 100vw, 78vw" width="1536" height="1024" fetchPriority={index === 0 ? "high" : "auto"} loading="eager" decoding="async" alt="" /></picture></div>}
+        {mountedImages.has(index) && <div className={`aa-campaign-art${index === 0 ? " campaign-original-art" : ""}`}><picture><source media="(max-width: 640px)" srcSet={cdnAsset(item.mobile)} /><img src={cdnAsset(`${item.image}-1536.webp`)} width="1536" height="1024" fetchPriority={index === 0 ? "high" : "auto"} loading="eager" decoding="async" alt="" /></picture></div>}
       </div>)}
     </div>
     <div className="container-aa aa-campaign-inner">

@@ -1,8 +1,9 @@
+import { cdnAsset } from "../../../../shared/media/assets.js";
 import { staticPageSeo } from "../../../../shared/seo/seo.js";
 import { useEffect } from "react";
 
 export const SITE_URL = "https://www.awardarts.in";
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og-default.jpg`;
+export const DEFAULT_OG_IMAGE = cdnAsset("/images/og-default.jpg");
 const EMPTY_SCHEMAS = [];
 
 function upsertMeta(selector, attributes) {
@@ -27,6 +28,7 @@ function upsertLink(rel, href) {
 }
 
 export function absoluteUrl(path = "/") {
+  path = cdnAsset(path);
   if (/^https?:\/\//i.test(path)) return path;
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }

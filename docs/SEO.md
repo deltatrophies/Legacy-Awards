@@ -18,15 +18,16 @@ Implemented for the canonical website **https://www.awardarts.in**. Deploy both 
 
 ## Catalogue freshness
 
-Server rendering reads the public API, cached for five minutes. An actual successful empty response stays empty. A checked-in, sanitised public catalogue snapshot is used only when the API cannot be reached, to avoid blank product pages during a Render cold start. Snapshot content can be older during an outage; the live API takes precedence when available. No admin/authentication data is stored in this snapshot.
+Server rendering uses the checked-in public catalogue snapshot so existing pages and image URLs never wait for Render. Browser catalogue loading starts from the frontend-hosted public JSON, then optionally refreshes from the live API without blocking photographs. A successful empty live response stays empty in the browser. Unpublished product/category/page misses can consult the API before returning 404. The initial HTML and sitemap reflect the published snapshot until its next deployment. No admin/authentication data is stored in this snapshot. See `docs/IMAGES.md` for the media delivery architecture.
 
-After major catalogue updates, refresh the fallback before the next deployment:
+After catalogue updates, refresh the published snapshot before the next deployment:
 
 ```powershell
 node client/scripts/refresh-seo-catalog.mjs
+npm run catalog:publish
 ```
 
-The optional `AWARD_ARTS_API_ORIGIN` selects a different public API origin. Do not set `AWARD_ARTS_SSR_DATA_MODE=client` in production: that mode exists only for Playwright tests that mock browser API requests.
+The optional `AWARD_ARTS_API_ORIGIN` selects a different public API origin. Leave `AWARD_ARTS_SSR_DATA_MODE` and `NEXT_PUBLIC_CATALOG_MODE` unset in production: their client/api overrides exist only for Playwright tests that mock browser API requests.
 
 ## Google Search Console — use the existing Delta Trophies account
 
