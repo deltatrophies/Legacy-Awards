@@ -1,4 +1,5 @@
 import { publicAnswer } from "./guide.js";
+import { buildCollections, conversationalText, wantsCollections } from "./collections.js";
 import { trainRecommendations } from "./recommend.js";
 
 function languageFor(text, previous) {
@@ -21,7 +22,7 @@ function readCount(text) {
 
 const choices = [/\b(first|1st|pehl[aei])\b|पहल[ाीे]/, /\b(second|2nd|(?:dus|doos)r[aei])\b|दूसर[ाीे]/, /\b(third|3rd|teesr[aei])\b|तीसर[ाीे]/];
 const showMore = /^(?:show (?:me )?more(?: options)?|more(?: options)?|others|aur(?: bhi)?(?: dikhao| batao| options)?|और(?: दिखाओ)?)[.?! ]*$/;
-const greeting = /^(?:hi|hey|hello|hello ji|hey there|namaste|namaskar|hi bhai|नमस्ते|help|can you help me|i need (?:some )?help|who are you|what are you|what can you do|what is your name|tum kaun ho|कैसे हो)[!?. ]*$/;
+const greeting = /^(?:help|can you help me|i need (?:some )?help|who are you|what are you|what can you do|what is your name|how are you|how r u|tum kaun ho|kaise ho|कैसे हो)$/;
 const refinement = /^(gold(?:en)?|silver|bronze|red|blue|black|white|wooden|metal|acrylic|plastic|गोल्ड|सिल्वर|लकड़ी)(?: wale| wala| only| mein| ones| वाले)?[.?! ]*$/;
 const finish = /\b(?:gold(?:en)?|silver|bronze|red|blue|black|white)\b|गोल्ड|सिल्वर/g;
 const material = /\b(?:wooden|wood|metal|acrylic|plastic)\b|लकड़ी/g;
@@ -35,6 +36,7 @@ export function createGuide(products = [], categories = []) {
   const recommend = trainRecommendations(products, categories);
   const inactive = new Set(categories.filter(c => c.isActive === false).map(c => c.slug || c.id));
   const byId = new Map(products.filter(p => p.isActive !== false && !inactive.has(p.category)).map(p => [p.id, p]));
+  const collections = buildCollections(categories, byId);
 
   function reply(input, previous = {}, { settings, currentId } = {}) {
     const raw = input.trim().toLowerCase();
@@ -42,25 +44,38 @@ export function createGuide(products = [], categories = []) {
     const text = raw.replace(/[०-९]/g, digit => String(digit.charCodeAt(0) - 0x0966));
     const context = { ...previous, lang };
     const answer = (message, link) => ({ message, link, context, ids: [] });
-    if (greeting.test(text)) return answer([
+    const words = conversationalText(text);
+    if ((!words && /\p{L}/u.test(text)) || greeting.test(words)) return { ...answer([
       "Hi, I’m the Award Arts guide. I can find awards and help with engraving, delivery and enquiries. What’s the occasion?",
       "Namaste! Kis occasion ke liye award chahiye? Jaise school ke liye medals ya office ke liye trophies.",
       "नमस्ते! किस अवसर के लिए अवॉर्ड चाहिए? जैसे स्कूल के लिए मेडल या ऑफिस के लिए ट्रॉफी।",
-    ][lang]);
+    ][lang]), browse: ["Show categories", "Categories dikhao", "कैटेगरी दिखाओ"][lang] };
     if (/^(?:thanks?|thank you|shukriya|धन्यवाद)[!?. ]*$/.test(text)) return answer([
       "You’re welcome! I’m here if you’d like to explore more designs.",
       "Khushi hui! Aur designs dekhne ho toh batao.",
       "खुशी हुई! और डिज़ाइन देखने हों तो बताइए।",
     ][lang]);
 
-    const info = publicAnswer(text, lang, settings);
     const more = showMore.test(text);
-    const count = readCount(text);
     const index = choices.findIndex(pattern => pattern.test(text));
+    const category = more ? previous.category : collections.select(words, previous, index);
+    if (!category && !more && wantsCollections(words)) {
+      const items = collections.items;
+      if (!items.length) return answer(["The catalogue is unavailable right now.", "Abhi catalogue available nahi hai.", "अभी कैटलॉग उपलब्ध नहीं है।"][lang], ["/products", "Browse awards"]);
+      const total = items.reduce((sum, item) => sum + item.count, 0);
+      const message = [
+        "We have " + total + " designs across " + items.length + " categories. Pick a category to see its designs.",
+        "Hamare paas " + items.length + " categories mein " + total + " designs hain. Designs dekhne ke liye category chuno.",
+        "हमारे पास " + items.length + " श्रेणियों में " + total + " डिज़ाइन हैं। डिज़ाइन देखने के लिए कोई श्रेणी चुनें।",
+      ][lang];
+      return { message, categories: items, ids: [], context: { lang, ids: [], categoryChoices: items.map(item => item.slug) } };
+    }
+    const info = category ? null : publicAnswer(text, lang, settings);
+    const count = category ? undefined : readCount(text);
     const shown = previous.ids || (currentId ? [currentId] : []);
     if (index !== -1 && shown.length && !shown[index]) return answer(noMatch[lang], ["/products", "Browse awards"]);
     const thisOne = /\b(this one|this award|this trophy|this product|iska|iski|iske|ye wala)\b|इसका/.test(text);
-    const models = recommend(text, { modelsOnly: true, limit: 4 });
+    const models = category ? null : recommend(text, { modelsOnly: true, limit: 4 });
     if (info && !["price", "custom", "details", "delivery"].includes(info.topic)) return answer(info.message, info.link);
 
     const filter = previous.query && refinement.exec(text)?.[1];
@@ -71,8 +86,10 @@ export function createGuide(products = [], categories = []) {
     }
     const excluded = more ? previous.seen : [];
     const named = /\b(troph\w+|awards?|medals?|cups?|plaques?|mementos?|cricket|sports?|corporate|acrylic|employee|wooden|school)\b|ट्रॉफी|मेडल|कप|अवॉर्ड/.test(text);
-    const results = models ?? (query && (more || !info || named) ? recommend(query, { excludeIds: excluded, limit: 4 }) : []);
-    const useContext = !more && models === null && shown.length && (
+    const results = category
+      ? (collections.groups.get(category) || []).filter(product => !excluded?.includes(product.id)).slice(0, 4)
+      : models ?? (query && (more || !info || named) ? recommend(query, { excludeIds: excluded, limit: 4 }) : []);
+    const useContext = !category && !more && models === null && shown.length && (
       thisOne || index !== -1 || (!results.length && !named && (count || info))
     );
     const ids = useContext
@@ -101,6 +118,7 @@ export function createGuide(products = [], categories = []) {
       hasMore,
       context: {
         lang, ids, quantity, query: useContext ? previous.query : query,
+        category: useContext ? previous.category : category,
         seen: useContext ? previous.seen : [...(excluded || []), ...ids],
         hasMore,
       },

@@ -3,8 +3,8 @@
   right: 14px;
   bottom: 0;
   z-index: 180;
-  width: 108px;
-  height: 108px;
+  width: 120px;
+  height: 120px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -14,8 +14,8 @@
   display: block;
   width: 100%;
   height: 100%;
-  /* The strip holds 21 independently rendered poses. Only show complete frames. */
-  background: url("/images/award-guide-wave.webp") no-repeat 0 0 / 2100% 100%;
+  /* 25 rendered poses, with both ends included in each half-wave. */
+  background: url("/images/award-guide-wave.webp") no-repeat 0 0 / 2500% 100%;
   filter: drop-shadow(0 2px 5px #29152538);
 }
 .aa-hello {
@@ -38,17 +38,11 @@
   6%, 92% { opacity: 1; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .aa-mascot { animation: aa-wave .84s steps(20, end) .9s 4; }
+  .aa-mascot[data-wave="welcome"] { animation: aa-wave .96s steps(24, end) .9s 4; }
+  .aa-mascot[data-wave="hello"] { animation: aa-wave .96s steps(24, end) 2; }
   @keyframes aa-wave {
     0%, 100% { background-position-x: 0%; }
     50% { background-position-x: 100%; }
-  }
-  @media (hover: hover) {
-    .aa-ask:hover .aa-mascot { animation: aa-wave-hover .84s steps(20, end) 2; }
-    @keyframes aa-wave-hover {
-      0%, 100% { background-position-x: 0%; }
-      50% { background-position-x: 100%; }
-    }
   }
 }
 @media (hover: hover) {
@@ -59,7 +53,8 @@
 
 dialog.aa-chat {
   position: fixed;
-  inset: auto 22px 22px auto;
+  /* Leave the fixed character visible beside the conversation. */
+  inset: auto 142px 22px auto;
   width: min(404px, calc(100vw - 32px));
   height: min(664px, calc(100dvh - 44px));
   max-width: none;
@@ -130,6 +125,14 @@ body:has(.aa-chat[open]) { overflow: hidden; }
 .aa-chat-starters svg:last-child { margin-left: auto; color: #917d83; }
 .aa-chat-starters button:enabled:hover, .aa-chat .aa-chat-more:hover { border-color: #d4a2b0; background: #fbf6f7; }
 .aa-chat-turn { padding-top: 16px; overflow-wrap: anywhere; }
+.aa-chat-categories { margin-top: 12px; border: 1px solid #eee1e4; border-radius: 14px; overflow: hidden; }
+.aa-chat-categories button {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 12px;
+  min-height: 42px; color: #522035; background: white; text-align: left; font-size: 13px; font-weight: 600;
+}
+.aa-chat-categories button + button { border-top: 1px solid #f2e9eb; }
+.aa-chat-categories button:is(:hover, :focus-visible) { background: #fbf4f6; outline-offset: -3px; }
+.aa-chat-categories small { margin-left: auto; font-variant-numeric: tabular-nums; color: #765d66; }
 .aa-chat-question { margin: 0 0 15px auto; width: fit-content; max-width: 88%; border-radius: 16px 16px 4px 16px; color: white; background: #641f32; padding: 9px 14px; }
 .aa-chat .aa-chat-qty { display: block; font-size: 12px; margin-top: 10px; color: #672439; font-weight: 700; }
 .aa-chat-list, .aa-chat-welcome > .aa-chat-result { margin-top: 12px; border: 1px solid #ece4e6; border-radius: 14px; }
@@ -161,10 +164,19 @@ body:has(.aa-chat[open]) { overflow: hidden; }
   .aa-ask { right: 0; bottom: 0; width: 76px; height: 76px; }
   .aa-hello { bottom: 100%; right: 12px; font-size: 12px; padding: 9px 13px; }
   body:has(.aa-campaign-carousel) .aa-hello { bottom: 121px; right: 13px; padding: 6px 12px; }
-  dialog.aa-chat { right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); width: min(404px, calc(100vw - 20px)); height: min(628px, calc(100dvh - 20px - env(safe-area-inset-bottom))); }
+  dialog.aa-chat {
+    --guide-clearance: max(84px, env(safe-area-inset-bottom));
+    right: 10px;
+    bottom: var(--guide-clearance);
+    width: min(404px, calc(100vw - 20px));
+    height: min(628px, calc(100dvh - var(--guide-clearance) - 10px));
+  }
   .aa-chat form input { font-size: 16px; }
   .aa-chat-log { padding-inline: 15px; }
   .aa-chat-bottom { padding-inline: 13px; }
+}
+@media (min-width: 500px) and (max-width: 640px) and (max-height: 520px) {
+  dialog.aa-chat { right: 84px; --guide-clearance: 10px; }
 }
 @media (max-height: 520px) {
   .aa-chat-head { padding-block: 6px; }

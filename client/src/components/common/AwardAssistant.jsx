@@ -13,6 +13,7 @@ function AssistantLauncher({ settings, pathname }) {
   const [opened, setOpened] = useState(false);
   const [active, setActive] = useState(false);
   const [greeting, setGreeting] = useState(false);
+  const [wave, setWave] = useState("welcome");
   useEffect(() => {
     if (greeted) return;
     const timer = window.setTimeout(() => {
@@ -30,7 +31,11 @@ function AssistantLauncher({ settings, pathname }) {
 
   return <>
     <button type="button" className="aa-ask" onClick={open} aria-label="Ask Award Arts AI" aria-haspopup="dialog" aria-expanded={active}>
-      <span className="aa-mascot" aria-hidden="true" />
+      <span className="aa-mascot" aria-hidden="true" data-wave={wave}
+        onPointerEnter={event => {
+          if (event.pointerType === "mouse" && !wave) setWave("hello");
+        }}
+        onAnimationEnd={() => setWave("")} />
       <span aria-hidden="true" className={greeting && !opened ? "aa-hello is-greeting" : "aa-hello"}>Hi! How can I help you?</span>
     </button>
     <dialog ref={dialog} className="aa-chat" aria-labelledby="aa-chat-title" data-lenis-prevent=""

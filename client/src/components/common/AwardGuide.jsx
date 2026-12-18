@@ -118,6 +118,12 @@ export default function AwardGuide({ settings, pathname, active, onNavigate }) {
           <div className="aa-chat-question" dir="auto">{turn.question}</div>
           <p lang={turn.context.lang === 2 ? "hi" : turn.context.lang === 1 ? "hi-Latn" : "en"}>{turn.message}</p>
           {turn.link && <ReplyLink link={turn.link} onNavigate={onNavigate} />}
+          {turn.browse && <button type="button" className="aa-chat-more" onClick={() => ask(turn.browse)}>{turn.browse}</button>}
+          {turn.categories && <div className="aa-chat-categories">
+            {turn.categories.map(item => <button type="button" key={item.slug} onClick={() => ask(item.name)}>
+              <span>{item.name}</span><small>{item.count}</small><ChevronRight size={14} aria-hidden="true" />
+            </button>)}
+          </div>}
           {turn.quantity && products.length > 0 && <small className="aa-chat-qty">Enquiry quantity · {turn.quantity}</small>}
           {products.length > 0 && <div className="aa-chat-list">
             {products.map(product => <Result key={product.id} product={product} quantity={turn.quantity} onNavigate={onNavigate} />)}

@@ -10,6 +10,37 @@ import { productEnquiryHref } from "../../src/utils/productEnquiry.js";
 const guide = createGuide(snapshot.products.map(p => withProductSearchTerms(withProductName(p))), snapshot.categories);
 const currentId = "acrylic-awards-ap-9502";
 
+test("casual greetings lead to the catalogue without swallowing specific requests", () => {
+  for (const input of ["hie", "Hiii 👋", "hey there!", "hlo bhai", "नमस्ते", "how are you?"]) {
+    const response = guide.reply(input);
+    assert.ok(response.browse, input);
+    assert.ok(guide.reply(response.browse, response.context).categories.length);
+  }
+  assert.deepEqual(guide.reply("Hi, price of AP-9502?").ids, [currentId]);
+  assert.ok(guide.reply("hi, show cricket trophies").ids.length);
+});
+
+test("browsing questions list real collections and selections stay in the chosen category", () => {
+  for (const input of ["which categories do you have", "hello, what do you sell?", "what products are available?", "types of trophies", "how many categories?", "show me your catalogue", "aapke paas kya kya hai", "kaun kaun si category hai", "आपके पास क्या क्या है?", "कितनी कैटेगरी हैं?"]) {
+    const response = guide.reply(input);
+    assert.equal(response.categories?.length, snapshot.categories.length, input);
+    assert.ok(response.message.includes(String(guide.byId.size)), input);
+  }
+  const menu = guide.reply("categories");
+  for (const [i, item] of menu.categories.entries()) {
+    const group = [...guide.byId.values()].filter(p => p.category === item.slug);
+    assert.equal(item.count, group.length);
+    const first = guide.reply(item.name, menu.context);
+    const number = guide.reply(String(i + 1), menu.context);
+    assert.deepEqual(first.ids, number.ids);
+    assert.equal(number.quantity, undefined);
+    const next = guide.reply("Show more", first.context);
+    const combined = [...first.ids, ...next.ids];
+    assert.equal(new Set(combined).size, Math.min(6, item.count));
+    assert.ok(combined.every(id => guide.byId.get(id).category === item.slug), item.name);
+  }
+});
+
 test("every published model, including multi-word accessories, resolves through the full chat", () => {
   for (const product of guide.byId.values()) {
     const reply = guide.reply("price of " + product.modelCode + " for 50 pieces");

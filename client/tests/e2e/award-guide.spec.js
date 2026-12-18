@@ -52,6 +52,24 @@ test("chat opens from the mascot, supports follow-ups and keeps the enquiry expl
   expect(writes).toEqual([]);
 });
 
+test("opening chat keeps the mascot in place and fully outside the panel", async ({ page }) => {
+  await page.goto("/shipping");
+  const mascot = page.locator(".aa-ask");
+  const panel = page.getByRole("dialog", { name: "Award Arts" });
+  for (const [width, height] of [[1366, 768], [568, 320], [390, 844], [320, 568]]) {
+    await page.setViewportSize({ width, height });
+    await mascot.click({ trial: true });
+    const before = await mascot.boundingBox();
+    await mascot.click();
+    await expect(panel.getByRole("textbox")).toBeVisible();
+    expect(await mascot.boundingBox()).toEqual(before);
+    const box = await panel.boundingBox();
+    expect(box.x + box.width <= before.x || box.y + box.height <= before.y).toBe(true);
+    await page.keyboard.press("Escape");
+    await expect(panel).toBeHidden();
+  }
+});
+
 test("mobile product context and reset work without horizontal overflow", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto("/products/" + id);
