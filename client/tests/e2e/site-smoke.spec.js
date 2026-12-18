@@ -23,10 +23,12 @@ test.beforeEach(async ({ page }) => {
   await page.route("https://res.cloudinary.com/**/award-arts/lossless/**", route => productPhotos.has(route.request().url()) ? route.fulfill({ path: resolve("public/images/craft-ap-9502.webp"), contentType: "image/webp" }) : route.fallback());
 });
 
-test("the WhatsApp shortcut uses the number configured in public business settings", async ({ page }) => {
-  await page.route(/\/api\/v1\/settings$/, route => route.fulfill({ json: { success: true, data: { whatsapp: "919876543210" } } }));
+test("the award guide replaces the standalone WhatsApp shortcut", async ({ page }) => {
   await page.goto("/products");
-  await expect(page.getByRole("link", { name: "Get a quote on WhatsApp", exact: true })).toHaveAttribute("href", /^https:\/\/wa\.me\/919876543210\?text=/);
+  await expect(page.locator(".whatsapp-cta")).toHaveCount(0);
+  const mascot = page.locator(".aa-mascot");
+  await expect(mascot).toHaveCSS("background-image", /award-guide-wave/);
+  await expect(page.getByText("Hi! How can I help you?")).toHaveCSS("opacity", "1");
 });
 
 test("contact and footer show the full confirmed address even with old saved settings", async ({ page }) => {

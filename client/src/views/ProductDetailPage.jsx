@@ -7,6 +7,7 @@ import { categoryLabel } from "../components/products/ProductCard.jsx";
 import NotFoundPage from "./NotFoundPage.jsx";
 import { CATALOG_CHANGED_EVENT, CATALOG_CHANGED_STORAGE_KEY, catalogApi, categoryApi } from "../services/apiClient.js";
 import { formatPrice } from "../utils/formatPrice.js";
+import { productEnquiryHref } from "../utils/productEnquiry.js";
 import { readStorage, writeStorage } from "../utils/storage.js";
 import { optimizedImage, responsiveImageProps } from "../utils/cloudinaryImage.js";
 import Seo from "../components/common/Seo.jsx";
@@ -94,7 +95,7 @@ export default function ProductDetailPage({ initialData }) {
   const name = categories.find((entry) => (entry.slug || entry.id) === product.category)?.name || categoryLabel(product.category);
   const saved = wishlist.includes(product.id), compared = compare.includes(product.id);
   const path = `/products/${product.id}`;
-  const inquiryHref = `/contact?product=${encodeURIComponent(product.modelCode ? `${product.name} (${product.modelCode})` : product.name)}&quantity=${normalizeQuantity(qty, minimum)}&productId=${encodeURIComponent(product.id)}#enquiry-form`;
+  const inquiryHref = productEnquiryHref(product, normalizeQuantity(qty, minimum));
   const adjustQuantity = (value) => {
     const next = normalizeQuantity(value, minimum);
     if (Number(value) < minimum || !Number.isFinite(Number(value))) setNotice(`Minimum order: ${minimum} ${minimum === 1 ? "piece" : "pieces"}.`);

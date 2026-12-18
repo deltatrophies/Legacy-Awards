@@ -1,6 +1,6 @@
 import Footer from "../components/layout/Footer.jsx";
 import Navbar from "../components/layout/Navbar.jsx";
-import WhatsAppCTA from "../components/common/WhatsAppCTA.jsx";
+import AwardAssistant from "../components/common/AwardAssistant.jsx";
 
 export default function SiteLayout({ children }) {
   return (
@@ -8,7 +8,7 @@ export default function SiteLayout({ children }) {
       <Navbar />
       <div className="site-nav-spacer" aria-hidden="true" />
       {children}
-      <WhatsAppCTA />
+      <AwardAssistant />
       <Footer />
     </>
   );

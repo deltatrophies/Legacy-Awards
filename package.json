@@ -26,7 +26,7 @@
     "typecheck": "npm run typecheck --workspace client",
     "test:e2e": "npm run test:e2e --workspace client",
     "test:watch": "npm run test:watch --workspace server",
-    "test:unit": "node --test client/tests/unit/featuredCatalog.test.mjs client/tests/unit/productNames.test.mjs client/tests/unit/seo.test.mjs client/tests/unit/storage.test.mjs client/tests/unit/businessLocation.test.mjs client/tests/unit/media.test.mjs",
+    "test:unit": "node --test client/tests/unit/featuredCatalog.test.mjs client/tests/unit/productNames.test.mjs client/tests/unit/seo.test.mjs client/tests/unit/storage.test.mjs client/tests/unit/businessLocation.test.mjs client/tests/unit/media.test.mjs client/tests/unit/recommend.test.mjs client/tests/unit/assistant.test.mjs",
     "seo:verify": "node client/scripts/verify-seo.mjs",
     "seo:refresh": "node client/scripts/refresh-seo-catalog.mjs",
     "images:upload": "node client/scripts/upload-site-images.mjs",

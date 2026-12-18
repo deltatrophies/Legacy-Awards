@@ -69,7 +69,7 @@ test("autoplay advances after five seconds and pause stops it", async ({ page })
   await expect(hero).toHaveAttribute("data-slide", "3", { timeout: 6500 });
 });
 
-test("mobile scenes fit the viewport and the WhatsApp shortcut does not cover the controls", async ({ page }) => {
+test("mobile scenes fit the viewport and the waving guide does not cover the controls", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");

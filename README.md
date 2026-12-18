@@ -46,6 +46,12 @@ npm run dev
 
 The backend listens on port 5000 and the frontend opens at `http://127.0.0.1:3000`. Each terminal controls only its own application. Start both to use the catalogue and account features.
 
+## Award Arts guide
+
+Click the waving character at the bottom right and try “school annual day ke liye 50 medals”, then “silver wale”. The guide matches the public catalogue in the browser using product names, model codes, categories and search terms. It loads on first use and can search the published catalogue while the API is asleep. New public products are picked up on catalogue refresh. Refresh the published snapshot for the same coverage when the API is offline.
+
+The guide uses local search and preset responses. It does not need an AI provider account or store transcripts. Update public policy answers and language examples in `client/src/lib/assistant/guide.js` when the linked pages change. Keep private data out of this client code. The Enquire link opens the regular contact form with the product and quantity for the customer to review. Only submitting the form sends the enquiry to the team.
+
 ## Commands
 
 ```bash
@@ -57,7 +63,7 @@ npm start            # API only (also used by Render)
 npm run preview      # built Next.js frontend; run the API separately
 npm run seed         # idempotent default coupon seed
 npm test             # backend automated tests
-npm run test:unit    # catalogue, SEO, and browser-storage unit checks
+npm run test:unit    # catalogue, award guide, SEO and browser-storage unit checks
 npm run typecheck    # compiler check using the JavaScript project config
 npm run test:e2e     # browser checks; starts API and built frontend
 npm run smoke        # read-only database, catalog and inbox checks
