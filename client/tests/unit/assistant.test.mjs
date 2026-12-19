@@ -10,6 +10,26 @@ import { productEnquiryHref } from "../../src/utils/productEnquiry.js";
 const guide = createGuide(snapshot.products.map(p => withProductSearchTerms(withProductName(p))), snapshot.categories);
 const currentId = "acrylic-awards-ap-9502";
 
+test("guided shopping remembers the occasion and keeps separate quantities per item", () => {
+  const school = guide.reply("school ka function hai");
+  assert.ok(school.options.includes("Sports day"));
+  const day = guide.reply("Sports day", school.context);
+  const pair = guide.reply("30 trophies aur 100 medals", day.context);
+  assert.equal(pair.context.occasion, "sports day");
+  assert.equal(pair.ids.length, 2);
+  assert.equal(guide.reply("first", pair.context).quantity, 30);
+  assert.equal(guide.reply("second", pair.context).quantity, 100);
+  assert.equal(guide.reply("compare first and second", pair.context).compare, true);
+  assert.equal(guide.reply("AP-9502", pair.context).quantity, undefined);
+});
+
+test("typos, explicit comparisons and unanswered questions are distinct", () => {
+  for (const query of ["trofi", "trophey", "medel"]) assert.ok(guide.reply(query).ids.length);
+  assert.deepEqual(guide.reply("compare AP-9502 vs PC-117").ids, [currentId, "pc-models-pc-117"]);
+  assert.equal(guide.reply("tell me a joke").unanswered, true);
+  assert.ok(!guide.reply("price of AP-9502").unanswered);
+});
+
 test("casual greetings lead to the catalogue without swallowing specific requests", () => {
   for (const input of ["hie", "Hiii 👋", "hey there!", "hlo bhai", "नमस्ते", "how are you?"]) {
     const response = guide.reply(input);

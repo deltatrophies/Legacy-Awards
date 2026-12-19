@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "@/compat/navigation";
 import { formatPrice } from "../utils/formatPrice.js";
+import { customerPhone } from "../utils/customerPhone.js";
 import { readStorage, writeStorage } from "../utils/storage.js";
 import { catalogApi, quoteApi } from "../services/apiClient.js";
 import { useAuth } from "../context/AuthContext.jsx";
@@ -89,15 +90,14 @@ export default function CartPage() {
     const nextErrors = {};
     const name = customer.name.trim();
     const email = customer.email.trim();
-    const rawPhoneDigits = customer.phone.replace(/\D/g, "");
-    const phoneDigits = rawPhoneDigits.length === 12 && rawPhoneDigits.startsWith("91") ? rawPhoneDigits.slice(2) : rawPhoneDigits;
 
     if (!name) nextErrors.name = "Please enter your full name.";
     else if (name.length < 2) nextErrors.name = "Name must be at least 2 characters.";
+    else if (name.length > 120) nextErrors.name = "Use up to 120 characters for your name.";
     if (!customer.phone.trim()) nextErrors.phone = "Please enter your phone number.";
-    else if (phoneDigits.length !== 10) nextErrors.phone = "Please enter a valid 10-digit phone number.";
+    else if (!customerPhone(customer.phone)) nextErrors.phone = "Please enter a valid 10-digit phone number.";
     if (!email) nextErrors.email = "Please enter your email address.";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) nextErrors.email = "Please enter a valid email address.";
+    else if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) nextErrors.email = "Please enter a valid email address.";
     if (customer.organization.length > 160) nextErrors.organization = "Organization must be under 160 characters.";
     if (customer.notes.length > 2000) nextErrors.notes = "Notes must be under 2000 characters.";
     return nextErrors;
@@ -136,6 +136,10 @@ export default function CartPage() {
   };
   const submit = async () => {
     if (submitting || !items.length) return;
+    if (items.length > 50) {
+      setError("Send up to 50 different designs per request. Reduce the number of designs or contact our team.");
+      return;
+    }
     const validationErrors = validateCustomer();
     if (Object.keys(validationErrors).length) {
       setErrors(validationErrors);
@@ -148,7 +152,7 @@ export default function CartPage() {
       const payloadItems = items.map((item) => item.design
         ? { kind: "custom", quantity: normalizeQuantity(item.qty), design: item.design }
         : { kind: "catalog", productId: item.id, quantity: normalizeQuantity(item.qty, Number(item.minOrder) || 1) });
-      const payload = { customer, items: payloadItems, couponCode: couponApplied ? couponApplied.code : "" };
+      const payload = { customer: { ...customer, phone: customerPhone(customer.phone) }, items: payloadItems, couponCode: couponApplied ? couponApplied.code : "" };
       const fingerprint = JSON.stringify(payload);
       if (submissionRef.current?.fingerprint !== fingerprint) {
         submissionRef.current = { fingerprint, idempotencyKey: createIdempotencyKey() };
@@ -157,7 +161,7 @@ export default function CartPage() {
       writeStorage("lastQuote", { ...data, id: data.reference });
       const storedQuotes = readStorage("guestQuotes", []);
       const guestQuotes = Array.isArray(storedQuotes) ? storedQuotes : [];
-      writeStorage("guestQuotes", [{ ...data, id: data.reference }, ...guestQuotes.filter((quote) => quote.reference !== data.reference)].slice(0, 20));
+      writeStorage("guestQuotes", [{ ...data, id: data.reference }, ...guestQuotes.filter((quote) => quote?.reference && quote.reference !== data.reference)].slice(0, 20));
       writeStorage("cart", []);
       submissionRef.current = null;
       navigate("/quote-success");

@@ -7,7 +7,7 @@ import { readStorage, writeStorage } from "../utils/storage.js";
 import "../styles/pages/account.css";
 
 function formatDate(value) {
-  if (!value) return "Recently";
+  if (!value || !Number.isFinite(new Date(value).getTime())) return "Recently";
   return new Intl.DateTimeFormat("en-IN", {
     day: "numeric",
     month: "short",
@@ -90,7 +90,7 @@ export default function EnquiriesPage() {
 
   const enquiries = useMemo(() => {
     const merged = new Map();
-    [...remoteEntries, ...localEntries].forEach((item) => {
+    [...localEntries, ...remoteEntries].forEach((item) => {
       if (item?.reference) merged.set(item.reference, normalizeInquiry(item));
     });
     return Array.from(merged.values()).sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
@@ -109,8 +109,8 @@ export default function EnquiriesPage() {
 
       {enquiries.length > 0 && <div className="enquiries-overview" aria-label="Enquiry overview">
         <div><span>Total enquiries</span><strong>{enquiries.length}</strong></div>
-        <div><span>In progress</span><strong>{enquiries.filter((item) => !["closed", "spam"].includes(item.status)).length}</strong></div>
-        <div><span>Closed</span><strong>{enquiries.filter((item) => ["closed", "spam"].includes(item.status)).length}</strong></div>
+        <div><span>New</span><strong>{enquiries.filter(item => item.status === "new").length}</strong></div>
+        <div><span>Handled</span><strong>{enquiries.filter(item => item.status === "handled").length}</strong></div>
       </div>}
 
       <section className="account-card enquiry-card">
@@ -143,6 +143,7 @@ export default function EnquiriesPage() {
                 <p className="order-status-note">{inquiry.statusNote}</p>
 
                 <div className="enquiry-details">
+                  {inquiry.product?.name && <div><span>Product</span><strong>{inquiry.product.name}{inquiry.product.modelCode && " (" + inquiry.product.modelCode + ")"}</strong></div>}
                   <div><span>Name</span><strong>{inquiry.name || "Not available"}</strong></div>
                   <div><span>Email</span><strong>{inquiry.email || "Not available"}</strong></div>
                   <div><span>Organization</span><strong>{inquiry.organization || "Not available"}</strong></div>

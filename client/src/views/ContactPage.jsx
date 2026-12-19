@@ -12,6 +12,7 @@ import {
 } from "../config/business.js";
 import { ApiError, catalogApi, settingsApi, submitInquiry } from "../services/apiClient.js";
 import { readStorage, writeStorage } from "../utils/storage.js";
+import { customerPhone } from "../utils/customerPhone.js";
 import "../styles/pages/contact.css";
 import Seo, { breadcrumbSchema } from "../components/common/Seo.jsx";
 
@@ -117,31 +118,30 @@ export default function ContactPage() {
     const nextErrors = {};
     const name = form.name.trim();
     const email = form.email.trim();
-    const rawPhoneDigits = form.phone.replace(/\D/g, "");
-    const phoneDigits = rawPhoneDigits.length === 12 && rawPhoneDigits.startsWith("91")
-      ? rawPhoneDigits.slice(2)
-      : rawPhoneDigits;
     const organization = form.organization.trim();
     const quantity = Number(form.quantity);
 
     if (!name) nextErrors.name = "Please enter your name.";
     else if (name.length < 2) nextErrors.name = "Name must be at least 2 characters.";
+    else if (name.length > 120) nextErrors.name = "Use up to 120 characters for your name.";
 
     if (!email) nextErrors.email = "Please enter your email address.";
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) nextErrors.email = "Please enter a valid email address.";
 
     if (!form.phone.trim()) nextErrors.phone = "Please enter your phone number.";
-    else if (phoneDigits.length !== 10) nextErrors.phone = "Please enter a valid 10-digit phone number.";
+    else if (!customerPhone(form.phone)) nextErrors.phone = "Please enter a valid 10-digit phone number.";
 
     if (!organization) nextErrors.organization = "Please enter your organization name.";
     else if (organization.length < 2) nextErrors.organization = "Organization must be at least 2 characters.";
+    else if (organization.length > 160) nextErrors.organization = "Use up to 160 characters for your organization.";
+    if (email.length > 254) nextErrors.email = "Use up to 254 characters for your email.";
 
     if (!form.type) nextErrors.type = "Please select a requirement type.";
 
     if (["bulk", "custom"].includes(form.type) && !form.quantity) {
       nextErrors.quantity = "Quantity is required for bulk or custom enquiries.";
-    } else if (form.quantity && (!Number.isInteger(quantity) || quantity < 1)) {
-      nextErrors.quantity = "Quantity must be a whole number greater than 0.";
+    } else if (form.quantity && (!Number.isInteger(quantity) || quantity < 1 || quantity > 100000)) {
+      nextErrors.quantity = "Enter a whole number from 1 to 100,000.";
     }
 
     if (form.event.length > 160) nextErrors.event = "Event name must be under 160 characters.";
@@ -188,7 +188,7 @@ export default function ContactPage() {
     const payload = new FormData();
     Object.entries(form).forEach(([key, value]) => {
       if (key === "quantity" && !value) return;
-      payload.append(key, value);
+      payload.append(key, key === "phone" ? customerPhone(value) : value);
     });
     if (attachment) payload.append("attachment", attachment);
     if (requestedProductId) payload.append("productId", requestedProductId);
@@ -212,7 +212,7 @@ export default function ContactPage() {
             email: form.email,
             type: form.type,
           },
-          ...stored.filter((item) => item.reference !== response.reference),
+          ...stored.filter((item) => item?.reference && item.reference !== response.reference),
         ].slice(0, 25);
         writeStorage("enquiries", next);
       }
@@ -370,6 +370,7 @@ export default function ContactPage() {
                   aria-describedby={errors.quantity ? "quantity-error" : undefined}
                   aria-invalid={Boolean(errors.quantity)}
                   min="1"
+                  max="100000"
                   name="quantity"
                   onChange={updateField}
                   placeholder={["bulk", "custom"].includes(form.type) ? "Required" : "Optional"}

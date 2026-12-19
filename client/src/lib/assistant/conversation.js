@@ -1,4 +1,5 @@
 import { publicAnswer } from "./guide.js";
+import { compareProducts, fixTypos, shoppingStep } from "./shopping.js";
 import { buildCollections, conversationalText, wantsCollections } from "./collections.js";
 import { trainRecommendations } from "./recommend.js";
 
@@ -10,8 +11,11 @@ function languageFor(text, previous) {
 
 // Only copy a count into the enquiry when the visitor supplied one. Don't
 // turn model numbers, dates, phone numbers or budgets into order quantities.
+function withoutCodesAndPrices(text) {
+  return text.replace(/\b[a-z]{1,4}[-–—]\d+\b|\b(?:pc|pf|ap|ca|fc|wpw|mc|ic|w|medal)\s+\d+\b|(?:₹|rs\.?|inr|under|below|budget)\s*[\d,]+/g, " ");
+}
 function readCount(text) {
-  const clean = text.replace(/\b[a-z]{1,4}[-–—]\d+\b|\b(?:pc|pf|ap|ca|fc|wpw|mc|ic|w|medal)\s+\d+\b|(?:₹|rs\.?|inr|under|below|budget)\s*[\d,]+/g, " ");
+  const clean = withoutCodesAndPrices(text);
   const match = clean.match(/(?:^|\s)([1-9]\d{0,4})\s*(?:(?:gold|silver|bronze|cricket|school|custom|corporate|wooden|acrylic|metal|plastic|sports?|annual day)\s+){0,3}(?:troph(?:y|ies)|awards?|medals?|cups?|plaques?|mementos?|पीस|ट्रॉफी|मेडल|अवॉर्ड|pieces?\b|pcs?\b|units?\b|nos\b)/u)
     || clean.match(/(?:qty|quantity|count)\s*[:=]?\s*([1-9]\d{0,4})\b/)
     || clean.match(/(?:^|\s)([1-9]\d{0,4})\s*(?:chahiye|chaiye|chahie|chiaye|kar do|kardo|चाहिए|कर दो)(?:$|[.!?\s])/)
@@ -39,7 +43,7 @@ export function createGuide(products = [], categories = []) {
   const collections = buildCollections(categories, byId);
 
   function reply(input, previous = {}, { settings, currentId } = {}) {
-    const raw = input.trim().toLowerCase();
+    const raw = fixTypos(input.trim().toLowerCase());
     const lang = languageFor(raw, previous.lang);
     const text = raw.replace(/[०-९]/g, digit => String(digit.charCodeAt(0) - 0x0966));
     const context = { ...previous, lang };
@@ -76,10 +80,29 @@ export function createGuide(products = [], categories = []) {
     if (index !== -1 && shown.length && !shown[index]) return answer(noMatch[lang], ["/products", "Browse awards"]);
     const thisOne = /\b(this one|this award|this trophy|this product|iska|iski|iske|ye wala)\b|इसका/.test(text);
     const models = category ? null : recommend(text, { modelsOnly: true, limit: 4 });
+    const comparison = compareProducts(text, models, previous, byId, lang);
+    if (comparison) return comparison;
     if (info && !["price", "custom", "details", "delivery"].includes(info.topic)) return answer(info.message, info.link);
 
+    const step = !info && !models && !category && !more ? shoppingStep(text, previous, count, lang) : {};
+    if (step.reply) return step.reply;
+    const quantities = previous.quantities || {};
+    if (!info && !models && /\b(trophy|trophies)\b|ट्रॉफी/.test(text) && /\bmedals?\b|मेडल/.test(text)) {
+      const groups = ["trophy", "medal"].map((kind, i) => {
+        const match = withoutCodesAndPrices(text).match(i ? /(?:^|\s)(\d{1,5})\s*(?:medals?\b|मेडल)/ : /(?:^|\s)(\d{1,5})\s*(?:trophy|trophies|ट्रॉफी)/);
+        const quantity = Number(match?.[1]) || undefined;
+        const products = recommend((step.occasion || "") + " " + kind, { quantity, limit: 1 });
+        return { id: products[0]?.id, quantity };
+      });
+      if (groups.every(g => g.id)) {
+        const ids = groups.map(g => g.id);
+        const amounts = Object.fromEntries(groups.map(g => [g.id, g.quantity]));
+        return { ids, quantities: amounts, context: { lang, ids, quantities: amounts, occasion: step.occasion },
+          message: ["One of each for your event. Choose a design to request its quote.", "Dono options dekho. Quote ke liye design chuno.", "दोनों विकल्प देखें। कीमत जानने के लिए डिज़ाइन चुनें।"][lang] };
+      }
+    }
     const filter = previous.query && refinement.exec(text)?.[1];
-    let query = more ? previous.query : text;
+    let query = more ? previous.query : step.query || text;
     if (filter) {
       const replace = filter.match(finish) ? finish : material;
       query = previous.query.replace(replace, "").trim() + " " + filter;
@@ -88,7 +111,7 @@ export function createGuide(products = [], categories = []) {
     const named = /\b(troph\w+|awards?|medals?|cups?|plaques?|mementos?|cricket|sports?|corporate|acrylic|employee|wooden|school)\b|ट्रॉफी|मेडल|कप|अवॉर्ड/.test(text);
     const results = category
       ? (collections.groups.get(category) || []).filter(product => !excluded?.includes(product.id)).slice(0, 4)
-      : models ?? (query && (more || !info || named) ? recommend(query, { excludeIds: excluded, limit: 4 }) : []);
+      : models ?? (query && (more || !info || named) ? recommend(query, { excludeIds: excluded, limit: 4, quantity: more || filter ? previous.quantity : step.quantity }) : []);
     const useContext = !category && !more && models === null && shown.length && (
       thisOne || index !== -1 || (!results.length && !named && (count || info))
     );
@@ -96,16 +119,17 @@ export function createGuide(products = [], categories = []) {
       ? (index === -1 ? shown : [shown[index]]).filter(id => byId.has(id))
       : results.slice(0, 3).map(p => p.id);
     if (!ids.length) {
-      if (models && byId.size) return { ...answer(noMatch[lang], ["/products", "Browse awards"]), context: { lang, ids: [] } };
+      if (models && byId.size) return { ...answer(noMatch[lang], ["/products", "Browse awards"]), unanswered: true, context: { lang, ids: [] } };
       if (info) return answer(info.message, info.link);
       if (count) context.quantity = count;
       if (more && previous.query) return answer(["Those are all the matches. Try another design or occasion.", "Ye sabhi matches the. Koi aur design ya occasion batao.", "ये सभी मिलान थे। कोई और डिज़ाइन या अवसर बताएँ।"][lang], ["/products", "Browse awards"]);
       if (!byId.size) return answer(["The catalogue is unavailable right now. Please try again or contact our team.", "Abhi catalogue load nahi hua. Dobara try karo ya team se baat karo.", "अभी कैटलॉग नहीं खुला। फिर कोशिश करें या टीम से बात करें।"][lang], ["/contact", "Talk to our team"]);
       if (count && !shown.length) return answer(["Which award or occasion is this for?", "Kis occasion ke liye chahiye?", "किस अवसर के लिए चाहिए?"][lang]);
-      return answer(noMatch[lang], ["/products", "Browse awards"]);
+      return { ...answer(["I’m not sure about that yet. I can help you pick an award or compare two designs.", "Iska jawab abhi nahi mila. Award choose karne mein help karun?", "अभी इसका जवाब नहीं मिला। क्या अवॉर्ड चुनने में मदद करूँ?"][lang]), unanswered: true, options: ["Help me choose", "Show categories"] };
     }
 
-    const quantity = count ?? ((more || filter || useContext || !previous.ids || previous.ids.some(id => ids.includes(id))) ? previous.quantity : undefined);
+    const quantity = count ?? (useContext && ids.length === 1 ? quantities[ids[0]] : undefined) ?? step.quantity ?? ((more || filter || useContext || !previous.ids || previous.ids.some(id => ids.includes(id))) ? previous.quantity : undefined);
+    const occasion = more || filter || useContext || previous.guiding ? step.occasion || previous.occasion : step.occasion;
     const hasMore = useContext ? previous.hasMore && index === -1 : results.length > 3;
     const message = info?.message || [
       ids.length === 1 ? "Here’s the design. Open it for details or request a quote." : "These are my closest matches. Pick one to see details or request a quote.",
@@ -113,16 +137,20 @@ export function createGuide(products = [], categories = []) {
       ids.length === 1 ? "यह डिज़ाइन देखें। कीमत जानने के लिए Enquire चुनें।" : "ये विकल्प देखें। कीमत जानने के लिए डिज़ाइन के पास Enquire चुनें।",
     ][lang];
     return {
-      ids, message, quantity,
+      ids, message: !info && !quantity && !more && occasion ? [
+        "These could work for your event. How many do you need? You can also pick a design below.",
+        "Ye designs aapke event ke liye kaise rahenge? Kitne pieces chahiye?",
+        "आपके कार्यक्रम के लिए ये डिज़ाइन कैसे रहेंगे? कितने पीस चाहिए?",
+      ][lang] : message, quantity, quantities: useContext && !count ? previous.quantities : undefined,
       link: info && ["delivery", "custom"].includes(info.topic) ? info.link : undefined,
       hasMore,
       context: {
-        lang, ids, quantity, query: useContext ? previous.query : query,
+        lang, ids, quantity, occasion, quantities: useContext && !count ? previous.quantities : undefined, query: useContext ? previous.query : query,
         category: useContext ? previous.category : category,
         seen: useContext ? previous.seen : [...(excluded || []), ...ids],
         hasMore,
       },
     };
   }
-  return { reply, byId };
+  return { reply, byId, labels: new Map(categories.map(c => [c.slug || c.id, c.name])) };
 }

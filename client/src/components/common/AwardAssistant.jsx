@@ -8,7 +8,7 @@ const AwardGuide = lazy(() => import("./AwardGuide.jsx"));
 
 let greeted = false;
 
-function AssistantLauncher({ settings, pathname }) {
+function AssistantLauncher({ settings, pathname, turns, setTurns }) {
   const dialog = useRef(null);
   const [opened, setOpened] = useState(false);
   const [active, setActive] = useState(false);
@@ -47,7 +47,7 @@ function AssistantLauncher({ settings, pathname }) {
           <button type="button" aria-label="Close award guide" onClick={() => dialog.current.close()}><X size={19} /></button>
         </div>
         {opened && <Suspense fallback={<p role="status" className="aa-chat-progress">Opening the guide…</p>}>
-          <AwardGuide settings={settings} pathname={pathname} active={active} onNavigate={() => dialog.current.close()} />
+          <AwardGuide turns={turns} setTurns={setTurns} settings={settings} pathname={pathname} active={active} onNavigate={() => dialog.current.close()} />
         </Suspense>}
       </div>
     </dialog>
@@ -55,6 +55,7 @@ function AssistantLauncher({ settings, pathname }) {
 }
 
 export default function AwardAssistant() {
+  const [turns, setTurns] = useState([]);
   const location = useLocation();
   const [settings, setSettings] = useState({});
   useEffect(() => {
@@ -65,5 +66,5 @@ export default function AwardAssistant() {
 
   if (["/login", "/cart"].includes(location.pathname)) return null;
 
-  return <AssistantLauncher key={location.pathname} settings={settings} pathname={location.pathname} />;
+  return <AssistantLauncher key={location.pathname} turns={turns} setTurns={setTurns} settings={settings} pathname={location.pathname} />;
 }

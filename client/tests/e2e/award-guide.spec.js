@@ -23,6 +23,38 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
+test("guided chat submits the selected product and shares only an explicit question", async ({ page }) => {
+  const writes = [];
+  await page.route("**/api/v1/{inquiries,guide-questions}", route => {
+    writes.push(route.request().postData());
+    return route.fulfill({ json: { success: true, data: { reference: "LAI-TEST", accessToken: "test-only-token-123" } } });
+  });
+  await page.goto("/shipping");
+  await page.getByRole("button", { name: "Ask Award Arts AI" }).click();
+  const dialog = page.locator(".aa-chat");
+  const ask = async text => {
+    await dialog.getByRole("textbox").fill(text);
+    await dialog.getByRole("textbox").press("Enter");
+  };
+  await dialog.getByText("Help me choose").click();
+  await dialog.getByText("Sports day", { exact: true }).click();
+  await ask("30 trophies and 100 medals");
+  await dialog.getByText("Request quote here × 100").click();
+  await expect(dialog.getByLabel("Quantity")).toHaveValue("100");
+  await dialog.getByLabel("Name", { exact: true }).fill("Test Visitor");
+  await dialog.getByLabel("Email").fill("test@example.com");
+  await dialog.getByLabel(/Organisation/).fill("School");
+  expect(writes).toHaveLength(0);
+  await dialog.getByText("Send enquiry to Award Arts").click();
+  await expect(dialog).toContainText("LAI-TEST");
+  expect(writes[0]).toContain("bases-and-accessories-medal");
+  await dialog.getByText("Back to chat", { exact: false }).click();
+  await ask("tell me a joke");
+  await dialog.getByText("Share this question with our team").click();
+  await expect(dialog).toContainText("review this question");
+  expect(JSON.parse(writes[1])).toEqual({ question: "tell me a joke" });
+});
+
 test("chat opens from the mascot, supports follow-ups and keeps the enquiry explicit", async ({ page }) => {
   const writes = [];
   page.on("request", request => { if (request.method() === "POST") writes.push(request.url()); });

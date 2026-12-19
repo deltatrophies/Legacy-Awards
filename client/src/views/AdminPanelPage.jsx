@@ -7,6 +7,7 @@ import { adminApi, catalogApi, categoryApi, uploadProductImage } from "../servic
 import { squareThumbnail } from "../utils/cloudinaryImage.js";
 import "../styles/pages/admin.css";
 import SimpleInbox from "../components/admin/SimpleInbox.jsx";
+import GuideQuestions from "../components/admin/GuideQuestions.jsx";
 
 const productTemplate = {
   slug: "",
@@ -65,6 +66,7 @@ const sections = [
   ["coupons", "Coupons"],
   ["inquiries", "Inquiries"],
   ["orders", "Orders"],
+  ["questions", "Chat questions"],
   ["settings", "Settings"],
 ];
 
@@ -109,7 +111,7 @@ export default function AdminPanelPage() {
   const categoryOptions = categories.filter((item) => item.isActive !== false);
   const refreshAll = useCallback(async () => {
     setRefreshKey((key) => key + 1);
-    if (isInbox) return;
+    if (isInbox || activeSection === "questions") return;
     setLoading(true); setError("");
     try {
       const [categoryData, couponData, settingsData] = await Promise.all([categoryApi.adminList(), adminApi.listCoupons(), adminApi.getSettings()]);
@@ -117,7 +119,7 @@ export default function AdminPanelPage() {
       setSettings({ ...settingsTemplate, ...(settingsData || {}) });
     } catch (err) { setError(err.message || "Could not load admin data."); }
     finally { setLoading(false); }
-  }, [isInbox]);
+  }, [isInbox, activeSection]);
   useEffect(() => { refreshAll(); }, [refreshAll]);
   useEffect(() => { document.title = "Admin " + sections.find(([key]) => key === activeSection)?.[1] + " - Award Arts"; }, [activeSection]);
   const announce = (message) => { setNotice(message); window.setTimeout(() => setNotice(""), 3200); };
@@ -129,7 +131,7 @@ export default function AdminPanelPage() {
     </aside>
     <section className="admin-main"><header className="admin-topbar"><div><p className="admin-eyebrow">Admin panel</p><h1>{sections.find(([key]) => key === activeSection)?.[1]}</h1></div><button className="admin-secondary-button" type="button" onClick={refreshAll}>Refresh</button></header>
       {notice && <p className="admin-alert admin-alert-success" role="status">{notice}</p>}{error && <p className="admin-alert admin-alert-error" role="alert">{error}</p>}
-      {isInbox ? <SimpleInbox key={activeSection} kind={activeSection === "inquiries" ? "inquiry" : activeSection === "orders" ? "order" : "all"} refreshKey={refreshKey} /> : loading ? <p className="admin-empty">Loading…</p> : <>
+      {activeSection === "questions" ? <GuideQuestions refreshKey={refreshKey} /> : isInbox ? <SimpleInbox key={activeSection} kind={activeSection === "inquiries" ? "inquiry" : activeSection === "orders" ? "order" : "all"} refreshKey={refreshKey} /> : loading ? <p className="admin-empty">Loading…</p> : <>
         {activeSection === "products" && <ProductManager categories={categoryOptions.length ? categoryOptions : [{ slug: "trophies", name: "Trophies" }]} onError={fail} onSaved={() => { announce("Product saved."); refreshAll(); }} />}
         {activeSection === "categories" && <CategoryManager categories={categories} onError={fail} onSaved={() => { announce("Category saved."); refreshAll(); }} />}
         {activeSection === "coupons" && <CouponManager coupons={coupons} onError={fail} onSaved={() => { announce("Coupon saved."); refreshAll(); }} />}

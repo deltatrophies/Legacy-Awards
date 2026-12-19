@@ -117,7 +117,7 @@ export function trainRecommendations(products, categories = []) {
   const idf = new Map([...counts].map(([word, count]) => [word, 1 + Math.log((docs.length + 1) / (count + 1))]));
   const vocabulary = [...idf.keys()].filter(word => /^[a-z]{4,}$/.test(word));
   const correct = word => idf.has(word) ? word : /^[a-z]{5,}$/.test(word) && vocabulary.find(candidate => near(word, candidate));
-  return (query, { excludeIds = [], limit = 3, modelsOnly = false } = {}) => {
+  return (query, { excludeIds = [], limit = 3, modelsOnly = false, quantity } = {}) => {
     const text = String(query || "").trim().toLowerCase().replace(/[–—‑]/g, "-");
     const excluded = new Set(excludeIds);
     const allowed = product => product && !excluded.has(product.id);
@@ -136,7 +136,7 @@ export function trainRecommendations(products, categories = []) {
     if (hasPart && !types.length) types.push("ribbon");
     // A silver medal request must never be padded with gold or bronze medals.
     const filters = [types, ...attributes.map(group => terms.filter(word => group.has(word)))].filter(group => group.length);
-    const eligible = docs.filter(({ product, weights, accessory }) => allowed(product) &&
+    const eligible = docs.filter(({ product, weights, accessory }) => allowed(product) && (!quantity || !(product.minOrder > quantity)) &&
       (hasPart || !accessory) && filters.every(group => group.some(word => weights.has(word))));
     if (terms.every(word => word === "award" || word === "trophy")) {
       return eligible.filter(doc => !terms.includes("trophy") || doc.weights.has("trophy")).slice(0, limit).map(doc => doc.product);

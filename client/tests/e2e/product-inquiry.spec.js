@@ -16,6 +16,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("product enquiry keeps its exact product when the customer edits the message", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("enquiries", "[null]"));
   let submitted = "";
   await page.route(/\/api\/v1\/inquiries$/, async route => {
     submitted = route.request().postDataBuffer().toString("utf8");
@@ -29,14 +30,59 @@ test("product enquiry keeps its exact product when the customer edits the messag
   await expect(selected).toContainText(snapshot.modelCode);
   await page.locator('input[name="name"]').fill(enquiry.customer.name);
   await page.locator('input[name="email"]').fill(enquiry.customer.email);
-  await page.locator('input[name="phone"]').fill(enquiry.customer.phone);
+  await page.locator('input[name="phone"]').fill("+91 98765-43210");
   await page.locator('input[name="organization"]').fill(enquiry.customer.organization);
   await page.locator('textarea[name="message"]').fill(enquiry.message);
+  await page.locator('input[name="quantity"]').fill("100001");
+  await page.getByRole("button", { name: "Submit enquiry", exact: true }).click();
+  await expect(page.locator("#quantity-error")).toContainText("100,000");
+  expect(submitted).toBe("");
+  await page.locator('input[name="quantity"]').fill("12");
   await page.getByRole("button", { name: "Submit enquiry", exact: true }).click();
   await expect(page.getByText("Enquiry sent", { exact: true })).toBeVisible();
   expect(submitted).toMatch(new RegExp(`name="productId"\\r\\n\\r\\n${award.id}`));
   expect(submitted).toContain(enquiry.message);
+  expect(submitted).toContain("+919876543210");
   expect(submitted).toMatch(/name="quantity"\r\n\r\n12/);
+});
+
+test("cart rejects letters and sends a formatted Indian number as digits", async ({ page }) => {
+  let submitted;
+  await page.addInitScript(product => {
+    localStorage.setItem("cart", JSON.stringify([{ ...product, qty: 5 }]));
+    localStorage.setItem("guestQuotes", "[null]");
+  }, award);
+  await page.route(/\/api\/v1\/quotes$/, route => {
+    submitted = route.request().postDataJSON();
+    return route.fulfill({ json: { success: true, data: { ...submitted, reference: "LAQ-TEST" } } });
+  });
+  await page.goto("/cart");
+  await page.locator('input[name="name"]').fill(enquiry.customer.name);
+  await page.locator('input[name="email"]').fill(enquiry.customer.email);
+  const phone = page.locator('input[name="phone"]');
+  const send = page.getByRole("button", { name: "Send Order Request" });
+  await phone.fill("abc9876543210");
+  await send.click();
+  await expect(phone).toHaveAttribute("aria-invalid", "true");
+  expect(submitted).toBeUndefined();
+  await phone.fill("+91 98765-43210");
+  await send.click();
+  await expect(page).toHaveURL(/\/quote-success/);
+  await expect(page.getByText("LAQ-TEST")).toBeVisible();
+  expect(submitted.customer.phone).toBe("+919876543210");
+  expect(submitted.items[0].productId).toBe(award.id);
+});
+
+test("enquiry summary matches handled requests and shows the product", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("enquiries", JSON.stringify([
+    { reference: "LAI-TEST-1", handled: true, product: { name: "Leadership Acrylic Award", modelCode: "AP-9502" } },
+    { reference: "LAI-TEST-2", handled: false, createdAt: "invalid" },
+  ])));
+  await page.goto("/account/enquiries");
+  const summary = page.locator(".enquiries-overview");
+  await expect(summary.locator("strong")).toHaveText(["2", "1", "1"]);
+  await expect(summary).toContainText("Handled");
+  await expect(page.locator(".enquiry-details").first()).toContainText("Leadership Acrylic Award (AP-9502)");
 });
 
 test("changing the selected product updates default enquiry details but preserves customer edits", async ({ page }) => {

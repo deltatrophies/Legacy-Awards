@@ -7,7 +7,7 @@ import "../styles/pages/quote-success.css";
 
 export default function QuoteSuccessPage() {
   const quote = readStorage("lastQuote", null);
-  if (!quote) return <Navigate to="/cart" replace />;
+  if (!quote?.id || !quote.customer?.name || !Array.isArray(quote.items)) return <Navigate to="/cart" replace />;
   const href = createWhatsAppUrl(`Hi ${BUSINESS_NAME}, I submitted order request ${quote.id} for ${formatPrice(quote.total)}. Please help me with the next steps.`);
 
   return (
