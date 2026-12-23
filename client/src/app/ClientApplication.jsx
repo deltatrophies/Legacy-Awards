@@ -4,6 +4,7 @@ import { Suspense, lazy, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { Navigate } from "@/compat/navigation";
 import { AuthProvider } from "@/context/AuthContext";
+import { WishlistProvider } from "@/context/WishlistContext";
 import FirstLoadLoader from "@/components/common/FirstLoadLoader";
 import MotionSystem from "@/components/common/MotionSystem";
 import ScrollToTop from "@/components/common/ScrollToTop";
@@ -109,7 +110,7 @@ export default function ClientApplication({ initialData }) {
       <FirstLoadLoader />
       <MotionSystem />
       <ScrollToTop />
-      <RouteContent initialData={initialData} />
+      <WishlistProvider><RouteContent initialData={initialData} /></WishlistProvider>
     </AuthProvider>
   );
 }

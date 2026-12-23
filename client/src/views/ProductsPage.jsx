@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Link, useNavigate, useParams, useSearchParams } from "@/compat/navigation";
 import Seo from "../components/common/Seo.jsx";
 import ProductCard from "../components/products/ProductCard.jsx";
+import { useWishlist } from "../context/WishlistContext.jsx";
 import CategoryRail from "../components/products/CategoryRail.jsx";
 import RecentlyViewed from "../components/products/RecentlyViewed.jsx";
 import { CATALOG_CHANGED_EVENT, CATALOG_CHANGED_STORAGE_KEY, catalogApi, categoryApi } from "../services/apiClient.js";
@@ -26,7 +27,7 @@ export default function ProductsPage({ initialData }) {
   const [searchParams] = useSearchParams();
   const [query, setQuery] = useState("");
   const category = categorySlug || searchParams.get("category") || "all";
-  const [wishlist, setWishlist] = useState([]);
+  const { wishlist, toggleWishlist } = useWishlist();
   const [compare, setCompare] = useState([]);
   const [searchFocused, setSearchFocused] = useState(false);
   const [currentPage, setCurrentPage] = useState(() => Math.max(1, Number(searchParams.get("page")) || 1));
@@ -45,11 +46,6 @@ export default function ProductsPage({ initialData }) {
     setCatalog(nextProducts);
     setCatalogCategories(categoryItems || []);
     setCategoriesLoaded(true);
-    setWishlist((current) => {
-      const next = current.filter((id) => validIds.has(id));
-      if (next.length !== current.length) writeStorage("wishlist", next);
-      return next;
-    });
     setCompare((current) => {
       const next = current.filter((id) => validIds.has(id));
       if (next.length !== current.length) writeStorage(COMPARE_STORAGE_KEY, next);
@@ -76,7 +72,6 @@ export default function ProductsPage({ initialData }) {
   }, [applyCatalog]);
 
   useEffect(() => {
-    setWishlist(readStorage("wishlist", []));
     setCompare(readStorage(COMPARE_STORAGE_KEY, []).slice(0, 3));
     if (!initialData || initialData.fallback) loadCatalog();
     return () => { catalogRequest.current += 1; };
@@ -117,7 +112,6 @@ export default function ProductsPage({ initialData }) {
     else setCurrentPage(Math.max(1, Number(searchParams.get("page")) || 1));
   }, [query, category, searchParams]);
   useEffect(() => { if (!catalogLoading && currentPage > pageCount) setCurrentPage(pageCount); }, [currentPage, pageCount, catalogLoading]);
-  const toggleWishlist = (id) => setWishlist((current) => { const next = current.includes(id) ? current.filter((item) => item !== id) : [...current, id]; writeStorage("wishlist", next); return next; });
   const updateCompare = (updater) => setCompare((current) => {
     const next = updater(current).slice(0, 3);
     writeStorage(COMPARE_STORAGE_KEY, next);

@@ -1,4 +1,5 @@
 import { productSeo } from "../../../shared/seo/seo.js";
+import { useWishlist } from "../context/WishlistContext.jsx";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Heart, Minus, Plus, ZoomIn, X, GitCompareArrows } from "lucide-react";
 import { Link, useNavigate, useParams } from "@/compat/navigation";
@@ -43,7 +44,7 @@ export default function ProductDetailPage({ initialData }) {
   const [qty, setQty] = useState(Math.max(1, Number(initialData?.product?.minOrder) || 1));
   const [selectedImage, setSelectedImage] = useState(initialData?.product?.image || "");
   const [notice, setNotice] = useState("");
-  const [wishlist, setWishlist] = useState([]);
+  const { wishlist, toggleWishlist } = useWishlist();
   const [compare, setCompare] = useState([]);
   const [zoomOpen, setZoomOpen] = useState(false);
   const requestVersion = useRef(0);
@@ -77,7 +78,7 @@ export default function ProductDetailPage({ initialData }) {
   useEffect(() => {
     let active = true;
     categoryApi.list().then((items) => { if (active) setCategories(items || []); }).catch(() => {});
-    const sync = () => { setWishlist(storedList("wishlist")); setCompare(storedList("compareProducts")); };
+    const sync = () => setCompare(storedList("compareProducts"));
     sync(); window.addEventListener("legacy-storage", sync); window.addEventListener("storage", sync);
     return () => { active = false; window.removeEventListener("legacy-storage", sync); window.removeEventListener("storage", sync); };
   }, []);
@@ -110,7 +111,7 @@ export default function ProductDetailPage({ initialData }) {
     const next = exists ? cart.map((item) => item.id === product.id ? { ...item, qty: normalizeQuantity(Number(item.qty) + count, minimum) } : item) : [...cart, { ...product, qty: count }];
     writeStorage("cart", next); navigate("/cart");
   };
-  const toggleSaved = () => { const current = storedList("wishlist"); const next = current.includes(product.id) ? current.filter((id) => id !== product.id) : [...current, product.id]; writeStorage("wishlist", next); setWishlist(next); };
+  const toggleSaved = () => toggleWishlist(product.id);
   const toggleCompared = () => {
     const current = storedList("compareProducts");
     if (!current.includes(product.id) && current.length >= 3) { setNotice("You can compare up to 3 awards. Remove one from your comparison first."); return; }

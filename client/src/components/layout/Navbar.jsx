@@ -211,6 +211,7 @@ export default function Navbar() {
                 </div>
                 <div className="account-divider" />
                 <NavLink to="/account/enquiries"><MenuIcon type="enquiries" />My Enquiries</NavLink>
+                <NavLink to="/account/wishlist"><MenuIcon type="wishlist" />Wishlist</NavLink>
                 <NavLink to="/login"><MenuIcon />Login / Sign up</NavLink>
               </div>
             </>
@@ -261,7 +262,7 @@ export default function Navbar() {
           <NavLink to={user ? "/account/profile" : "/login"}>{user?.avatarUrl ? <img className="mobile-profile-photo" src={user.avatarUrl} alt="" /> : <AccountIcon />}{user ? "My Profile" : "Login / Sign up"}</NavLink>
           {user && <NavLink to="/account/orders"><MenuIcon type="orders" />My Orders</NavLink>}
           <NavLink to="/account/enquiries"><MenuIcon type="enquiries" />My Enquiries</NavLink>
-          {user && <NavLink to="/account/wishlist"><MenuIcon type="wishlist" />Wishlist</NavLink>}
+          <NavLink to="/account/wishlist"><MenuIcon type="wishlist" />Wishlist</NavLink>
           <NavLink to="/cart"><CartIcon />My Cart {cartQuantity > 0 && `(${cartQuantity})`}</NavLink>
           <NavLink to={enquiryHref} className="mobile-quote-btn">Send Enquiry</NavLink>
           {user && <button type="button" className="mobile-logout-btn" onClick={handleLogout}><MenuIcon type="logout" />Logout</button>}

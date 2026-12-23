@@ -11,7 +11,8 @@ export default function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const { login, register } = useAuth();
-  const [isLogin, setIsLogin] = useState(false);
+  const fromWishlist = new URLSearchParams(location.search).get("from") === "wishlist";
+  const [isLogin, setIsLogin] = useState(fromWishlist);
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -54,7 +55,7 @@ export default function LoginPage() {
         }
         await register(form);
       }
-      navigate(location.state?.from || "/products", { replace: true });
+      navigate(fromWishlist ? "/account/wishlist" : location.state?.from || "/products", { replace: true });
     } catch (requestError) {
       setError(getErrorMessage(requestError));
     } finally { setSubmitting(false); }

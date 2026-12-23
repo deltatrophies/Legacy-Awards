@@ -20,6 +20,7 @@ const userSchema = new mongoose.Schema({
   developmentOnly: { type: Boolean, default: false, select: false },
   isActive: { type: Boolean, default: true },
   sessions: { type: [sessionSchema], default: [], select: false },
+  wishlist: { type: [String], default: [], select: false },
   sessionVersion: { type: Number, default: 0, select: false },
   lastLoginAt: Date,
   deletedAt: { type: Date, index: true },
