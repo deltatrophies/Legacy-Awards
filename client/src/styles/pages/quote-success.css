@@ -87,6 +87,20 @@
   gap: 16px;
 }
 
+.success-next-step p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.success-next-step .success-sign-in {
+  justify-self: start;
+  color: #661f26;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .success-details .quote-id {
   display: grid;
   gap: 5px;

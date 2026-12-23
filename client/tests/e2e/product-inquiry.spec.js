@@ -69,8 +69,20 @@ test("cart rejects letters and sends a formatted Indian number as digits", async
   await send.click();
   await expect(page).toHaveURL(/\/quote-success/);
   await expect(page.getByText("LAQ-TEST")).toBeVisible();
+  await expect(page.getByText(/view this guest request in My Orders on this browser/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Open My Orders" })).toHaveAttribute("href", "/account/orders");
   expect(submitted.customer.phone).toBe("+919876543210");
   expect(submitted.items[0].productId).toBe(award.id);
+  await page.route("**/api/v1/auth/login", route => route.fulfill({ json: { success: true, data: { user: { id: "123", firstName: "Asha", role: "customer" }, accessToken: "test-token" } } }));
+  await page.route("**/api/v1/auth/me/wishlist", route => route.fulfill({ json: { success: true, data: { owner: "123", ids: [] } } }));
+  await page.route("**/api/v1/quotes/mine?limit=100", route => route.fulfill({ json: { success: true, data: [] } }));
+  await page.route("**/api/v1/orders/mine*", route => route.fulfill({ json: { success: true, data: [] } }));
+  await page.getByRole("link", { name: "Sign in to My Orders" }).click();
+  await expect(page.getByRole("heading", { name: "Welcome Back" })).toBeVisible();
+  await page.locator("#email").fill(enquiry.customer.email);
+  await page.locator("#password").fill("Example123");
+  await page.locator("#signupForm button[type=submit]").click();
+  await expect(page).toHaveURL(/\/account\/orders$/);
 });
 
 test("enquiry summary matches handled requests and shows the product", async ({ page }) => {

@@ -2,10 +2,12 @@ import { Link, Navigate } from "@/compat/navigation";
 import { BUSINESS_NAME, createWhatsAppUrl } from "../config/business.js";
 import { formatPrice } from "../utils/formatPrice.js";
 import { readStorage } from "../utils/storage.js";
+import { useAuth } from "../context/AuthContext.jsx";
 import "../styles/pages/quote.css";
 import "../styles/pages/quote-success.css";
 
 export default function QuoteSuccessPage() {
+  const { user, loading } = useAuth();
   const quote = readStorage("lastQuote", null);
   if (!quote?.id || !quote.customer?.name || !Array.isArray(quote.items)) return <Navigate to="/cart" replace />;
   const href = createWhatsAppUrl(`Hi ${BUSINESS_NAME}, I submitted order request ${quote.id} for ${formatPrice(quote.total)}. Please help me with the next steps.`);
@@ -20,10 +22,19 @@ export default function QuoteSuccessPage() {
           </div>
           <h1>Thank you,<br />{quote.customer.name}</h1>
           <p>Your request is safely submitted. Our team will review the products, quantity and timeline and contact you directly.</p>
-          <div className="success-next-step">
-            <span>What happens next?</span>
-            <strong>Track every update from My Orders</strong>
-          </div>
+          {!loading && (
+            <div className="success-next-step">
+              {user ? (
+                <strong>Track your request from My Orders</strong>
+              ) : (
+                <>
+                  <strong>Keep your quotation history in one place</strong>
+                  <p>Sign in to see requests linked to your account on any device. You can view this guest request in My Orders on this browser.</p>
+                  <Link className="success-sign-in" to="/login?from=orders">Sign in to My Orders</Link>
+                </>
+              )}
+            </div>
+          )}
         </div>
 
         <div className="success-details">
